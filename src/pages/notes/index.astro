@@ -375,9 +375,29 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
       if (!lightbox) return;
       renderLightbox(idx);
       if (!lightbox.open) {
+        document.documentElement.classList.add('modal-open');
         lightbox.showModal();
       }
     }
+
+    lightbox?.addEventListener('close', () => {
+      document.documentElement.classList.remove('modal-open');
+    });
+
+    // Block wheel/touch scroll when cursor is over the backdrop or non-scrollable chrome
+    lightbox?.addEventListener(
+      'wheel',
+      (event) => {
+        if (!lightboxBody || !lightboxBody.contains(event.target as Node)) {
+          event.preventDefault();
+          return;
+        }
+        if (lightboxBody.scrollHeight <= lightboxBody.clientHeight) {
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
 
     // Clicking a card in Grid view opens the full-size Lightbox modal
     noteSections.forEach((article, idx) => {

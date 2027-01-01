@@ -61,8 +61,17 @@
   }
 
   /* Lock outer page scroll whenever a modal dialog (Lightbox or Search) is open */
-  html:has(dialog[open]) {
+  html:has(dialog[open]),
+  html:has(dialog[open]) body,
+  html.modal-open,
+  html.modal-open body {
     overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  dialog.diagram-lightbox::backdrop,
+  dialog.search-dialog::backdrop {
+    overscroll-behavior: none;
   }
 
   body {
