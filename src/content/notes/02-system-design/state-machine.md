@@ -14,11 +14,6 @@ tools: [Mermaid, XState / Stately, PlantUML]
   <img class="diagram-img diagram-img-dark" src="/diagrams/state-machine-dark.svg" alt="State Machine Diagram diagram" width="499" height="787" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **Order, billing, and subscription lifecycles (PM + SWE)**: Nail down edge transitions (e.g., *can a Shipped order be Cancelled, or only Refunded?*).
-- **UI component states (SWE)**: Model async modals, uploads, or multi-step forms (`idle → loading → success | error`) to prevent double-submits.
-- **Background jobs & approvals**: Specify retryable vs. terminal states (`queued → running → failed → retrying | dead_letter`).
-- **QA test matrix**: Every arrow in the diagram becomes an explicit automated test case.
+**When to use:** Use this for orders, billing, jobs, or complex UI flows to define every legal transition and make invalid states impossible.
 
 > **Skip when:** You're mapping a one-off procedural algorithm with lots of yes/no checks rather than persistent entity states — use a [Flowchart](#flowchart-decision-tree).

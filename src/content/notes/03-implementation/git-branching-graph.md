@@ -14,11 +14,6 @@ tools: [Mermaid]
   <img class="diagram-img diagram-img-dark" src="/diagrams/git-branching-graph-dark.svg" alt="Git Branching Strategy (gitGraph) diagram" width="514" height="291" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **Team workflow docs (SWE)**: Align on Trunk-Based Development vs. Release Branches vs. GitFlow in `CONTRIBUTING.md`.
-- **Hotfix runbooks**: Show exact cherry-pick or backport paths when patching a live production release.
-- **CI/CD trigger planning**: Clarify which branch merges or semver tags kick off staging vs. production deploys.
-- **Onboarding**: Prevent messy rebases and broken release branches for new contributors.
+**When to use:** Use this in `CONTRIBUTING.md` or release runbooks to align the team on trunk-based merges, release tags, and production hotfixes.
 
 > **Skip when:** You want to visualize a high-level schedule with calendar dates rather than branch topology — use a [Gantt Roadmap](#gantt-roadmap).

@@ -14,11 +14,6 @@ tools: [Excalidraw, Eraser.io, Lucidchart]
   <img class="diagram-img diagram-img-dark" src="/diagrams/network-architecture-diagram-dark.svg" alt="API & Network Request Architecture diagram" width="1302" height="320" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **System design RFCs & interviews (SWE)**: Clearly lay out ingress, TLS termination, gateway routing (`/users`, `/orders`, `/search`), and per-service storage.
-- **Security & rate-limit placement**: Decide what runs at the Edge WAF vs. API Gateway vs. individual backend services.
-- **Latency budgeting**: Count network hops and caching layers between the client and database.
-- **Multi-service API migration**: Plan Strangler Fig routing rules when moving endpoints off a monolith.
+**When to use:** Use this in system design RFCs to map DNS, CDN/WAF, API gateway auth/rate-limiting, service routing, and backing stores.
 
 > **Skip when:** You need cloud VPC subnets, availability zones, and failover replicas — use a [Deployment & Infra Topology](#deployment-topology).

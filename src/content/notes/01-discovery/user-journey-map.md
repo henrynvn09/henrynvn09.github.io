@@ -14,11 +14,6 @@ tools: [Mermaid, FigJam, Miro]
   <img class="diagram-img diagram-img-dark" src="/diagrams/user-journey-map-dark.svg" alt="User Journey Map diagram" width="1438" height="476" fetchpriority="high" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **Onboarding audits (PM)**: Pinpoint exact steps where user sentiment drops (scores 1–2) to prioritize activation fixes.
-- **Cross-functional alignment (PM + SWE)**: Give engineers empathy for how backend delays (e.g., slow emails, cold starts) feel to end users.
-- **Feature scoping**: Separate "happy path" steps from edge cases that need fallback UX before writing a PRD.
-- **Support & churn triage**: Map recurring user complaints directly onto the lifecycle stage where friction originates.
+**When to use:** Use this before building a user-facing flow to see where latency, auth friction, or edge cases break the end-to-end experience.
 
 > **Skip when:** You need conditional branching logic or technical API error paths — use a [Flowchart](#flowchart-decision-tree) or [Sequence Diagram](#sequence-diagram) instead.

@@ -14,11 +14,6 @@ tools: [Mermaid, Linear, Notion, Jira]
   <img class="diagram-img diagram-img-dark" src="/diagrams/gantt-roadmap-dark.svg" alt="Gantt & Delivery Roadmap diagram" width="1200" height="268" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **Cross-team launch coordination (PM)**: Surface the critical path so design, backend, frontend, and marketing see what blocks launch.
-- **Dependency risk checks (PM + SWE)**: Spot workstreams that cannot be parallelized (e.g., schema migrations before UI integration).
-- **Quarterly planning**: Communicate realistic shipping windows and milestone dates to leadership without over-promising exact days.
-- **Migration cutovers**: Sequence zero-downtime backfill, dual-write, read-switch, and cleanup windows.
+**When to use:** Use this for multi-week launches or zero-downtime migrations to spot critical-path dependencies and parallelizable workstreams.
 
 > **Skip when:** You haven't decided *what* to build yet — prioritize first with a [Priority Quadrant](#priority-quadrant).

@@ -14,11 +14,6 @@ tools: [GitHub Actions, Buildkite, ArgoCD]
   <img class="diagram-img diagram-img-dark" src="/diagrams/ci-cd-pipeline-dark.svg" alt="CI/CD Release Pipeline diagram" width="1421" height="220" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **Release safety reviews (SWE)**: Verify where fast checks (lint/types/unit) run vs. slower staging E2E and canary error-rate gates.
-- **CI speed optimization**: Spot serial stages that can run in parallel to keep PR feedback under 5 minutes.
-- **Progressive delivery alignment (SWE + PM)**: Clarify how canary rollouts (`5% → 100%`) and automatic rollbacks protect users during launches.
-- **Compliance & audit docs**: Provide a clean visual record of automated quality and approval gates for SOC2.
+**When to use:** Use this to map automated lint, test, staging, canary rollout, and rollback gates from Git push to production.
 
 > **Skip when:** You're documenting Git branching conventions (feature/hotfix merges) rather than build/deploy stages — use a [Git Branching Strategy](#git-branching-graph).

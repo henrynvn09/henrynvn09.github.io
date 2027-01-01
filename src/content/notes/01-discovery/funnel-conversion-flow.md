@@ -14,11 +14,6 @@ tools: [Mermaid, Amplitude, Mixpanel]
   <img class="diagram-img diagram-img-dark" src="/diagrams/funnel-conversion-flow-dark.svg" alt="Conversion & Funnel Flow diagram" width="1327" height="316" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **Growth & activation diagnosis (PM)**: Expose the single steepest drop-off step so experiments target the highest-leverage bottleneck.
-- **Instrumentation specs (PM + SWE)**: Agree on the exact analytics events (`signup_started`, `project_deployed`) engineers must emit before shipping.
-- **Checkout & pricing reviews**: Compare funnel conversion before and after removing steps or changing paywall placement.
-- **Executive updates**: Communicate product health in one glance without burying numbers in a spreadsheet.
+**When to use:** Use this to pinpoint which step in signup, activation, or checkout drops users most so you instrument and optimize the right bottleneck.
 
 > **Skip when:** Users loop freely between states rather than moving linearly toward a goal — use a [State Machine](#state-machine).

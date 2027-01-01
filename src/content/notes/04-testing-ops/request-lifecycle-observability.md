@@ -14,11 +14,6 @@ tools: [Mermaid, OpenTelemetry, Grafana, Honeycomb]
   <img class="diagram-img diagram-img-dark" src="/diagrams/request-lifecycle-observability-dark.svg" alt="Request Lifecycle & Observability diagram" width="1209" height="671" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **Latency & p99 debugging (SWE)**: Clarify where time is spent (TLS, gateway, app serialization, DB locks) across distributed hops.
-- **Telemetry design**: Standardize `traceparent` header propagation and span naming before instrumenting microservices.
-- **SLI / SLO definition (SWE + PM)**: Anchor availability and latency budgets to exact measurement points (client vs. edge vs. origin).
-- **Load testing reviews**: Compare expected span timings against staging stress-test traces.
+**When to use:** Use this when debugging p99 latency or adding OpenTelemetry to trace `traceparent` spans and logs across every service hop.
 
 > **Skip when:** You only need static infrastructure wiring without per-request timing — use a [Deployment Topology](#deployment-topology).

@@ -14,11 +14,6 @@ tools: [Mermaid, PlantUML]
   <img class="diagram-img diagram-img-dark" src="/diagrams/class-domain-diagram-dark.svg" alt="Class & Domain Model diagram" width="805" height="576" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **Interface & plugin design (SWE)**: Validate dependency inversion (e.g., `NotificationService` depending on `Channel`, not concrete providers).
-- **Refactoring tightly coupled modules**: Spot circular dependencies or "god classes" before moving files around.
-- **SDK & public API design**: Review method signatures, return types, and composition hierarchy with reviewers early.
-- **DDD / bounded contexts**: Show aggregate roots and value objects without tying them to SQL column details.
+**When to use:** Use this when designing core interfaces, SDKs, or refactors to check dependency direction and avoid circular coupling.
 
 > **Skip when:** You're designing physical database tables and foreign keys — use an [Entity-Relationship Diagram](#entity-relationship-diagram).

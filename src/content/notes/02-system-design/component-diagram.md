@@ -14,11 +14,6 @@ tools: [PlantUML, Visual Paradigm, Lucidchart]
   <img class="diagram-img diagram-img-dark" src="/diagrams/component-diagram-dark.svg" alt="UML Component Diagram" width="466" height="984" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **Hexagonal / Clean Architecture design (SWE)**: Make provided APIs (`<<provided>>`) and swappable external ports (`<<required>>`) explicit.
-- **Vendor swap planning**: Verify that replacing Stripe, SendGrid, or S3 only touches one adapter component instead of leaking into core domain logic.
-- **Large service decomposition**: Bridge the gap between high-level [C4 Architecture](#c4-architecture) and low-level [Class Diagrams](#class-domain-diagram).
-- **Team ownership boundaries**: Assign clear module contracts between teams sharing a codebase.
+**When to use:** Use this to define clean module boundaries and swappable adapter interfaces (e.g., payment or storage providers) inside a service.
 
 > **Skip when:** You only need raw package import trees in a monorepo — use a [Module Dependency Graph](#dependency-graph).

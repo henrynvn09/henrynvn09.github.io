@@ -26,7 +26,7 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
 
 <BaseLayout
   title="SDLC Diagram Notes"
-  description={`All ${totalNotes} SWE & PM diagram cheat-sheets on one scannable page, organized by SDLC phase with a sticky table of contents.`}
+  description={`All ${totalNotes} software engineering diagram cheat-sheets on one scannable page, organized by SDLC phase with a sticky table of contents.`}
   wide
 >
   <div class="mx-auto max-w-[1360px] px-5 sm:px-6">
@@ -41,7 +41,7 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
         </summary>
         <nav aria-label="Table of Contents" class="mt-3 space-y-4 pb-2">
           {renderedGroups.map(({ phase, notes }) => (
-            <div data-toc-phase={phase.id}>
+            <div>
               <a
                 href={`#${phase.id}`}
                 data-mobile-toc-link
@@ -52,11 +52,7 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
               </a>
               <ul class="space-y-0.5 border-l border-[var(--border)] pl-3">
                 {notes.map(({ note, anchor }) => (
-                  <li
-                    data-toc-item={anchor}
-                    data-roles={note.data.roles.join(',')}
-                    data-both={note.data.roles.includes('SWE') && note.data.roles.includes('PM') ? 'true' : 'false'}
-                  >
+                  <li>
                     <a
                       href={`#${anchor}`}
                       data-mobile-toc-link
@@ -84,13 +80,13 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
             <span class="text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--ink-muted)]">
               Table of Contents
             </span>
-            <span id="toc-visible-count" class="font-mono text-[11px] text-[var(--ink-muted)]">
+            <span class="font-mono text-[11px] text-[var(--ink-muted)]">
               {totalNotes}
             </span>
           </div>
 
           {renderedGroups.map(({ phase, notes }) => (
-            <div data-toc-phase={phase.id}>
+            <div>
               <a
                 href={`#${phase.id}`}
                 class="mb-1.5 flex items-center gap-2 rounded-md px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
@@ -100,11 +96,7 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
               </a>
               <ul class="space-y-0.5 border-l border-[var(--border)] pl-2.5">
                 {notes.map(({ note, anchor }) => (
-                  <li
-                    data-toc-item={anchor}
-                    data-roles={note.data.roles.join(',')}
-                    data-both={note.data.roles.includes('SWE') && note.data.roles.includes('PM') ? 'true' : 'false'}
-                  >
+                  <li>
                     <a
                       href={`#${anchor}`}
                       data-toc-link={anchor}
@@ -127,32 +119,16 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
             Knowledge Base · {totalNotes} Diagrams · Single-Page Reference
           </p>
           <h1 class="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
-            SWE & PM Diagrams by SDLC Phase
+            Software Engineering Diagrams by SDLC Phase
           </h1>
           <p class="mt-2.5 max-w-[660px] text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-            Every essential software engineering and product management diagram on one page — organized from discovery to retrospective with instant static diagrams and concise use cases.
+            Every essential software engineering diagram on one page — organized from discovery to retrospective with instant static visuals and when to reach for each one.
           </p>
-
-          <!-- Role Filter Pills -->
-          <div class="mt-6 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter diagrams by role">
-            <button type="button" data-role-filter="all" aria-pressed="true" class="filter-pill px-3 py-1.5">
-              All ({totalNotes})
-            </button>
-            <button type="button" data-role-filter="SWE" aria-pressed="false" class="filter-pill px-3 py-1.5">
-              SWE
-            </button>
-            <button type="button" data-role-filter="PM" aria-pressed="false" class="filter-pill px-3 py-1.5">
-              PM
-            </button>
-            <button type="button" data-role-filter="both" aria-pressed="false" class="filter-pill px-3 py-1.5">
-              Shared (SWE + PM)
-            </button>
-          </div>
         </header>
 
         <div class="mt-10 space-y-16">
           {renderedGroups.map(({ phase, notes }) => (
-            <section id={phase.id} data-phase-section={phase.id} class="scroll-mt-20">
+            <section id={phase.id} class="scroll-mt-20">
               <div class="mb-8 border-b border-[var(--border)] pb-4">
                 <div class="flex items-baseline gap-2.5">
                   <span class="font-mono text-xs font-semibold text-[var(--accent)]">{phase.step}</span>
@@ -164,54 +140,43 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
               </div>
 
               <div class="space-y-14">
-                {notes.map(({ note, anchor, Content }) => {
-                  const rolesCsv = note.data.roles.join(',');
-                  const isBoth = note.data.roles.includes('SWE') && note.data.roles.includes('PM');
-                  return (
-                    <article
-                      id={anchor}
-                      data-note-section={anchor}
-                      data-roles={rolesCsv}
-                      data-both={isBoth ? 'true' : 'false'}
-                      class="scroll-mt-20 border-b border-[var(--border)] pb-12 last:border-b-0 last:pb-0"
-                    >
-                      <div class="flex flex-wrap items-start justify-between gap-3">
-                        <div class="min-w-0">
-                          <h3 class="group inline-flex items-center gap-2 text-xl font-semibold tracking-[-0.02em] text-[var(--ink)]">
-                            <span>{note.data.title}</span>
-                            <a
-                              href={`#${anchor}`}
-                              aria-label={`Link to ${note.data.title}`}
-                              class="font-mono text-sm font-normal text-[var(--ink-muted)] opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
-                            >
-                              #
-                            </a>
-                          </h3>
-                          <p class="mt-1.5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
-                            {note.data.description}
-                          </p>
-                        </div>
-
-                        <div class="flex shrink-0 flex-wrap items-center gap-1.5 pt-0.5">
-                          {note.data.roles.map((role) => (
-                            <span class:list={['role-pill', role === 'SWE' ? 'role-pill-swe' : 'role-pill-pm']}>
-                              {role}
-                            </span>
-                          ))}
-                          {note.data.tools.map((tool) => (
-                            <span class="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--ink-muted)]">
-                              {tool}
-                            </span>
-                          ))}
-                        </div>
+                {notes.map(({ note, anchor, Content }) => (
+                  <article
+                    id={anchor}
+                    data-note-section={anchor}
+                    class="scroll-mt-20 border-b border-[var(--border)] pb-12 last:border-b-0 last:pb-0"
+                  >
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <h3 class="group inline-flex items-center gap-2 text-xl font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                          <span>{note.data.title}</span>
+                          <a
+                            href={`#${anchor}`}
+                            aria-label={`Link to ${note.data.title}`}
+                            class="font-mono text-sm font-normal text-[var(--ink-muted)] opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
+                          >
+                            #
+                          </a>
+                        </h3>
+                        <p class="mt-1.5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
+                          {note.data.description}
+                        </p>
                       </div>
 
-                      <div class="prose-editorial note-prose mt-4">
-                        <Content />
+                      <div class="flex shrink-0 flex-wrap items-center gap-1.5 pt-0.5">
+                        {note.data.tools.map((tool) => (
+                          <span class="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--ink-muted)]">
+                            {tool}
+                          </span>
+                        ))}
                       </div>
-                    </article>
-                  );
-                })}
+                    </div>
+
+                    <div class="prose-editorial note-prose mt-4">
+                      <Content />
+                    </div>
+                  </article>
+                ))}
               </div>
             </section>
           ))}
@@ -221,70 +186,16 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
   </div>
 
   <script>
-    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-role-filter]');
     const noteSections = Array.from(document.querySelectorAll<HTMLElement>('[data-note-section]'));
-    const phaseSections = Array.from(document.querySelectorAll<HTMLElement>('[data-phase-section]'));
-    const tocItems = Array.from(document.querySelectorAll<HTMLElement>('[data-toc-item]'));
-    const tocPhases = Array.from(document.querySelectorAll<HTMLElement>('[data-toc-phase]'));
     const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
-    const tocCountEl = document.getElementById('toc-visible-count');
     const mobileToc = document.getElementById('mobile-toc') as HTMLDetailsElement | null;
 
-    // Close mobile TOC after tapping a link
     document.querySelectorAll('[data-mobile-toc-link]').forEach((link) => {
       link.addEventListener('click', () => {
         if (mobileToc) mobileToc.open = false;
       });
     });
 
-    function matchesFilter(el: HTMLElement, filter: string): boolean {
-      const roles = (el.dataset.roles ?? '').split(',');
-      const isBoth = el.dataset.both === 'true';
-      if (filter === 'SWE') return roles.includes('SWE');
-      if (filter === 'PM') return roles.includes('PM');
-      if (filter === 'both') return isBoth;
-      return true;
-    }
-
-    function applyFilter(filter: string) {
-      filterButtons.forEach((btn) => {
-        const active = btn.dataset.roleFilter === filter;
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-
-      let visibleCount = 0;
-      noteSections.forEach((section) => {
-        const show = matchesFilter(section, filter);
-        section.hidden = !show;
-        if (show) visibleCount += 1;
-      });
-
-      phaseSections.forEach((phaseEl) => {
-        const hasVisible = phaseEl.querySelectorAll('[data-note-section]:not([hidden])').length > 0;
-        phaseEl.hidden = !hasVisible;
-      });
-
-      tocItems.forEach((item) => {
-        item.hidden = !matchesFilter(item, filter);
-      });
-
-      tocPhases.forEach((phaseGroup) => {
-        const hasVisible = phaseGroup.querySelectorAll('[data-toc-item]:not([hidden])').length > 0;
-        phaseGroup.hidden = !hasVisible;
-      });
-
-      if (tocCountEl) {
-        tocCountEl.textContent = String(visibleCount);
-      }
-    }
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyFilter(btn.dataset.roleFilter ?? 'all');
-      });
-    });
-
-    // Scroll-spy active state in left Table of Contents
     let activeId = noteSections[0]?.id ?? '';
 
     function setActiveToc(id: string) {
@@ -327,7 +238,6 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
       noteSections.forEach((section) => observer.observe(section));
     }
 
-    // Highlight hash target immediately on load or hashchange
     function syncHash() {
       const hash = window.location.hash.replace(/^#/, '');
       if (hash && noteSections.some((s) => s.id === hash)) {

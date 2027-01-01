@@ -14,11 +14,6 @@ tools: [Mermaid, PagerDuty, Notion]
   <img class="diagram-img diagram-img-dark" src="/diagrams/incident-response-swimlane-dark.svg" alt="Incident Response Swimlane diagram" width="490" height="1397" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **SEV-1 / SEV-2 playbooks (SWE + PM)**: Eliminate confusion at 3 AM by separating technical mitigation from customer communication.
-- **Cross-team handoffs**: Visualize ownership boundaries between Support, SRE, Backend, and Product during escalations.
-- **Game days & onboarding**: Walk new on-call engineers through escalation paths before their first rotation.
-- **Postmortem reviews**: Spot handoff delays (e.g., 40 minutes between detection and status-page update).
+**When to use:** Use this in on-call runbooks to clarify exact handoffs between mitigation, incident command, and status-page updates during an outage.
 
 > **Skip when:** Only one person or service executes the steps with no role handoffs — use a plain [Flowchart](#flowchart-decision-tree).

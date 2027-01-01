@@ -14,11 +14,6 @@ tools: [Mermaid, dbt, Airflow, Dagster]
   <img class="diagram-img diagram-img-dark" src="/diagrams/data-pipeline-dag-dark.svg" alt="Data Pipeline & DAG diagram" width="1317" height="236" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **ETL & analytics pipelines (SWE / Data)**: Trace lineage from raw source tables to business dashboards and ML features.
-- **Build & CI job orchestration**: Visualize parallel stages, artifact caching, and fan-in gates in GitHub Actions or Bazel.
-- **Media / LLM processing workflows**: Document multi-stage async jobs (upload → transcode/transcribe → embed → index).
-- **Backfill & failure impact analysis**: Immediately see which downstream datasets go stale if an upstream job fails.
+**When to use:** Use this for ETL, streaming, or multi-stage async jobs to trace data lineage and see what breaks downstream when a stage fails.
 
 > **Skip when:** Steps loop back on themselves or rely on interactive human decisions — use a [State Machine](#state-machine) or [Flowchart](#flowchart-decision-tree).

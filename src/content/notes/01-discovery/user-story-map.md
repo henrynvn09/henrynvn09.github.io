@@ -14,11 +14,6 @@ tools: [FigJam, Miro, Linear]
   <img class="diagram-img diagram-img-dark" src="/diagrams/user-story-map-dark.svg" alt="User Story Map diagram" width="926" height="1078" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **MVP slicing (PM)**: Ensure Release 1 delivers a complete thin vertical slice across the whole user journey instead of over-building one step.
-- **Backlog context (PM + SWE)**: Replace flat ticket lists with a 2D map so engineers see *why* each story matters to the user workflow.
-- **Scope negotiation**: When deadlines tighten, visibly move lower-priority cards down into v1.1/v2 without breaking the core flow.
-- **Gap detection**: Spot missing steps (e.g., empty states, onboarding, sharing) before sprint planning starts.
+**When to use:** Use this when scoping an MVP so you ship a thin, working vertical slice end to end instead of over-building one layer.
 
 > **Skip when:** You only need to rank independent ideas by impact vs. effort — use a [Priority & Risk Quadrant](#priority-quadrant).

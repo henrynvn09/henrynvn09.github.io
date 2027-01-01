@@ -14,11 +14,6 @@ tools: [Miro, Lucidchart, Linear Insights]
   <img class="diagram-img diagram-img-dark" src="/diagrams/value-stream-map-dark.svg" alt="Value Stream Map diagram" width="1346" height="136" loading="lazy" decoding="async" />
 </figure>
 
-## Use Cases
-
-- **Delivery speed audits (PM + EM)**: Reveal that 60–80% of lead time is waiting in queues (spec approvals, PR reviews, QA handoffs) rather than coding.
-- **Process improvement justification**: Quantify the exact cycle-time payoff of automating QA, shrinking PRs, or empowering self-serve deploys.
-- **Cross-team handoff friction**: Highlight stages where work stalls between Product, Design, Engineering, and Security.
-- **Executive ops reviews**: Track flow efficiency (`Active Work / Total Lead Time`) quarter over quarter.
+**When to use:** Use this when shipping feels slow to expose where work sits idle (PR reviews, QA queues, approvals) versus active engineering time.
 
 > **Skip when:** You want to manage day-to-day ticket flow inside a single team — use a [Kanban Board](#kanban-board).
