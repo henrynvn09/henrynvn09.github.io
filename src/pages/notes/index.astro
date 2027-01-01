@@ -197,9 +197,12 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
     });
 
     let activeId = noteSections[0]?.id ?? '';
+    let clickLockUntil = 0;
 
     function setActiveToc(id: string) {
-      if (!id) return;
+      if (!id || id === activeId && tocLinks.some((l) => l.dataset.tocLink === id && l.hasAttribute('aria-current'))) {
+        return;
+      }
       activeId = id;
       tocLinks.forEach((link) => {
         const isActive = link.dataset.tocLink === id;
@@ -215,35 +218,60 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
       });
     }
 
-    if ('IntersectionObserver' in window && noteSections.length > 0) {
-      const visibleMap = new Map<string, number>();
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const id = (entry.target as HTMLElement).id;
-            if (entry.isIntersecting) {
-              visibleMap.set(id, entry.boundingClientRect.top);
-            } else {
-              visibleMap.delete(id);
-            }
-          });
-          if (visibleMap.size > 0) {
-            const topMost = Array.from(visibleMap.entries()).sort((a, b) => a[1] - b[1])[0];
-            if (topMost) setActiveToc(topMost[0]);
-          }
-        },
-        { rootMargin: '-80px 0px -65% 0px', threshold: [0, 0.2] }
-      );
+    function updateActiveFromScroll() {
+      if (Date.now() < clickLockUntil) return;
+      if (noteSections.length === 0) return;
 
-      noteSections.forEach((section) => observer.observe(section));
+      // If scrolled to the very bottom, highlight the last section
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        setActiveToc(noteSections[noteSections.length - 1].id);
+        return;
+      }
+
+      // Sections land at 80px (scroll-mt-20); 115px threshold ensures the target section always wins
+      const threshold = 115;
+      let current = noteSections[0].id;
+      for (const section of noteSections) {
+        if (section.getBoundingClientRect().top <= threshold) {
+          current = section.id;
+        } else {
+          break;
+        }
+      }
+      setActiveToc(current);
     }
+
+    tocLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const id = link.dataset.tocLink;
+        if (id) {
+          clickLockUntil = Date.now() + 700;
+          setActiveToc(id);
+        }
+      });
+    });
+
+    let rafPending = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          updateActiveFromScroll();
+        });
+      },
+      { passive: true }
+    );
 
     function syncHash() {
       const hash = window.location.hash.replace(/^#/, '');
       if (hash && noteSections.some((s) => s.id === hash)) {
+        clickLockUntil = Date.now() + 700;
         setActiveToc(hash);
-      } else if (activeId) {
-        setActiveToc(activeId);
+      } else {
+        updateActiveFromScroll();
       }
     }
 
