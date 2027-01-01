@@ -354,6 +354,93 @@ dialog.search-dialog::backdrop {
   background-color: var(--pm-bg);
 }
 
+/* Notes View Switcher: Grid Mode (zero duplicated DOM, instant CSS toggle) */
+[data-notes-root][data-view="grid"] .notes-main {
+  max-width: none;
+}
+
+[data-notes-root][data-view="grid"] .phase-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  [data-notes-root][data-view="grid"] .phase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  [data-notes-root][data-view="grid"] .phase-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+[data-notes-root][data-view="grid"] .phase-grid > * + * {
+  margin-top: 0;
+}
+
+[data-notes-root][data-view="grid"] .note-article {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--bg-surface);
+  padding: 1rem;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+[data-notes-root][data-view="grid"] .note-article:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+[data-notes-root][data-view="grid"] .note-article h3 {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+[data-notes-root][data-view="grid"] .note-desc {
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+[data-notes-root][data-view="grid"] .note-tools,
+[data-notes-root][data-view="grid"] .note-prose > p,
+[data-notes-root][data-view="grid"] .note-prose > blockquote,
+[data-notes-root][data-view="grid"] .note-prose > figure.diagram-figure ~ figure.diagram-figure {
+  display: none;
+}
+
+[data-notes-root][data-view="grid"] .note-prose {
+  margin-top: 0.75rem;
+}
+
+[data-notes-root][data-view="grid"] .diagram-figure {
+  margin: 0;
+  padding: 0.75rem;
+  height: 175px;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+[data-notes-root][data-view="grid"] .diagram-img {
+  max-height: 150px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+[data-notes-root][data-view="grid"] .note-grid-hint {
+  display: flex;
+}
+
 /* Filter pill buttons (notes & projects) */
 .filter-pill {
   border-radius: 0.5rem;
