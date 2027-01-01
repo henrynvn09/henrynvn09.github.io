@@ -11,7 +11,7 @@
     text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
   </style>
-  <rect width="760" height="460" rx="10" fill="#ffffff"/>
+  <rect width="760" height="460" rx="10" fill="#fdfaf0"/>
   
       <text x="24" y="34" font-size="15" font-weight="700" fill="#141413">v2.0 Delivery Roadmap · 8-Week Gantt</text>
       <line x1="224" y1="62" x2="224" y2="424" stroke="#d6d3d1" stroke-width="1" stroke-dasharray="3 4"/>

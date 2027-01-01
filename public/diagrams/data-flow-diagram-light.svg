@@ -11,7 +11,7 @@
     text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
   </style>
-  <rect width="760" height="460" rx="10" fill="#ffffff"/>
+  <rect width="760" height="460" rx="10" fill="#fdfaf0"/>
   
     <text x="24" y="34" font-size="15" font-weight="700" fill="#141413">Data Flow Diagram · Course Registration (Level 1)</text>
     <g>
@@ -24,71 +24,71 @@
     <text x="90" y="332" text-anchor="middle" font-size="13" font-weight="600" fill="#6d28d9">Registrar</text>
          <text x="90" y="350" text-anchor="middle" font-size="11" fill="#57534e">External Entity</text>
   </g>
-    <circle cx="290" cy="123" r="46" fill="#fafaf9" stroke="#2563eb" stroke-width="1.8"/>
+    <circle cx="290" cy="123" r="46" fill="#f6f0de" stroke="#2563eb" stroke-width="1.8"/>
     <text x="290" y="114" text-anchor="middle" font-size="11" class="mono" fill="#1d4ed8">1.0</text>
     <text x="290" y="131" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Validate</text>
-    <circle cx="480" cy="123" r="46" fill="#fafaf9" stroke="#2563eb" stroke-width="1.8"/>
+    <circle cx="480" cy="123" r="46" fill="#f6f0de" stroke="#2563eb" stroke-width="1.8"/>
     <text x="480" y="114" text-anchor="middle" font-size="11" class="mono" fill="#1d4ed8">2.0</text>
     <text x="480" y="131" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Enroll</text>
-    <circle cx="385" cy="337" r="46" fill="#fafaf9" stroke="#2563eb" stroke-width="1.8"/>
+    <circle cx="385" cy="337" r="46" fill="#f6f0de" stroke="#2563eb" stroke-width="1.8"/>
     <text x="385" y="328" text-anchor="middle" font-size="11" class="mono" fill="#1d4ed8">3.0</text>
     <text x="385" y="345" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Schedule</text>
     <g>
-    <path d="M594,82 v48 a72,10 0 0,0 144,0 v-48 z" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5"/>
-    <ellipse cx="666" cy="82" rx="72" ry="10" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5"/>
+    <path d="M594,82 v48 a72,10 0 0,0 144,0 v-48 z" fill="#efe7d1" stroke="#a8a29e" stroke-width="1.5"/>
+    <ellipse cx="666" cy="82" rx="72" ry="10" fill="#efe7d1" stroke="#a8a29e" stroke-width="1.5"/>
     <text x="666" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">D1 · Students</text>
     <text x="666" y="122" text-anchor="middle" font-size="10.5" fill="#57534e">Prereqs</text>
   </g>
     <g>
-    <path d="M594,202 v48 a72,10 0 0,0 144,0 v-48 z" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5"/>
-    <ellipse cx="666" cy="202" rx="72" ry="10" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5"/>
+    <path d="M594,202 v48 a72,10 0 0,0 144,0 v-48 z" fill="#efe7d1" stroke="#a8a29e" stroke-width="1.5"/>
+    <ellipse cx="666" cy="202" rx="72" ry="10" fill="#efe7d1" stroke="#a8a29e" stroke-width="1.5"/>
     <text x="666" y="226" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">D2 · Courses</text>
     <text x="666" y="242" text-anchor="middle" font-size="10.5" fill="#57534e">Seat capacity</text>
   </g>
     <g>
-    <path d="M594,322 v48 a72,10 0 0,0 144,0 v-48 z" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5"/>
-    <ellipse cx="666" cy="322" rx="72" ry="10" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5"/>
+    <path d="M594,322 v48 a72,10 0 0,0 144,0 v-48 z" fill="#efe7d1" stroke="#a8a29e" stroke-width="1.5"/>
+    <ellipse cx="666" cy="322" rx="72" ry="10" fill="#efe7d1" stroke="#a8a29e" stroke-width="1.5"/>
     <text x="666" y="346" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">D3 · Enrollments</text>
     <text x="666" y="362" text-anchor="middle" font-size="10.5" fill="#57534e">Active rosters</text>
   </g>
     <g>
     <path d="M156,123 L242,123" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
-    <rect x="170.9" y="107" width="56.199999999999996" height="15" rx="3" fill="#ffffff"/>
+    <rect x="170.9" y="107" width="56.199999999999996" height="15" rx="3" fill="#fdfaf0"/>
                <text x="199" y="118" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Request</text>
   </g>
     <g>
     <path d="M336,123 L432,123" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
-    <rect x="352.6" y="107" width="62.8" height="15" rx="3" fill="#ffffff"/>
+    <rect x="352.6" y="107" width="62.8" height="15" rx="3" fill="#fdfaf0"/>
                <text x="384" y="118" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Approved</text>
   </g>
     <g>
     <path d="M594,96 Q465,45 334,96" fill="none" stroke="#78716c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
-    <rect x="436.9" y="52" width="56.199999999999996" height="15" rx="3" fill="#ffffff"/>
+    <rect x="436.9" y="52" width="56.199999999999996" height="15" rx="3" fill="#fdfaf0"/>
                <text x="465" y="63" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Prereqs</text>
   </g>
     <g>
     <path d="M522,142 L592,212" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
-    <rect x="519" y="161" width="76" height="15" rx="3" fill="#ffffff"/>
+    <rect x="519" y="161" width="76" height="15" rx="3" fill="#fdfaf0"/>
                <text x="557" y="172" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Decr seats</text>
   </g>
     <g>
     <path d="M505,164 L620,310" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
-    <rect x="510" y="248" width="76" height="15" rx="3" fill="#ffffff"/>
+    <rect x="510" y="248" width="76" height="15" rx="3" fill="#fdfaf0"/>
                <text x="548" y="259" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Write seat</text>
   </g>
     <g>
     <path d="M594,344 L433,344" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
-    <rect x="488.7" y="328" width="49.599999999999994" height="15" rx="3" fill="#ffffff"/>
+    <rect x="488.7" y="328" width="49.599999999999994" height="15" rx="3" fill="#fdfaf0"/>
                <text x="513.5" y="339" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Roster</text>
   </g>
     <g>
     <path d="M339,337 L158,337" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
-    <rect x="203.9" y="321" width="89.19999999999999" height="15" rx="3" fill="#ffffff"/>
+    <rect x="203.9" y="321" width="89.19999999999999" height="15" rx="3" fill="#fdfaf0"/>
                <text x="248.5" y="332" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Class Roster</text>
   </g>
     <g>
     <path d="M355,300 L122,156" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
-    <rect x="177.4" y="234" width="89.19999999999999" height="15" rx="3" fill="#ffffff"/>
+    <rect x="177.4" y="234" width="89.19999999999999" height="15" rx="3" fill="#fdfaf0"/>
                <text x="222" y="245" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Confirmation</text>
   </g>
   

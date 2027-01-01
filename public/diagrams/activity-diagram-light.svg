@@ -11,7 +11,7 @@
     text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
   </style>
-  <rect width="760" height="460" rx="10" fill="#ffffff"/>
+  <rect width="760" height="460" rx="10" fill="#fdfaf0"/>
   
     <text x="24" y="34" font-size="15" font-weight="700" fill="#141413">Checkout Concurrency · Activity Diagram (Fork / Join)</text>
     <circle cx="46" cy="230" r="10" fill="#141413"/>
@@ -42,17 +42,17 @@
     
   </g>
     <g>
-    <rect x="296" y="100" width="162" height="60" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+    <rect x="296" y="100" width="162" height="60" rx="8" fill="#fdfaf0" stroke="#a8a29e" stroke-width="1.5"/>
     <text x="377" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Verify Inventory</text>
          <text x="377" y="143" text-anchor="middle" font-size="11" fill="#57534e">Stock lock</text>
   </g>
     <g>
-    <rect x="296" y="200" width="162" height="60" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+    <rect x="296" y="200" width="162" height="60" rx="8" fill="#fdfaf0" stroke="#a8a29e" stroke-width="1.5"/>
     <text x="377" y="225" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Fraud Score</text>
          <text x="377" y="243" text-anchor="middle" font-size="11" fill="#57534e">ML risk check</text>
   </g>
     <g>
-    <rect x="296" y="300" width="162" height="60" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+    <rect x="296" y="300" width="162" height="60" rx="8" fill="#fdfaf0" stroke="#a8a29e" stroke-width="1.5"/>
     <text x="377" y="325" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Calculate Tax</text>
          <text x="377" y="343" text-anchor="middle" font-size="11" fill="#57534e">Regional rules</text>
   </g>
@@ -79,12 +79,12 @@
   </g>
     <g>
     <path d="M586,192 L668,140" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
-    <rect x="600.1" y="142" width="29.799999999999997" height="15" rx="3" fill="#ffffff"/>
+    <rect x="600.1" y="142" width="29.799999999999997" height="15" rx="3" fill="#fdfaf0"/>
                <text x="615" y="153" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Yes</text>
   </g>
     <g>
     <path d="M586,268 L668,322" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
-    <rect x="603.4" y="302" width="23.2" height="15" rx="3" fill="#ffffff"/>
+    <rect x="603.4" y="302" width="23.2" height="15" rx="3" fill="#fdfaf0"/>
                <text x="615" y="313" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">No</text>
   </g>
     <g>

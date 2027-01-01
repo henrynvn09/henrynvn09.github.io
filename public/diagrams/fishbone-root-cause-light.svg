@@ -11,7 +11,7 @@
     text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
   </style>
-  <rect width="760" height="460" rx="10" fill="#ffffff"/>
+  <rect width="760" height="460" rx="10" fill="#fdfaf0"/>
   
     <text x="24" y="34" font-size="15" font-weight="700" fill="#141413">Fishbone (Ishikawa) · Incident Root Cause Analysis</text>
     <!-- Main spine -->
