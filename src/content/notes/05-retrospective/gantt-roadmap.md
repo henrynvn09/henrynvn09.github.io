@@ -9,25 +9,10 @@ tags: [roadmap, gantt, milestones, scheduling, launch]
 tools: [Mermaid, Linear, Notion, Jira]
 ---
 
-```mermaid
-gantt
-    title v2.0 Launch Plan
-    dateFormat YYYY-MM-DD
-    axisFormat %b %d
-
-    section Discovery
-    User interviews & PRD         :done,    d1, 2026-01-05, 7d
-    Architecture RFC sign-off     :done,    d2, after d1, 4d
-
-    section Engineering
-    Database schema & API         :active,  e1, after d2, 10d
-    Web UI & Cmd+K search         :         e2, after d2, 12d
-    Integration & load testing    :         e3, after e1, 5d
-
-    section Launch
-    Internal dogfooding           :         l1, after e2, 4d
-    Public GA Release             :milestone, m1, after l1, 0d
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/gantt-roadmap-light.svg" alt="Gantt & Delivery Roadmap diagram" width="1200" height="268" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/gantt-roadmap-dark.svg" alt="Gantt & Delivery Roadmap diagram" width="1200" height="268" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

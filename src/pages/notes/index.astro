@@ -130,7 +130,7 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
             SWE & PM Diagrams by SDLC Phase
           </h1>
           <p class="mt-2.5 max-w-[660px] text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-            Every essential software engineering and product management diagram on one page — organized from discovery to retrospective with live Mermaid examples, copyable source, and concise use cases.
+            Every essential software engineering and product management diagram on one page — organized from discovery to retrospective with instant static diagrams and concise use cases.
           </p>
 
           <!-- Role Filter Pills -->
@@ -220,8 +220,6 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
     </div>
   </div>
 
-  <script src="../../scripts/mermaid-client.ts"></script>
-
   <script>
     const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-role-filter]');
     const noteSections = Array.from(document.querySelectorAll<HTMLElement>('[data-note-section]'));
@@ -278,8 +276,6 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
       if (tocCountEl) {
         tocCountEl.textContent = String(visibleCount);
       }
-
-      window.dispatchEvent(new CustomEvent('diagrams-visibility-change'));
     }
 
     filterButtons.forEach((btn) => {

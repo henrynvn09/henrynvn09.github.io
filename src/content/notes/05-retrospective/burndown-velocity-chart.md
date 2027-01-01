@@ -9,14 +9,10 @@ tags: [burndown, sprint, velocity, metrics, agile, charts]
 tools: [Mermaid, Linear Insights, Jira, Grafana]
 ---
 
-```mermaid
-xychart-beta
-    title "Sprint 14 Burndown (Remaining Story Points)"
-    x-axis [D1, D2, D3, D4, D5, D6, D7, D8, D9, D10]
-    y-axis "Points Remaining" 0 --> 45
-    line "Ideal" [40, 36, 31, 27, 22, 18, 13, 9, 4, 0]
-    line "Actual" [40, 38, 36, 35, 29, 26, 18, 12, 6, 3]
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/burndown-velocity-chart-light.svg" alt="Sprint Burndown & Trend Chart diagram" width="700" height="500" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/burndown-velocity-chart-dark.svg" alt="Sprint Burndown & Trend Chart diagram" width="700" height="500" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

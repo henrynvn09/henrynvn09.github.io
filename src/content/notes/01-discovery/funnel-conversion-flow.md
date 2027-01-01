@@ -9,16 +9,10 @@ tags: [funnel, conversion, growth, analytics, drop-off]
 tools: [Mermaid, Amplitude, Mixpanel]
 ---
 
-```mermaid
-flowchart LR
-    A["Landing Page<br/>10,000 visits (100%)"] --> B["Sign Up Started<br/>2,400 users (24%)"]
-    B --> C["Account Created<br/>1,680 users (16.8%)"]
-    C --> D["First Project Live<br/>890 users (8.9%)"]
-    D --> E["Day-7 Retained<br/>510 users (5.1%)"]
-
-    B -. "30% drop" .-> X1["OAuth / Form Friction"]
-    C -. "47% drop" .-> X2["Empty State Confusion"]
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/funnel-conversion-flow-light.svg" alt="Conversion & Funnel Flow diagram" width="1327" height="316" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/funnel-conversion-flow-dark.svg" alt="Conversion & Funnel Flow diagram" width="1327" height="316" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

@@ -13,12 +13,10 @@ A lightweight, self-hosted digital photo and video frame built for a **Raspberry
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Storage[("Local / NAS Media")] --> API["Go Media Stream API"]
-    API -->|HTTP Stream / Slideshow| MM["MagicMirror² Client"]
-    MM --> Display["Raspberry Pi 3B HDMI Display"]
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/self-host-digital-photo-frame-light.svg" alt="Self-Hosted Digital Photo Frame diagram" width="1051" height="106" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/self-host-digital-photo-frame-dark.svg" alt="Self-Hosted Digital Photo Frame diagram" width="1051" height="106" loading="lazy" decoding="async" />
+</figure>
 
 ## Key Highlights
 

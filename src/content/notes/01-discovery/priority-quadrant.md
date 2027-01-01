@@ -9,22 +9,10 @@ tags: [prioritization, strategy, impact-effort, risk, roadmap]
 tools: [Mermaid, FigJam, Notion]
 ---
 
-```mermaid
-quadrantChart
-    title Q1 Feature Prioritization (Impact vs. Effort)
-    x-axis Low Effort --> High Effort
-    y-axis Low Impact --> High Impact
-    quadrant-1 Strategic Bets
-    quadrant-2 Quick Wins
-    quadrant-3 Fill-Ins
-    quadrant-4 Time Sinks
-    Cmd+K Search: [0.22, 0.84]
-    OAuth Login: [0.35, 0.72]
-    Realtime Collab: [0.85, 0.90]
-    Custom Themes: [0.28, 0.34]
-    Legacy XML Export: [0.76, 0.22]
-    API Rate Limits: [0.42, 0.65]
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/priority-quadrant-light.svg" alt="Priority & Risk Quadrant (2×2) diagram" width="500" height="500" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/priority-quadrant-dark.svg" alt="Priority & Risk Quadrant (2×2) diagram" width="500" height="500" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

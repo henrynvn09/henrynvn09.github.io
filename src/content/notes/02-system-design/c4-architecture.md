@@ -9,29 +9,10 @@ tags: [architecture, c4, system-design, microservices, containers]
 tools: [Mermaid, Structurizr, Excalidraw]
 ---
 
-```mermaid
-flowchart TB
-    User["User<br/>(Browser / Mobile)"]
-
-    subgraph Platform["Product Platform Boundary"]
-        Web["Web App<br/>(Next.js / Astro)"]
-        API["Core API<br/>(Go / REST)"]
-        Worker["Async Worker<br/>(Queue Consumer)"]
-        DB[("Primary DB<br/>(PostgreSQL)")]
-        Queue[["Job Queue<br/>(Redis / SQS)"]]
-    end
-
-    Stripe["Stripe API<br/>(Billing)"]
-    S3[("Object Storage<br/>(S3 / R2)")]
-
-    User -->|HTTPS| Web
-    Web -->|JSON / REST| API
-    API -->|Reads & Writes| DB
-    API -->|Enqueue jobs| Queue
-    Worker -->|Consume| Queue
-    Worker -->|Write artifacts| S3
-    API -->|Webhooks & Checkout| Stripe
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/c4-architecture-light.svg" alt="C4 Architecture Diagram diagram" width="618" height="857" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/c4-architecture-dark.svg" alt="C4 Architecture Diagram diagram" width="618" height="857" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

@@ -9,26 +9,10 @@ tags: [observability, tracing, opentelemetry, latency, monitoring]
 tools: [Mermaid, OpenTelemetry, Grafana, Honeycomb]
 ---
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant Gateway as Edge Gateway
-    participant Service as Order Service
-    participant DB as Postgres
-    participant OTel as OTel Collector
-
-    Client->>Gateway: POST /orders
-    Note over Gateway: Inject traceparent ID
-    Gateway->>Service: Forward + traceparent (12ms)
-    Service->>DB: INSERT order (38ms)
-    DB-->>Service: 201 Created
-    Service-->>Gateway: 201 JSON (54ms)
-    Gateway-->>Client: 201 Response (68ms)
-
-    Gateway--)OTel: Span: gateway.http
-    Service--)OTel: Span: order.create + structured log
-    DB--)OTel: Span: sql.insert
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/request-lifecycle-observability-light.svg" alt="Request Lifecycle & Observability diagram" width="1209" height="671" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/request-lifecycle-observability-dark.svg" alt="Request Lifecycle & Observability diagram" width="1209" height="671" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

@@ -9,29 +9,10 @@ tags: [infrastructure, cloud, networking, devops, security]
 tools: [Mermaid, Eraser.io, Cloudcraft]
 ---
 
-```mermaid
-flowchart TB
-    Users(["Global Users"]) --> CDN["Edge CDN + WAF<br/>(Cloudflare)"]
-    CDN --> LB["Application Load Balancer"]
-
-    subgraph VPC["Private VPC (us-west-2)"]
-        subgraph AppTier["Stateless Compute (Auto-Scaling)"]
-            Pod1["API Instance A"]
-            Pod2["API Instance B"]
-        end
-        subgraph DataTier["Private Data Subnet"]
-            Cache[("Redis Cache")]
-            Primary[("Postgres Primary")]
-            Replica[("Read Replica")]
-        end
-    end
-
-    LB --> Pod1 & Pod2
-    Pod1 & Pod2 --> Cache
-    Pod1 & Pod2 --> Primary
-    Pod1 & Pod2 -. Read-only .-> Replica
-    Primary ==>|WAL Replication| Replica
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/deployment-topology-light.svg" alt="Deployment & Infra Topology diagram" width="554" height="1030" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/deployment-topology-dark.svg" alt="Deployment & Infra Topology diagram" width="554" height="1030" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

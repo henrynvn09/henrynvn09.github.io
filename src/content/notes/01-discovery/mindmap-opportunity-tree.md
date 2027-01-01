@@ -9,19 +9,10 @@ tags: [brainstorming, opportunity-solution-tree, discovery, ideation]
 tools: [Mermaid, Miro, Excalidraw]
 ---
 
-```mermaid
-mindmap
-  root((Increase Weekly Active Users))
-    Slow First-Time Setup
-      Auto-detect framework
-      One-click starter template
-    Low Return Visits
-      Weekly digest email
-      Saved filter presets
-    Hard to Share Work
-      Public read-only links
-      Embeddable preview cards
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/mindmap-opportunity-tree-light.svg" alt="Mindmap & Opportunity Tree diagram" width="1216" height="221" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/mindmap-opportunity-tree-dark.svg" alt="Mindmap & Opportunity Tree diagram" width="1216" height="221" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

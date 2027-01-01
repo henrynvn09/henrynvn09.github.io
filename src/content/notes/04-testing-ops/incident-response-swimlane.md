@@ -9,29 +9,10 @@ tags: [incident, on-call, sev1, runbook, sre, comms]
 tools: [Mermaid, PagerDuty, Notion]
 ---
 
-```mermaid
-flowchart TB
-    subgraph OnCall["On-Call SWE"]
-        direction LR
-        A1["Alert Fires"] --> A2["Ack & Assess"] --> A3["Rollback / Flag Off"] --> A4["Verify Recovery"]
-    end
-
-    subgraph IC["Incident Commander"]
-        direction LR
-        B1["Declare SEV-1"] --> B2["Coordinate Bridge"] --> B3["All-Clear & Postmortem"]
-    end
-
-    subgraph Comms["PM / Comms Lead"]
-        direction LR
-        C1["Post Status Page"] --> C2["Update Customers"] --> C3["Publish Resolution"]
-    end
-
-    A2 --> B1
-    B1 --> C1
-    A3 -. Status .-> B2
-    A4 --> B3
-    B3 --> C3
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/incident-response-swimlane-light.svg" alt="Incident Response Swimlane diagram" width="490" height="1397" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/incident-response-swimlane-dark.svg" alt="Incident Response Swimlane diagram" width="490" height="1397" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

@@ -9,25 +9,10 @@ tags: [api, auth, webhooks, concurrency, protocol]
 tools: [Mermaid, PlantUML, Sequencediagram.org]
 ---
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User
-    participant Web as Web Client
-    participant API as Auth API
-    participant Provider as OAuth Provider
-    participant DB as PostgreSQL
-
-    User->>Web: Click "Continue with GitHub"
-    Web->>Provider: Redirect with state + PKCE
-    Provider-->>Web: Callback with auth code
-    Web->>API: POST /auth/callback (code)
-    API->>Provider: Exchange code for access token
-    Provider-->>API: User profile + token
-    API->>DB: Upsert user & create session
-    DB-->>API: Session ID
-    API-->>Web: Set HttpOnly session cookie
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/sequence-diagram-light.svg" alt="Sequence Diagram diagram" width="1338" height="635" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/sequence-diagram-dark.svg" alt="Sequence Diagram diagram" width="1338" height="635" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

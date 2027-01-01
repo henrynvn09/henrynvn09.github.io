@@ -264,113 +264,49 @@
   background-color: var(--bg-subtle);
 }
 
-/* Interactive Mermaid Diagram Card */
-.diagram-card {
-  margin: 1.5rem 0;
+/* Static SVG Diagram Figure (pure CSS light/dark swap, zero JS) */
+.diagram-figure {
+  margin: 1.4rem 0;
+  padding: 1.25rem;
   border-radius: 12px;
   border: 1px solid var(--border);
   background-color: var(--bg-surface);
   box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-
-.diagram-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.5rem 0.85rem;
-  border-bottom: 1px solid var(--border);
-  background-color: var(--bg-subtle);
-}
-
-.diagram-badge {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.diagram-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.diagram-btn {
-  appearance: none;
-  border: 1px solid var(--border);
-  background-color: var(--bg-surface);
-  color: var(--ink-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 0.22rem 0.58rem;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-}
-
-.diagram-btn:hover {
-  background-color: var(--bg-hover);
-  color: var(--ink);
-  border-color: var(--border-strong);
-}
-
-.diagram-btn[aria-expanded="true"] {
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  border-color: transparent;
-}
-
-.diagram-stage {
-  padding: 1.5rem 1.25rem;
   display: flex;
   justify-content: center;
   align-items: center;
   overflow-x: auto;
-  min-height: 140px;
 }
 
-.diagram-stage svg {
+.diagram-img {
   max-width: 100%;
-  height: auto !important;
-  font-family: var(--font-sans) !important;
+  height: auto;
+  border-radius: 4px;
 }
 
-.diagram-loading {
-  font-size: 0.82rem;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
+.diagram-img-dark {
+  display: none;
 }
 
-.diagram-error {
-  font-size: 0.82rem;
-  color: light-dark(#b91c1c, #fca5a5);
-  font-family: var(--font-mono);
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  background-color: light-dark(rgba(220, 38, 38, 0.08), rgba(248, 113, 113, 0.12));
+.diagram-img-light {
+  display: block;
 }
 
-.diagram-source {
-  margin: 0;
-  padding: 1rem 1.15rem;
-  border-top: 1px solid var(--border);
-  background-color: var(--bg-subtle);
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.6;
-  color: var(--ink);
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .diagram-img-dark {
+    display: block;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .diagram-img-light {
+    display: none;
+  }
 }
 
-.diagram-source code {
-  background: none !important;
-  border: none !important;
-  padding: 0 !important;
-  font-size: inherit !important;
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .diagram-img-dark {
+  display: block;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .diagram-img-light {
+  display: none;
 }
 
 /* Search Dialog (Cmd+K) */

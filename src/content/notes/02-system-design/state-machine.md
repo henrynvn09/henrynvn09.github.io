@@ -9,19 +9,10 @@ tags: [state, lifecycle, orders, billing, workflows]
 tools: [Mermaid, XState / Stately, PlantUML]
 ---
 
-```mermaid
-stateDiagram-v2
-    [*] --> Draft
-    Draft --> PendingPayment : Submit order
-    PendingPayment --> Paid : Payment succeeded
-    PendingPayment --> Cancelled : Timeout / User cancel
-    Paid --> Shipped : Carrier pickup
-    Paid --> Refunded : Refund requested
-    Shipped --> Delivered : Proof of delivery
-    Delivered --> Refunded : Return approved
-    Cancelled --> [*]
-    Refunded --> [*]
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/state-machine-light.svg" alt="State Machine Diagram diagram" width="499" height="787" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/state-machine-dark.svg" alt="State Machine Diagram diagram" width="499" height="787" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

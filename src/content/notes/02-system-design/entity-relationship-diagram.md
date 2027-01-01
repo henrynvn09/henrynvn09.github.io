@@ -9,37 +9,10 @@ tags: [database, sql, schema, data-modeling, postgres]
 tools: [Mermaid, dbdiagram.io, Drizzle Studio]
 ---
 
-```mermaid
-erDiagram
-    USER ||--o{ WORKSPACE_MEMBER : belongs_to
-    WORKSPACE ||--o{ WORKSPACE_MEMBER : has
-    WORKSPACE ||--o{ PROJECT : owns
-    PROJECT ||--o{ ISSUE : contains
-    USER ||--o{ ISSUE : assigned_to
-
-    USER {
-        uuid id PK
-        string email UK
-        string name
-        timestamp created_at
-    }
-    WORKSPACE {
-        uuid id PK
-        string slug UK
-        string plan
-    }
-    PROJECT {
-        uuid id PK
-        uuid workspace_id FK
-        string key
-    }
-    ISSUE {
-        uuid id PK
-        uuid project_id FK
-        uuid assignee_id FK
-        string status
-    }
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/entity-relationship-diagram-light.svg" alt="Entity-Relationship Diagram (ERD) diagram" width="701" height="956" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/entity-relationship-diagram-dark.svg" alt="Entity-Relationship Diagram (ERD) diagram" width="701" height="956" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

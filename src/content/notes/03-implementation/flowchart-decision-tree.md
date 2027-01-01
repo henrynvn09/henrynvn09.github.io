@@ -9,16 +9,10 @@ tags: [logic, branching, rules, permissions, algorithm]
 tools: [Mermaid, Excalidraw, Lucidchart]
 ---
 
-```mermaid
-flowchart TD
-    Start(["Incoming API Request"]) --> Auth{"Valid JWT?"}
-    Auth -- No --> R401["Return 401 Unauthorized"]
-    Auth -- Yes --> Rate{"Under Rate Limit?"}
-    Rate -- No --> R429["Return 429 + Retry-After"]
-    Rate -- Yes --> Cache{"Cache Hit?"}
-    Cache -- Yes --> Fast["Return Cached Payload"]
-    Cache -- No --> Query["Query DB & Hydrate Cache"] --> OK["Return 200 OK"]
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/flowchart-decision-tree-light.svg" alt="Flowchart & Decision Tree diagram" width="659" height="1099" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/flowchart-decision-tree-dark.svg" alt="Flowchart & Decision Tree diagram" width="659" height="1099" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

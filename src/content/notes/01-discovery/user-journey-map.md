@@ -9,18 +9,10 @@ tags: [ux, discovery, onboarding, sentiment, customer-experience]
 tools: [Mermaid, FigJam, Miro]
 ---
 
-```mermaid
-journey
-    title New User Onboarding Flow
-    section Sign Up
-      Land on homepage: 4: User
-      Click Sign Up with GitHub: 5: User
-      Wait for email verification: 2: User
-    section First Value
-      Connect first repository: 4: User
-      Configure build settings: 2: User, Docs
-      See live deployed site: 5: User
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/user-journey-map-light.svg" alt="User Journey Map diagram" width="1438" height="476" fetchpriority="high" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/user-journey-map-dark.svg" alt="User Journey Map diagram" width="1438" height="476" fetchpriority="high" decoding="async" />
+</figure>
 
 ## Use Cases
 

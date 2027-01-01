@@ -9,29 +9,10 @@ tags: [oop, interfaces, domain-model, architecture, typescript]
 tools: [Mermaid, PlantUML]
 ---
 
-```mermaid
-classDiagram
-    class NotificationService {
-        -Channel[] channels
-        +notify(userId, payload) Promise~void~
-    }
-    class Channel {
-        <<interface>>
-        +send(recipient, message) Promise~Result~
-    }
-    class EmailChannel {
-        -SmtpClient client
-        +send(recipient, message) Promise~Result~
-    }
-    class PushChannel {
-        -FcmClient client
-        +send(recipient, message) Promise~Result~
-    }
-
-    NotificationService --> Channel : dispatches via
-    Channel <|.. EmailChannel : implements
-    Channel <|.. PushChannel : implements
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/class-domain-diagram-light.svg" alt="Class & Domain Model diagram" width="805" height="576" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/class-domain-diagram-dark.svg" alt="Class & Domain Model diagram" width="805" height="576" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

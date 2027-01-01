@@ -9,17 +9,10 @@ tags: [etl, data, streaming, dag, analytics, batch]
 tools: [Mermaid, dbt, Airflow, Dagster]
 ---
 
-```mermaid
-flowchart LR
-    App["App Events<br/>(SDK / API)"] --> Kafka[["Kafka Topic<br/>raw_events"]]
-    DB[("Postgres CDC")] --> Kafka
-    Kafka --> Clean["Stream Normalizer<br/>(Dedup + Validate)"]
-    Clean --> Lake[("Raw Lake<br/>Parquet / S3")]
-    Clean --> Realtime["Metrics Aggregator"]
-    Lake --> DBT["Nightly Warehouse<br/>Transforms (dbt)"]
-    DBT --> BI["Product Dashboards"]
-    Realtime --> Alerts["Anomaly Alerts"]
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/data-pipeline-dag-light.svg" alt="Data Pipeline & DAG diagram" width="1317" height="236" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/data-pipeline-dag-dark.svg" alt="Data Pipeline & DAG diagram" width="1317" height="236" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 

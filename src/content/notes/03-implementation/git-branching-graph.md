@@ -9,21 +9,10 @@ tags: [git, release, ci-cd, trunk-based, hotfix]
 tools: [Mermaid]
 ---
 
-```mermaid
-gitGraph
-    commit id: "init"
-    branch feat/search
-    checkout feat/search
-    commit id: "index-json"
-    commit id: "cmd-k-ui"
-    checkout main
-    merge feat/search tag: "v1.1.0"
-    branch hotfix/safari-dialog
-    checkout hotfix/safari-dialog
-    commit id: "fix-backdrop"
-    checkout main
-    merge hotfix/safari-dialog tag: "v1.1.1"
-```
+<figure class="diagram-figure">
+  <img class="diagram-img diagram-img-light" src="/diagrams/git-branching-graph-light.svg" alt="Git Branching Strategy (gitGraph) diagram" width="514" height="291" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/git-branching-graph-dark.svg" alt="Git Branching Strategy (gitGraph) diagram" width="514" height="291" loading="lazy" decoding="async" />
+</figure>
 
 ## Use Cases
 
