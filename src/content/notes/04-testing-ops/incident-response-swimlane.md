@@ -10,8 +10,8 @@ tools: [Mermaid, PagerDuty, Notion]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/incident-response-swimlane-light.svg" alt="Incident Response Swimlane diagram" width="490" height="1397" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/incident-response-swimlane-dark.svg" alt="Incident Response Swimlane diagram" width="490" height="1397" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/incident-response-swimlane-light.svg" alt="Incident Response Swimlane diagram" width="444" height="1298" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/incident-response-swimlane-dark.svg" alt="Incident Response Swimlane diagram" width="444" height="1298" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this in on-call runbooks to clarify exact handoffs between mitigation, incident command, and status-page updates during an outage.

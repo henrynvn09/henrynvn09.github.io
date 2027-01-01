@@ -354,7 +354,24 @@ dialog.search-dialog::backdrop {
   background-color: var(--pm-bg);
 }
 
-/* Notes View Switcher: Grid Mode (zero duplicated DOM, instant CSS toggle) */
+/* Notes View Switcher: Grid Mode (full-width 1600px, hidden left TOC, large legible cards) */
+[data-notes-root][data-view="grid"] {
+  max-width: 1600px;
+}
+
+[data-notes-root][data-view="grid"] .notes-shell {
+  display: block;
+}
+
+[data-notes-root][data-view="grid"] .notes-sidebar,
+[data-notes-root][data-view="grid"] .notes-mobile-toc {
+  display: none;
+}
+
+[data-notes-root][data-view="grid"] .notes-phase-bar {
+  display: flex;
+}
+
 [data-notes-root][data-view="grid"] .notes-main {
   max-width: none;
 }
@@ -362,16 +379,16 @@ dialog.search-dialog::backdrop {
 [data-notes-root][data-view="grid"] .phase-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 820px) {
   [data-notes-root][data-view="grid"] .phase-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1500px) {
   [data-notes-root][data-view="grid"] .phase-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -385,11 +402,11 @@ dialog.search-dialog::backdrop {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   background-color: var(--bg-surface);
-  padding: 1rem;
+  padding: 1.25rem;
   cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
 }
 
 [data-notes-root][data-view="grid"] .note-article:hover {
@@ -398,12 +415,12 @@ dialog.search-dialog::backdrop {
 }
 
 [data-notes-root][data-view="grid"] .note-article h3 {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.35;
 }
 
 [data-notes-root][data-view="grid"] .note-desc {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   margin-top: 0.35rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -419,19 +436,20 @@ dialog.search-dialog::backdrop {
 }
 
 [data-notes-root][data-view="grid"] .note-prose {
-  margin-top: 0.75rem;
+  margin-top: 0.9rem;
+  flex: 1;
 }
 
 [data-notes-root][data-view="grid"] .diagram-figure {
   margin: 0;
-  padding: 0.75rem;
-  height: 175px;
+  padding: 1rem;
+  height: 320px;
   box-shadow: none;
   overflow: hidden;
 }
 
 [data-notes-root][data-view="grid"] .diagram-img {
-  max-height: 150px;
+  max-height: 288px;
   max-width: 100%;
   width: auto;
   object-fit: contain;
@@ -439,6 +457,41 @@ dialog.search-dialog::backdrop {
 
 [data-notes-root][data-view="grid"] .note-grid-hint {
   display: flex;
+}
+
+/* Grid Lightbox Modal */
+dialog.diagram-lightbox {
+  width: min(1060px, calc(100vw - 2rem));
+  max-height: min(90dvh, 880px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background-color: var(--bg-surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+dialog.diagram-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.diagram-lightbox::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(5px);
+}
+
+.lightbox-body .diagram-figure {
+  margin: 0 0 1.25rem;
+  padding: 1.5rem;
+}
+
+.lightbox-body .diagram-img {
+  max-height: 60dvh;
+  width: auto;
+  object-fit: contain;
 }
 
 /* Filter pill buttons (notes & projects) */

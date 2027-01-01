@@ -10,8 +10,8 @@ tools: [Mermaid, Eraser.io, Cloudcraft]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/deployment-topology-light.svg" alt="Deployment & Infra Topology diagram" width="554" height="1030" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/deployment-topology-dark.svg" alt="Deployment & Infra Topology diagram" width="554" height="1030" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/deployment-topology-light.svg" alt="Deployment & Infra Topology diagram" width="1472" height="316" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/deployment-topology-dark.svg" alt="Deployment & Infra Topology diagram" width="1472" height="316" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this in production readiness reviews to document public vs. private VPC subnets, load balancers, auto-scaling, and DB failover.

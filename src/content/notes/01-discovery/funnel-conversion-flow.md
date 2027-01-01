@@ -10,8 +10,8 @@ tools: [Mermaid, Amplitude, Mixpanel]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/funnel-conversion-flow-light.svg" alt="Conversion & Funnel Flow diagram" width="1327" height="316" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/funnel-conversion-flow-dark.svg" alt="Conversion & Funnel Flow diagram" width="1327" height="316" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/funnel-conversion-flow-light.svg" alt="Conversion & Funnel Flow diagram" width="696" height="730" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/funnel-conversion-flow-dark.svg" alt="Conversion & Funnel Flow diagram" width="696" height="730" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this to pinpoint which step in signup, activation, or checkout drops users most so you instrument and optimize the right bottleneck.

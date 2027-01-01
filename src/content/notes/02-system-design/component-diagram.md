@@ -10,8 +10,8 @@ tools: [PlantUML, Visual Paradigm, Lucidchart]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/component-diagram-light.svg" alt="UML Component Diagram" width="466" height="984" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/component-diagram-dark.svg" alt="UML Component Diagram" width="466" height="984" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/component-diagram-light.svg" alt="UML Component Diagram" width="1944" height="239" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/component-diagram-dark.svg" alt="UML Component Diagram" width="1944" height="239" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this to define clean module boundaries and swappable adapter interfaces (e.g., payment or storage providers) inside a service.

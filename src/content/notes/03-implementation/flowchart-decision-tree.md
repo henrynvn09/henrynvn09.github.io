@@ -10,8 +10,8 @@ tools: [Mermaid, Excalidraw, Lucidchart]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/flowchart-decision-tree-light.svg" alt="Flowchart & Decision Tree diagram" width="659" height="1099" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/flowchart-decision-tree-dark.svg" alt="Flowchart & Decision Tree diagram" width="659" height="1099" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/flowchart-decision-tree-light.svg" alt="Flowchart & Decision Tree diagram" width="1466" height="382" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/flowchart-decision-tree-dark.svg" alt="Flowchart & Decision Tree diagram" width="1466" height="382" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this before coding complex middleware, validation, permissions, or retry branching so every yes/no path is covered.

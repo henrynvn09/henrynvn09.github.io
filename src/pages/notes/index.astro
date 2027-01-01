@@ -30,8 +30,8 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
   wide
 >
   <div id="notes-root" data-notes-root data-view="list" class="mx-auto max-w-[1360px] px-5 sm:px-6">
-    <!-- Mobile Table of Contents Disclosure -->
-    <div class="border-b border-[var(--border)] py-3 lg:hidden">
+    <!-- Mobile Table of Contents Disclosure (List view) -->
+    <div class="notes-mobile-toc border-b border-[var(--border)] py-3 lg:hidden">
       <details id="mobile-toc" class="group">
         <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-[var(--ink)]">
           <span>Table of Contents ({totalNotes} diagrams)</span>
@@ -69,9 +69,26 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
       </details>
     </div>
 
-    <div class="grid grid-cols-1 gap-10 py-8 lg:grid-cols-[268px_minmax(0,1fr)]">
-      <!-- Left Sticky Table of Contents -->
-      <aside class="hidden lg:block">
+    <!-- Sticky Top Phase Jump Bar (Grid view only) -->
+    <nav
+      aria-label="SDLC phases"
+      class="notes-phase-bar sticky top-14 z-30 -mx-5 hidden items-center gap-1.5 overflow-x-auto border-b border-[var(--border)] bg-[var(--bg)]/90 px-5 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6"
+    >
+      {renderedGroups.map(({ phase, notes }) => (
+        <a
+          href={`#${phase.id}`}
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+        >
+          <span class="font-mono text-[10.5px] text-[var(--accent)]">{phase.step}</span>
+          <span>{phase.label}</span>
+          <span class="font-mono text-[10.5px] text-[var(--ink-muted)]">({notes.length})</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="notes-shell grid grid-cols-1 gap-10 py-8 lg:grid-cols-[268px_minmax(0,1fr)]">
+      <!-- Left Sticky Table of Contents (List view) -->
+      <aside class="notes-sidebar hidden lg:block">
         <nav
           aria-label="Table of Contents"
           class="thin-scroll sticky top-20 max-h-[calc(100dvh-6rem)] space-y-5 overflow-y-auto pr-4 pb-10"
@@ -181,6 +198,8 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
                   <article
                     id={anchor}
                     data-note-section={anchor}
+                    data-note-title={note.data.title}
+                    data-note-phase={`${phase.step} · ${phase.label}`}
                     class="note-article border-b border-[var(--border)] pb-12 last:border-b-0 last:pb-0"
                   >
                     <div class="flex flex-wrap items-start justify-between gap-3">
@@ -215,7 +234,7 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
 
                     <div class="note-grid-hint mt-3 hidden items-center justify-between pt-1 text-[11px] font-medium text-[var(--ink-muted)]">
                       <span class="truncate font-mono">{note.data.diagramType}</span>
-                      <span class="shrink-0 text-[var(--accent)]">Inspect →</span>
+                      <span class="shrink-0 text-[var(--accent)]">Zoom ↗</span>
                     </div>
                   </article>
                 ))}
@@ -226,6 +245,61 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
       </main>
     </div>
   </div>
+
+  <!-- Full-Size Diagram Lightbox Modal (for Grid view) -->
+  <dialog
+    id="diagram-lightbox"
+    class="diagram-lightbox"
+    closedby="any"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-[var(--border)] px-5 py-3.5">
+      <div class="min-w-0">
+        <p id="lightbox-phase" class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-muted)]"></p>
+        <h2 id="lightbox-title" class="mt-0.5 truncate text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]"></h2>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          id="lightbox-open-list"
+          class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer"
+        >
+          Open in List
+        </button>
+        <form method="dialog">
+          <button
+            type="submit"
+            class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] cursor-pointer"
+            aria-label="Close diagram preview"
+          >
+            ESC
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="lightbox-body" class="lightbox-body prose-editorial thin-scroll flex-1 overflow-y-auto px-6 py-5"></div>
+
+    <div class="flex items-center justify-between border-t border-[var(--border)] bg-[var(--bg-subtle)] px-5 py-2.5 text-xs">
+      <button
+        type="button"
+        id="lightbox-prev"
+        class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 font-medium text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
+      >
+        <span>←</span>
+        <span id="lightbox-prev-label" class="max-w-[180px] truncate">Previous</span>
+      </button>
+      <span id="lightbox-counter" class="font-mono text-[11px] text-[var(--ink-muted)]"></span>
+      <button
+        type="button"
+        id="lightbox-next"
+        class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 font-medium text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
+      >
+        <span id="lightbox-next-label" class="max-w-[180px] truncate">Next</span>
+        <span>→</span>
+      </button>
+    </div>
+  </dialog>
 
   <script>
     const notesRoot = document.getElementById('notes-root');
@@ -262,22 +336,99 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
       });
     });
 
-    // Clicking a card in Grid view opens it in full List view right at that diagram
-    noteSections.forEach((article) => {
+    // Grid Lightbox modal logic
+    const lightbox = document.getElementById('diagram-lightbox') as HTMLDialogElement | null;
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxPhase = document.getElementById('lightbox-phase');
+    const lightboxBody = document.getElementById('lightbox-body');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    const lightboxPrevLabel = document.getElementById('lightbox-prev-label');
+    const lightboxNextLabel = document.getElementById('lightbox-next-label');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const lightboxOpenList = document.getElementById('lightbox-open-list');
+
+    let lightboxIndex = 0;
+
+    function renderLightbox(idx: number) {
+      const total = noteSections.length;
+      if (total === 0 || !lightboxBody || !lightboxTitle || !lightboxPhase) return;
+      lightboxIndex = (idx + total) % total;
+      const article = noteSections[lightboxIndex];
+      const prevArticle = noteSections[(lightboxIndex - 1 + total) % total];
+      const nextArticle = noteSections[(lightboxIndex + 1) % total];
+
+      lightboxTitle.textContent = article.dataset.noteTitle ?? '';
+      lightboxPhase.textContent = article.dataset.notePhase ?? '';
+
+      const desc = article.querySelector('.note-desc')?.textContent ?? '';
+      const proseHtml = article.querySelector('.note-prose')?.innerHTML ?? '';
+      lightboxBody.innerHTML = `<p class="mb-4 text-sm text-[var(--ink-secondary)]">${desc}</p>${proseHtml}`;
+      lightboxBody.scrollTop = 0;
+
+      if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${total}`;
+      if (lightboxPrevLabel) lightboxPrevLabel.textContent = prevArticle.dataset.noteTitle ?? 'Previous';
+      if (lightboxNextLabel) lightboxNextLabel.textContent = nextArticle.dataset.noteTitle ?? 'Next';
+    }
+
+    function openLightboxAt(idx: number) {
+      if (!lightbox) return;
+      renderLightbox(idx);
+      if (!lightbox.open) {
+        lightbox.showModal();
+      }
+    }
+
+    // Clicking a card in Grid view opens the full-size Lightbox modal
+    noteSections.forEach((article, idx) => {
       article.addEventListener('click', (event) => {
         if (notesRoot?.dataset.view !== 'grid') return;
         const target = event.target as HTMLElement | null;
         if (target?.closest('a')) return;
-        const id = article.id;
-        setView('list', true);
-        clickLockUntil = Date.now() + 700;
-        setActiveToc(id);
-        history.replaceState(null, '', `#${id}`);
-        requestAnimationFrame(() => {
-          article.scrollIntoView({ behavior: 'auto', block: 'start' });
-        });
+        openLightboxAt(idx);
       });
     });
+
+    lightboxPrev?.addEventListener('click', () => renderLightbox(lightboxIndex - 1));
+    lightboxNext?.addEventListener('click', () => renderLightbox(lightboxIndex + 1));
+
+    lightboxOpenList?.addEventListener('click', () => {
+      const article = noteSections[lightboxIndex];
+      if (!article) return;
+      lightbox?.close();
+      setView('list', true);
+      clickLockUntil = Date.now() + 700;
+      setActiveToc(article.id);
+      history.replaceState(null, '', `#${article.id}`);
+      requestAnimationFrame(() => {
+        article.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (!lightbox?.open) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        renderLightbox(lightboxIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        renderLightbox(lightboxIndex + 1);
+      }
+    });
+
+    // Safari fallback for closedby="any" light-dismiss
+    if (lightbox && !('closedBy' in HTMLDialogElement.prototype)) {
+      lightbox.addEventListener('click', (event) => {
+        if (event.target !== lightbox) return;
+        const rect = lightbox.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) lightbox.close();
+      });
+    }
 
     // Restore saved or URL-specified view (?view=grid)
     try {

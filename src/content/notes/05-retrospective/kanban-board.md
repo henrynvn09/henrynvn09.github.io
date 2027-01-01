@@ -10,8 +10,8 @@ tools: [Linear, Jira, GitHub Projects]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/kanban-board-light.svg" alt="Kanban Board diagram" width="1316" height="216" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/kanban-board-dark.svg" alt="Kanban Board diagram" width="1316" height="216" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/kanban-board-light.svg" alt="Kanban Board diagram" width="506" height="910" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/kanban-board-dark.svg" alt="Kanban Board diagram" width="506" height="910" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this for continuous-delivery or on-call workstreams to cap WIP and expose bottlenecks like overflowing PR review queues.
