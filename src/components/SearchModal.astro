@@ -125,6 +125,12 @@
         `;
       })
       .join('');
+
+    resultsEl.querySelectorAll<HTMLAnchorElement>('[data-search-item]').forEach((link) => {
+      link.addEventListener('click', () => {
+        dialog?.close();
+      });
+    });
   }
 
   function updateActive(nextIdx: number) {

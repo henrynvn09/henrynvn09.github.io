@@ -32,4 +32,4 @@ gitGraph
 - **CI/CD trigger planning**: Clarify which branch merges or semver tags kick off staging vs. production deploys.
 - **Onboarding**: Prevent messy rebases and broken release branches for new contributors.
 
-> **Skip when:** You want to visualize a high-level schedule with calendar dates rather than branch topology — use a [Gantt Roadmap](/notes/05-retrospective/gantt-roadmap).
+> **Skip when:** You want to visualize a high-level schedule with calendar dates rather than branch topology — use a [Gantt Roadmap](#gantt-roadmap).

@@ -181,34 +181,55 @@ function getMermaidConfig(theme: 'light' | 'dark') {
 
 let renderRun = 0;
 
-async function renderAllDiagrams() {
+function isElementVisible(el: HTMLElement): boolean {
+  return el.offsetParent !== null;
+}
+
+async function renderCard(card: HTMLElement, runId: number, idx: number, theme: 'light' | 'dark') {
+  const stage = card.querySelector<HTMLElement>('[data-diagram-stage]');
+  const sourceCode = card.querySelector<HTMLElement>('[data-diagram-source] code');
+  if (!stage || !sourceCode) return;
+
+  const source = sourceCode.textContent?.trim() ?? '';
+  if (!source) return;
+
+  if (!isElementVisible(card)) {
+    card.dataset.staleTheme = 'true';
+    return;
+  }
+
+  try {
+    const uniqueId = `mmd-${runId}-${idx}`;
+    const { svg, bindFunctions } = await mermaid.render(uniqueId, source);
+    if (runId !== renderRun) return;
+    stage.innerHTML = svg;
+    bindFunctions?.(stage);
+    card.dataset.renderedTheme = theme;
+    delete card.dataset.staleTheme;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Unable to render Mermaid diagram';
+    stage.innerHTML = `<div class="diagram-error">Diagram error: ${msg.replaceAll('<', '&lt;')}</div>`;
+  }
+}
+
+async function renderAllDiagrams(onlyStale = false) {
   const cards = document.querySelectorAll<HTMLElement>('[data-diagram-card]');
   if (!cards.length) return;
 
-  renderRun += 1;
-  const runId = renderRun;
   const theme = getResolvedTheme();
   mermaid.initialize(getMermaidConfig(theme));
 
+  if (!onlyStale) {
+    renderRun += 1;
+  }
+  const runId = renderRun;
+
   for (let i = 0; i < cards.length; i += 1) {
     const card = cards[i];
-    const stage = card.querySelector<HTMLElement>('[data-diagram-stage]');
-    const sourceCode = card.querySelector<HTMLElement>('[data-diagram-source] code');
-    if (!stage || !sourceCode) continue;
-
-    const source = sourceCode.textContent?.trim() ?? '';
-    if (!source) continue;
-
-    try {
-      const uniqueId = `mmd-${runId}-${i}`;
-      const { svg, bindFunctions } = await mermaid.render(uniqueId, source);
-      if (runId !== renderRun) return;
-      stage.innerHTML = svg;
-      bindFunctions?.(stage);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Unable to render Mermaid diagram';
-      stage.innerHTML = `<div class="diagram-error">Diagram error: ${msg.replaceAll('<', '&lt;')}</div>`;
+    if (onlyStale && card.dataset.renderedTheme === theme && !card.dataset.staleTheme) {
+      continue;
     }
+    await renderCard(card, runId, i, theme);
   }
 }
 
@@ -257,9 +278,19 @@ function bindCardControls() {
   });
 }
 
-function initDiagrams() {
+let hasSyncedInitialHash = false;
+
+async function initDiagrams() {
   bindCardControls();
-  void renderAllDiagrams();
+  await renderAllDiagrams(false);
+  if (!hasSyncedInitialHash && window.location.hash) {
+    hasSyncedInitialHash = true;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  }
 }
 
 if (document.readyState === 'loading') {
@@ -269,12 +300,16 @@ if (document.readyState === 'loading') {
 }
 
 window.addEventListener('theme-change', () => {
-  void renderAllDiagrams();
+  void renderAllDiagrams(false);
+});
+
+window.addEventListener('diagrams-visibility-change', () => {
+  void renderAllDiagrams(true);
 });
 
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   if (!meta || meta.content === 'light dark') {
-    void renderAllDiagrams();
+    void renderAllDiagrams(false);
   }
 });

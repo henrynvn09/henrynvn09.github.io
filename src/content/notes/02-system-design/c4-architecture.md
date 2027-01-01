@@ -40,4 +40,4 @@ flowchart TB
 - **PM / Engineering kickoff**: Clarify which external dependencies (Stripe, Auth0, LLMs) introduce cost, latency, or vendor risk.
 - **Zooming by audience**: Show **Context** (boxes = systems) to PMs/leadership, and **Container/Component** level to engineers.
 
-> **Skip when:** You need to show the exact step-by-step timing or order of calls across services — use a [Sequence Diagram](/notes/02-system-design/sequence-diagram).
+> **Skip when:** You need to show the exact step-by-step timing or order of calls across services — use a [Sequence Diagram](#sequence-diagram).

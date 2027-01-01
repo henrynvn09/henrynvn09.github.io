@@ -25,4 +25,4 @@ xychart-beta
 - **Latency & error trends (SWE)**: Visualize p50/p95/p99 latency or weekly crash rates across releases in engineering reviews.
 - **Capacity forecasting**: Track completed points or PR throughput over 6+ sprints to calibrate realistic team commitments.
 
-> **Skip when:** You need to show proportional breakdown of a single total rather than change over time — use a [Metrics Breakdown Chart](/notes/05-retrospective/metrics-breakdown-pie).
+> **Skip when:** You need to show proportional breakdown of a single total rather than change over time — use a [Metrics Breakdown Chart](#metrics-breakdown-pie).

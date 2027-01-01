@@ -29,4 +29,4 @@ journey
 - **Feature scoping**: Separate "happy path" steps from edge cases that need fallback UX before writing a PRD.
 - **Support & churn triage**: Map recurring user complaints directly onto the lifecycle stage where friction originates.
 
-> **Skip when:** You need conditional branching logic or technical API error paths — use a [Flowchart](/notes/03-implementation/flowchart-decision-tree) or [Sequence Diagram](/notes/02-system-design/sequence-diagram) instead.
+> **Skip when:** You need conditional branching logic or technical API error paths — use a [Flowchart](#flowchart-decision-tree) or [Sequence Diagram](#sequence-diagram) instead.

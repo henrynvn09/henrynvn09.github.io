@@ -1,170 +1,347 @@
 ---
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getNotesGroupedByPhase, getNoteUrl } from '../../lib/notes';
+import { getNotesGroupedByPhase, getNoteAnchor } from '../../lib/notes';
 
 const phaseGroups = await getNotesGroupedByPhase();
-const totalNotes = phaseGroups.reduce((acc, g) => acc + g.notes.length, 0);
+
+const renderedGroups = await Promise.all(
+  phaseGroups.map(async ({ phase, notes }) => ({
+    phase,
+    notes: await Promise.all(
+      notes.map(async (note) => {
+        const { Content } = await render(note);
+        return {
+          note,
+          anchor: getNoteAnchor(note),
+          Content,
+        };
+      })
+    ),
+  }))
+);
+
+const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
 ---
 
 <BaseLayout
-  title="Diagram Notes"
-  description="Concise SWE & PM diagram cheat-sheets organized across the five phases of the software development lifecycle."
+  title="SDLC Diagram Notes"
+  description="All 18 SWE & PM diagram cheat-sheets on one scannable page, organized by SDLC phase with a sticky table of contents."
+  wide
 >
-  <main class="mx-auto max-w-[960px] px-5 pt-12 pb-6 sm:px-6 sm:pt-16">
-    <div class="border-b border-[var(--border)] pb-8">
-      <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-        Knowledge Base · {totalNotes} Cheat-Sheets
-      </p>
-      <h1 class="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
-        SWE & PM Diagrams by SDLC Phase
-      </h1>
-      <p class="mt-2.5 max-w-[650px] text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-        Pick the right visual artifact for each stage of shipping software. Every page includes a live theme-aware Mermaid example, copyable source, and concise use cases.
-      </p>
-
-      <!-- Filter Bar + Quick Phase Jump -->
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter diagrams by role">
-          <button
-            type="button"
-            data-role-filter="all"
-            aria-pressed="true"
-            class="role-filter-btn rounded-lg border border-[var(--border-strong)] bg-[var(--ink)] px-3 py-1.5 text-xs font-medium text-[var(--bg)] transition-colors cursor-pointer"
-          >
-            All ({totalNotes})
-          </button>
-          <button
-            type="button"
-            data-role-filter="SWE"
-            aria-pressed="false"
-            class="role-filter-btn rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            SWE
-          </button>
-          <button
-            type="button"
-            data-role-filter="PM"
-            aria-pressed="false"
-            class="role-filter-btn rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            PM
-          </button>
-          <button
-            type="button"
-            data-role-filter="both"
-            aria-pressed="false"
-            class="role-filter-btn rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            Shared (SWE + PM)
-          </button>
-        </div>
-
-        <nav aria-label="Jump to SDLC phase" class="hidden items-center gap-3 text-xs text-[var(--ink-muted)] md:flex">
-          {phaseGroups.map(({ phase }) => (
-            <a href={`#${phase.id}`} class="transition-colors hover:text-[var(--ink)]">
-              <span class="font-mono">{phase.step}</span> {phase.shortLabel}
-            </a>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-6">
+    <!-- Mobile Table of Contents Disclosure -->
+    <div class="border-b border-[var(--border)] py-3 lg:hidden">
+      <details id="mobile-toc" class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-[var(--ink)]">
+          <span>Table of Contents ({totalNotes} diagrams)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-[var(--ink-muted)] transition-transform group-open:rotate-180" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </summary>
+        <nav aria-label="Table of Contents" class="mt-3 space-y-4 pb-2">
+          {renderedGroups.map(({ phase, notes }) => (
+            <div data-toc-phase={phase.id}>
+              <a
+                href={`#${phase.id}`}
+                data-mobile-toc-link
+                class="mb-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              >
+                <span class="font-mono">{phase.step}</span>
+                <span>{phase.label}</span>
+              </a>
+              <ul class="space-y-0.5 border-l border-[var(--border)] pl-3">
+                {notes.map(({ note, anchor }) => (
+                  <li
+                    data-toc-item={anchor}
+                    data-roles={note.data.roles.join(',')}
+                    data-both={note.data.roles.includes('SWE') && note.data.roles.includes('PM') ? 'true' : 'false'}
+                  >
+                    <a
+                      href={`#${anchor}`}
+                      data-mobile-toc-link
+                      class="block rounded-md px-2 py-1 text-sm text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
+                    >
+                      {note.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </nav>
-      </div>
+      </details>
     </div>
 
-    <!-- SDLC Phase Sections -->
-    <div class="mt-10 space-y-12">
-      {phaseGroups.map(({ phase, notes }) => (
-        <section id={phase.id} data-phase-section class="scroll-mt-20">
-          <div class="mb-4 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-            <div class="flex items-baseline gap-2.5">
-              <span class="font-mono text-xs font-medium text-[var(--ink-muted)]">{phase.step}</span>
-              <h2 class="text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]">
-                {phase.label}
-              </h2>
+    <div class="grid grid-cols-1 gap-10 py-8 lg:grid-cols-[268px_minmax(0,1fr)]">
+      <!-- Left Sticky Table of Contents -->
+      <aside class="hidden lg:block">
+        <nav
+          aria-label="Table of Contents"
+          class="thin-scroll sticky top-20 max-h-[calc(100dvh-6rem)] space-y-5 overflow-y-auto pr-4 pb-10"
+        >
+          <div class="flex items-center justify-between px-2">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--ink-muted)]">
+              Table of Contents
+            </span>
+            <span id="toc-visible-count" class="font-mono text-[11px] text-[var(--ink-muted)]">
+              {totalNotes}
+            </span>
+          </div>
+
+          {renderedGroups.map(({ phase, notes }) => (
+            <div data-toc-phase={phase.id}>
+              <a
+                href={`#${phase.id}`}
+                class="mb-1.5 flex items-center gap-2 rounded-md px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+              >
+                <span class="font-mono text-[10px]">{phase.step}</span>
+                <span>{phase.label}</span>
+              </a>
+              <ul class="space-y-0.5 border-l border-[var(--border)] pl-2.5">
+                {notes.map(({ note, anchor }) => (
+                  <li
+                    data-toc-item={anchor}
+                    data-roles={note.data.roles.join(',')}
+                    data-both={note.data.roles.includes('SWE') && note.data.roles.includes('PM') ? 'true' : 'false'}
+                  >
+                    <a
+                      href={`#${anchor}`}
+                      data-toc-link={anchor}
+                      class="block truncate rounded-md px-2.5 py-1.5 text-[13px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-subtle)]/70 hover:text-[var(--ink)]"
+                    >
+                      {note.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p class="text-xs text-[var(--ink-muted)]">{phase.summary}</p>
-          </div>
+          ))}
+        </nav>
+      </aside>
 
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {notes.map((note) => {
-              const rolesCsv = note.data.roles.join(',');
-              const isBoth = note.data.roles.includes('SWE') && note.data.roles.includes('PM');
-              return (
-                <a
-                  href={getNoteUrl(note)}
-                  data-note-card
-                  data-roles={rolesCsv}
-                  data-both={isBoth ? 'true' : 'false'}
-                  class="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/40"
-                >
-                  <div>
-                    <div class="flex items-start justify-between gap-3">
-                      <h3 class="text-[15px] font-semibold tracking-[-0.015em] text-[var(--ink)] group-hover:text-[var(--accent)]">
-                        {note.data.title}
-                      </h3>
-                      <div class="flex shrink-0 items-center gap-1">
-                        {note.data.roles.map((role) => (
-                          <span class:list={['role-pill', role === 'SWE' ? 'role-pill-swe' : 'role-pill-pm']}>
-                            {role}
-                          </span>
-                        ))}
+      <!-- Single-Page All SDLC Diagrams Content -->
+      <main class="min-w-0 max-w-[820px]">
+        <header class="border-b border-[var(--border)] pb-8">
+          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+            Knowledge Base · {totalNotes} Diagrams · Single-Page Reference
+          </p>
+          <h1 class="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
+            SWE & PM Diagrams by SDLC Phase
+          </h1>
+          <p class="mt-2.5 max-w-[660px] text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+            Every essential software engineering and product management diagram on one page — organized from discovery to retrospective with live Mermaid examples, copyable source, and concise use cases.
+          </p>
+
+          <!-- Role Filter Pills -->
+          <div class="mt-6 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter diagrams by role">
+            <button type="button" data-role-filter="all" aria-pressed="true" class="filter-pill px-3 py-1.5">
+              All ({totalNotes})
+            </button>
+            <button type="button" data-role-filter="SWE" aria-pressed="false" class="filter-pill px-3 py-1.5">
+              SWE
+            </button>
+            <button type="button" data-role-filter="PM" aria-pressed="false" class="filter-pill px-3 py-1.5">
+              PM
+            </button>
+            <button type="button" data-role-filter="both" aria-pressed="false" class="filter-pill px-3 py-1.5">
+              Shared (SWE + PM)
+            </button>
+          </div>
+        </header>
+
+        <div class="mt-10 space-y-16">
+          {renderedGroups.map(({ phase, notes }) => (
+            <section id={phase.id} data-phase-section={phase.id} class="scroll-mt-20">
+              <div class="mb-8 border-b border-[var(--border)] pb-4">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="font-mono text-xs font-semibold text-[var(--accent)]">{phase.step}</span>
+                  <h2 class="text-2xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
+                    {phase.label}
+                  </h2>
+                </div>
+                <p class="mt-1.5 text-sm text-[var(--ink-secondary)]">{phase.summary}</p>
+              </div>
+
+              <div class="space-y-14">
+                {notes.map(({ note, anchor, Content }) => {
+                  const rolesCsv = note.data.roles.join(',');
+                  const isBoth = note.data.roles.includes('SWE') && note.data.roles.includes('PM');
+                  return (
+                    <article
+                      id={anchor}
+                      data-note-section={anchor}
+                      data-roles={rolesCsv}
+                      data-both={isBoth ? 'true' : 'false'}
+                      class="scroll-mt-20 border-b border-[var(--border)] pb-12 last:border-b-0 last:pb-0"
+                    >
+                      <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="min-w-0">
+                          <h3 class="group inline-flex items-center gap-2 text-xl font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                            <span>{note.data.title}</span>
+                            <a
+                              href={`#${anchor}`}
+                              aria-label={`Link to ${note.data.title}`}
+                              class="font-mono text-sm font-normal text-[var(--ink-muted)] opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
+                            >
+                              #
+                            </a>
+                          </h3>
+                          <p class="mt-1.5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
+                            {note.data.description}
+                          </p>
+                        </div>
+
+                        <div class="flex shrink-0 flex-wrap items-center gap-1.5 pt-0.5">
+                          {note.data.roles.map((role) => (
+                            <span class:list={['role-pill', role === 'SWE' ? 'role-pill-swe' : 'role-pill-pm']}>
+                              {role}
+                            </span>
+                          ))}
+                          {note.data.tools.map((tool) => (
+                            <span class="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--ink-muted)]">
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                    <p class="mt-2 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
-                      {note.data.description}
-                    </p>
-                  </div>
 
-                  <div class="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-[11px] text-[var(--ink-muted)]">
-                    <span class="truncate font-mono">{note.data.tools.join(' · ')}</span>
-                    <span class="shrink-0 font-medium text-[var(--ink-secondary)] group-hover:text-[var(--accent)]">
-                      Open →
-                    </span>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+                      <div class="prose-editorial note-prose mt-4">
+                        <Content />
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+      </main>
     </div>
-  </main>
+  </div>
+
+  <script src="../../scripts/mermaid-client.ts"></script>
 
   <script>
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-role-filter]');
-    const cards = document.querySelectorAll<HTMLElement>('[data-note-card]');
-    const sections = document.querySelectorAll<HTMLElement>('[data-phase-section]');
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-role-filter]');
+    const noteSections = Array.from(document.querySelectorAll<HTMLElement>('[data-note-section]'));
+    const phaseSections = Array.from(document.querySelectorAll<HTMLElement>('[data-phase-section]'));
+    const tocItems = Array.from(document.querySelectorAll<HTMLElement>('[data-toc-item]'));
+    const tocPhases = Array.from(document.querySelectorAll<HTMLElement>('[data-toc-phase]'));
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    const tocCountEl = document.getElementById('toc-visible-count');
+    const mobileToc = document.getElementById('mobile-toc') as HTMLDetailsElement | null;
 
-    function applyFilter(filter: string) {
-      buttons.forEach((btn) => {
-        const active = btn.dataset.roleFilter === filter;
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        btn.classList.toggle('bg-[var(--ink)]', active);
-        btn.classList.toggle('text-[var(--bg)]', active);
-        btn.classList.toggle('border-[var(--border-strong)]', active);
-        btn.classList.toggle('bg-[var(--bg-surface)]', !active);
-        btn.classList.toggle('text-[var(--ink-secondary)]', !active);
-        btn.classList.toggle('border-[var(--border)]', !active);
+    // Close mobile TOC after tapping a link
+    document.querySelectorAll('[data-mobile-toc-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (mobileToc) mobileToc.open = false;
       });
+    });
 
-      cards.forEach((card) => {
-        const roles = (card.dataset.roles ?? '').split(',');
-        const isBoth = card.dataset.both === 'true';
-        let visible = true;
-        if (filter === 'SWE') visible = roles.includes('SWE');
-        else if (filter === 'PM') visible = roles.includes('PM');
-        else if (filter === 'both') visible = isBoth;
-        card.hidden = !visible;
-      });
-
-      sections.forEach((section) => {
-        const visibleCount = section.querySelectorAll('[data-note-card]:not([hidden])').length;
-        section.hidden = visibleCount === 0;
-      });
+    function matchesFilter(el: HTMLElement, filter: string): boolean {
+      const roles = (el.dataset.roles ?? '').split(',');
+      const isBoth = el.dataset.both === 'true';
+      if (filter === 'SWE') return roles.includes('SWE');
+      if (filter === 'PM') return roles.includes('PM');
+      if (filter === 'both') return isBoth;
+      return true;
     }
 
-    buttons.forEach((btn) => {
+    function applyFilter(filter: string) {
+      filterButtons.forEach((btn) => {
+        const active = btn.dataset.roleFilter === filter;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      let visibleCount = 0;
+      noteSections.forEach((section) => {
+        const show = matchesFilter(section, filter);
+        section.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      phaseSections.forEach((phaseEl) => {
+        const hasVisible = phaseEl.querySelectorAll('[data-note-section]:not([hidden])').length > 0;
+        phaseEl.hidden = !hasVisible;
+      });
+
+      tocItems.forEach((item) => {
+        item.hidden = !matchesFilter(item, filter);
+      });
+
+      tocPhases.forEach((phaseGroup) => {
+        const hasVisible = phaseGroup.querySelectorAll('[data-toc-item]:not([hidden])').length > 0;
+        phaseGroup.hidden = !hasVisible;
+      });
+
+      if (tocCountEl) {
+        tocCountEl.textContent = String(visibleCount);
+      }
+
+      window.dispatchEvent(new CustomEvent('diagrams-visibility-change'));
+    }
+
+    filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         applyFilter(btn.dataset.roleFilter ?? 'all');
       });
     });
+
+    // Scroll-spy active state in left Table of Contents
+    let activeId = noteSections[0]?.id ?? '';
+
+    function setActiveToc(id: string) {
+      if (!id) return;
+      activeId = id;
+      tocLinks.forEach((link) => {
+        const isActive = link.dataset.tocLink === id;
+        link.classList.toggle('bg-[var(--bg-subtle)]', isActive);
+        link.classList.toggle('font-medium', isActive);
+        link.classList.toggle('text-[var(--ink)]', isActive);
+        link.classList.toggle('text-[var(--ink-secondary)]', !isActive);
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    if ('IntersectionObserver' in window && noteSections.length > 0) {
+      const visibleMap = new Map<string, number>();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const id = (entry.target as HTMLElement).id;
+            if (entry.isIntersecting) {
+              visibleMap.set(id, entry.boundingClientRect.top);
+            } else {
+              visibleMap.delete(id);
+            }
+          });
+          if (visibleMap.size > 0) {
+            const topMost = Array.from(visibleMap.entries()).sort((a, b) => a[1] - b[1])[0];
+            if (topMost) setActiveToc(topMost[0]);
+          }
+        },
+        { rootMargin: '-80px 0px -65% 0px', threshold: [0, 0.2] }
+      );
+
+      noteSections.forEach((section) => observer.observe(section));
+    }
+
+    // Highlight hash target immediately on load or hashchange
+    function syncHash() {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash && noteSections.some((s) => s.id === hash)) {
+        setActiveToc(hash);
+      } else if (activeId) {
+        setActiveToc(activeId);
+      }
+    }
+
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
   </script>
 </BaseLayout>

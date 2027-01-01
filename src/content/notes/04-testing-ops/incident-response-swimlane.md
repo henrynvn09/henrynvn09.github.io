@@ -40,4 +40,4 @@ flowchart TB
 - **Game days & onboarding**: Walk new on-call engineers through escalation paths before their first rotation.
 - **Postmortem reviews**: Spot handoff delays (e.g., 40 minutes between detection and status-page update).
 
-> **Skip when:** Only one person or service executes the steps with no role handoffs — use a plain [Flowchart](/notes/03-implementation/flowchart-decision-tree).
+> **Skip when:** Only one person or service executes the steps with no role handoffs — use a plain [Flowchart](#flowchart-decision-tree).

@@ -40,4 +40,4 @@ flowchart TB
 - **Cost & scaling discussions**: Map where compute, egress, and managed database spend live across tiers.
 - **Disaster recovery drills**: Document primary-to-replica promotion and DNS failover paths.
 
-> **Skip when:** You're explaining application-level feature responsibilities rather than physical/cloud hosting — use a [C4 Architecture Diagram](/notes/02-system-design/c4-architecture).
+> **Skip when:** You're explaining application-level feature responsibilities rather than physical/cloud hosting — use a [C4 Architecture Diagram](#c4-architecture).

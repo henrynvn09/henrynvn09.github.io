@@ -30,4 +30,4 @@ stateDiagram-v2
 - **Background jobs & approvals**: Specify retryable vs. terminal states (`queued → running → failed → retrying | dead_letter`).
 - **QA test matrix**: Every arrow in the diagram becomes an explicit automated test case.
 
-> **Skip when:** You're mapping a one-off procedural algorithm with lots of yes/no checks rather than persistent entity states — use a [Flowchart](/notes/03-implementation/flowchart-decision-tree).
+> **Skip when:** You're mapping a one-off procedural algorithm with lots of yes/no checks rather than persistent entity states — use a [Flowchart](#flowchart-decision-tree).

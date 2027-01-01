@@ -36,4 +36,4 @@ gantt
 - **Quarterly planning**: Communicate realistic shipping windows and milestone dates to leadership without over-promising exact days.
 - **Migration cutovers**: Sequence zero-downtime backfill, dual-write, read-switch, and cleanup windows.
 
-> **Skip when:** You haven't decided *what* to build yet — prioritize first with a [Priority Quadrant](/notes/01-discovery/priority-quadrant).
+> **Skip when:** You haven't decided *what* to build yet — prioritize first with a [Priority Quadrant](#priority-quadrant).

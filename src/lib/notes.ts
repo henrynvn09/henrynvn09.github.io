@@ -33,6 +33,11 @@ export function getPhaseMeta(phaseId: SdlcPhaseId) {
   return PHASE_MAP[phaseId];
 }
 
+export function getNoteAnchor(note: NoteEntry): string {
+  const parts = note.id.split('/');
+  return parts[parts.length - 1] ?? note.id;
+}
+
 export function getNoteUrl(note: NoteEntry): string {
-  return `/notes/${note.id}`;
+  return `/notes#${getNoteAnchor(note)}`;
 }

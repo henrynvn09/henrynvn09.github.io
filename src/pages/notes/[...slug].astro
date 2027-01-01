@@ -1,24 +1,30 @@
 ---
-import { render } from 'astro:content';
-import DocsLayout from '../../layouts/DocsLayout.astro';
-import { getAllDiagramNotes } from '../../lib/notes';
+import { getAllDiagramNotes, getNoteAnchor } from '../../lib/notes';
 
 export async function getStaticPaths() {
   const notes = await getAllDiagramNotes();
-  return notes.map((note, idx) => ({
+  return notes.map((note) => ({
     params: { slug: note.id },
-    props: {
-      note,
-      prevNote: idx > 0 ? notes[idx - 1] : null,
-      nextNote: idx < notes.length - 1 ? notes[idx + 1] : null,
-    },
+    props: { anchor: getNoteAnchor(note), title: note.data.title },
   }));
 }
 
-const { note, prevNote, nextNote } = Astro.props;
-const { Content, headings } = await render(note);
+const { anchor, title } = Astro.props;
+const target = `/notes#${anchor}`;
 ---
 
-<DocsLayout note={note} headings={headings} prevNote={prevNote} nextNote={nextNote}>
-  <Content />
-</DocsLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Redirecting to {title}…</title>
+  </head>
+  <body>
+    <p>Redirecting to <a href={target}>{title}</a>…</p>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </body>
+</html>

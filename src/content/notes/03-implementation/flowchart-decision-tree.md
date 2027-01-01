@@ -27,4 +27,4 @@ flowchart TD
 - **Support escalation trees**: Give support or on-call responders a clear yes/no path to diagnose user issues.
 - **PR explanations**: Attach a small flowchart in a pull request description when refactoring tangled `if/else` logic.
 
-> **Skip when:** Multiple services exchange messages back and forth over time — use a [Sequence Diagram](/notes/02-system-design/sequence-diagram).
+> **Skip when:** Multiple services exchange messages back and forth over time — use a [Sequence Diagram](#sequence-diagram).

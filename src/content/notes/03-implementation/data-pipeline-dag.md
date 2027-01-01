@@ -28,4 +28,4 @@ flowchart LR
 - **Media / LLM processing workflows**: Document multi-stage async jobs (upload → transcode/transcribe → embed → index).
 - **Backfill & failure impact analysis**: Immediately see which downstream datasets go stale if an upstream job fails.
 
-> **Skip when:** Steps loop back on themselves or rely on interactive human decisions — use a [State Machine](/notes/02-system-design/state-machine) or [Flowchart](/notes/03-implementation/flowchart-decision-tree).
+> **Skip when:** Steps loop back on themselves or rely on interactive human decisions — use a [State Machine](#state-machine) or [Flowchart](#flowchart-decision-tree).

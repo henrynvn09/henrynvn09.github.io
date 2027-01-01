@@ -35,4 +35,4 @@ timeline
     T+22m : p99 latency and error rates return to baseline
 ```
 
-> **Skip when:** You have more than 6 slices or close percentages that are hard to compare visually — use a bar/XY chart ([Burndown & Trend Chart](/notes/05-retrospective/burndown-velocity-chart)) instead.
+> **Skip when:** You have more than 6 slices or close percentages that are hard to compare visually — use a bar/XY chart ([Burndown & Trend Chart](#burndown-velocity-chart)) instead.

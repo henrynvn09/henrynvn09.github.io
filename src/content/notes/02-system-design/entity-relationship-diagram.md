@@ -48,4 +48,4 @@ erDiagram
 - **Shared domain vocabulary (SWE + PM)**: Clarify whether a user can belong to multiple workspaces or an issue can have multiple assignees.
 - **Analytics & warehousing**: Document fact/dimension table joins for downstream BI queries.
 
-> **Skip when:** You're modeling in-memory object methods and interfaces rather than persisted tables — use a [Class & Domain Model](/notes/03-implementation/class-domain-diagram).
+> **Skip when:** You're modeling in-memory object methods and interfaces rather than persisted tables — use a [Class & Domain Model](#class-domain-diagram).

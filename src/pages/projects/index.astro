@@ -87,21 +87,11 @@ const languages = Array.from(
 
       <!-- Language Pills -->
       <div class="mt-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by programming language">
-        <button
-          type="button"
-          data-lang-filter="all"
-          aria-pressed="true"
-          class="lang-filter-btn rounded-lg border border-[var(--border-strong)] bg-[var(--ink)] px-2.5 py-1 text-xs font-medium text-[var(--bg)] transition-colors cursor-pointer"
-        >
+        <button type="button" data-lang-filter="all" aria-pressed="true" class="filter-pill px-2.5 py-1">
           All
         </button>
         {languages.map((lang) => (
-          <button
-            type="button"
-            data-lang-filter={lang}
-            aria-pressed="false"
-            class="lang-filter-btn rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer"
-          >
+          <button type="button" data-lang-filter={lang} aria-pressed="false" class="filter-pill px-2.5 py-1">
             {lang}
           </button>
         ))}
@@ -163,12 +153,6 @@ const languages = Array.from(
         langBtns.forEach((b) => {
           const active = b.dataset.langFilter === activeLang;
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.classList.toggle('bg-[var(--ink)]', active);
-          b.classList.toggle('text-[var(--bg)]', active);
-          b.classList.toggle('border-[var(--border-strong)]', active);
-          b.classList.toggle('bg-[var(--bg-surface)]', !active);
-          b.classList.toggle('text-[var(--ink-secondary)]', !active);
-          b.classList.toggle('border-[var(--border)]', !active);
         });
         updateProjects();
       });

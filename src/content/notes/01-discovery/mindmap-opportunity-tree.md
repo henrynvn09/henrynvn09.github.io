@@ -30,4 +30,4 @@ mindmap
 - **Scope breakdown**: Decompose a vague epic ("Improve Search") into concrete sub-areas for story mapping.
 - **Knowledge organization**: Map unfamiliar codebases, vendor ecosystems, or domain concepts hierarchically.
 
-> **Skip when:** You need to show ordering, data flow, or exact causality between branches — use a [Flowchart](/notes/03-implementation/flowchart-decision-tree) or [Data Pipeline](/notes/03-implementation/data-pipeline-dag).
+> **Skip when:** You need to show ordering, data flow, or exact causality between branches — use a [Flowchart](#flowchart-decision-tree) or [Data Pipeline](#data-pipeline-dag).

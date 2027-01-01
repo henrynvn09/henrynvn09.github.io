@@ -33,4 +33,4 @@ quadrantChart
 - **Risk assessment**: Map **Likelihood vs. Severity** before launching a billing, auth, or database migration.
 - **Stakeholder alignment**: Defuse subjective priority debates by forcing every proposed item onto shared axes.
 
-> **Skip when:** Items have hard sequential dependencies or strict target dates — use a [Gantt Roadmap](/notes/05-retrospective/gantt-roadmap) instead.
+> **Skip when:** Items have hard sequential dependencies or strict target dates — use a [Gantt Roadmap](#gantt-roadmap) instead.

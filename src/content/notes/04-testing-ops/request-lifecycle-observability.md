@@ -37,4 +37,4 @@ sequenceDiagram
 - **SLI / SLO definition (SWE + PM)**: Anchor availability and latency budgets to exact measurement points (client vs. edge vs. origin).
 - **Load testing reviews**: Compare expected span timings against staging stress-test traces.
 
-> **Skip when:** You only need static infrastructure wiring without per-request timing — use a [Deployment Topology](/notes/04-testing-ops/deployment-topology).
+> **Skip when:** You only need static infrastructure wiring without per-request timing — use a [Deployment Topology](#deployment-topology).

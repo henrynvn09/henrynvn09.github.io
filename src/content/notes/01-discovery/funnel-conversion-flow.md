@@ -27,4 +27,4 @@ flowchart LR
 - **Checkout & pricing reviews**: Compare funnel conversion before and after removing steps or changing paywall placement.
 - **Executive updates**: Communicate product health in one glance without burying numbers in a spreadsheet.
 
-> **Skip when:** Users loop freely between states rather than moving linearly toward a goal — use a [State Machine](/notes/02-system-design/state-machine).
+> **Skip when:** Users loop freely between states rather than moving linearly toward a goal — use a [State Machine](#state-machine).

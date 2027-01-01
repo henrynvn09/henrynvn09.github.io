@@ -40,4 +40,4 @@ classDiagram
 - **SDK & public API design**: Review method signatures, return types, and composition hierarchy with reviewers early.
 - **DDD / bounded contexts**: Show aggregate roots and value objects without tying them to SQL column details.
 
-> **Skip when:** You're designing physical database tables and foreign keys — use an [Entity-Relationship Diagram](/notes/02-system-design/entity-relationship-diagram).
+> **Skip when:** You're designing physical database tables and foreign keys — use an [Entity-Relationship Diagram](#entity-relationship-diagram).

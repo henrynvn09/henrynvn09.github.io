@@ -36,4 +36,4 @@ sequenceDiagram
 - **Frontend–backend contracts (SWE + PM)**: Align on loading states, optimistic updates, and failure responses before coding.
 - **Third-party integrations**: Verify exact callback order and timeout expectations with payment or messaging providers.
 
-> **Skip when:** There are 8+ services and no strict ordering — use a [C4 Architecture Diagram](/notes/02-system-design/c4-architecture) to avoid spaghetti lifelines.
+> **Skip when:** There are 8+ services and no strict ordering — use a [C4 Architecture Diagram](#c4-architecture) to avoid spaghetti lifelines.
