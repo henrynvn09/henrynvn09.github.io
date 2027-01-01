@@ -26,7 +26,7 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
 
 <BaseLayout
   title="SDLC Diagram Notes"
-  description="All 18 SWE & PM diagram cheat-sheets on one scannable page, organized by SDLC phase with a sticky table of contents."
+  description={`All ${totalNotes} SWE & PM diagram cheat-sheets on one scannable page, organized by SDLC phase with a sticky table of contents.`}
   wide
 >
   <div class="mx-auto max-w-[1360px] px-5 sm:px-6">

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="Testing Pyramid">
+  <style>
+    .title { font: 600 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+    .sub { font: 400 11.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #a1a1aa; }
+    .pct { font: 600 11px "JetBrains Mono", ui-monospace, monospace; }
+    .axis { font: 500 11px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #8e8e93; }
+  </style>
+  <rect width="680" height="340" rx="8" fill="#121214"/>
+  <!-- E2E Peak -->
+  <polygon points="340,28 242,118 438,118" fill="#1e2433" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="340" y="84" text-anchor="middle" class="title" fill="#93c5fd">E2E &amp; Browser</text>
+  <text x="340" y="102" text-anchor="middle" class="pct" fill="#60a5fa">~10%</text>
+  <!-- Integration Middle -->
+  <polygon points="236,126 444,126 520,214 160,214" fill="#1a1a1f" stroke="#52525b" stroke-width="1.5"/>
+  <text x="340" y="166" text-anchor="middle" class="title" fill="#ececeb">Integration &amp; Contract Tests</text>
+  <text x="340" y="185" text-anchor="middle" class="sub">API Routes · DB Queries · Service Boundaries (~20%)</text>
+  <!-- Unit Base -->
+  <polygon points="154,222 526,222 602,310 78,310" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
+  <text x="340" y="262" text-anchor="middle" class="title" fill="#ececeb">Unit &amp; Static Type Tests</text>
+  <text x="340" y="281" text-anchor="middle" class="sub">Pure Logic · Edge Cases · Runs in Milliseconds (~70%)</text>
+  <!-- Side annotations -->
+  <line x1="42" y1="304" x2="42" y2="38" stroke="#3f3f46" stroke-width="1.2"/>
+  <polygon points="42,32 38,42 46,42" fill="#71717a"/>
+  <text x="42" y="20" text-anchor="middle" class="axis">Confidence</text>
+  <line x1="638" y1="38" x2="638" y2="304" stroke="#3f3f46" stroke-width="1.2"/>
+  <polygon points="638,310 634,300 642,300" fill="#71717a"/>
+  <text x="638" y="328" text-anchor="middle" class="axis">Speed</text>
+</svg>
