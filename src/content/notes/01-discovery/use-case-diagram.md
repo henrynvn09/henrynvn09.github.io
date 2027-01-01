@@ -10,8 +10,8 @@ tools: [Visual Paradigm, Lucidchart, PlantUML]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/use-case-diagram-light.svg" alt="UML Use Case Diagram" width="969" height="390" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/use-case-diagram-dark.svg" alt="UML Use Case Diagram" width="969" height="390" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/use-case-diagram-light.svg" alt="UML Use Case Diagram" width="760" height="460" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/use-case-diagram-dark.svg" alt="UML Use Case Diagram" width="760" height="460" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this at project kickoff to lock down system boundaries, user roles/permissions, and external actors before designing APIs.

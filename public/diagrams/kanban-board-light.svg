@@ -1,1 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="rebal-light-4" class="mermaid mermaid-flowchart" viewBox="0 0 506 910" width="506" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="--_ff:var(--mermaid-fontFamily,Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,#ffffff);--_nb:var(--mermaid-nodeBorder,#d6d3d1);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.194558)*1e9,1) 0 0 / 1) srgb calc(1 + -0.921569*r) calc(1 + -0.921569*r) calc(1 + -0.92549*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#78716c);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,#fafaf9);--_cs:var(--mermaid-clusterBorder,#e7e5e4);--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,#141413)" font-family="var(--_ff)" font-size="var(--_fs)" xmlns:xlink="http://www.w3.org/1999/xlink" height="910"><g class="clusters"><g class="cluster" data-id="Up" data-ast="s:Up"><rect x="8" y="8" width="490" height="328" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="253" y="31" text-anchor="middle">Intake &amp; Ready</text></g><g class="cluster" data-id="Active" data-ast="s:Active"><rect x="8" y="386" width="490" height="516" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="185.89" y="409" text-anchor="middle">Execution &amp; Ship</text></g><g class="cluster" data-id="Backlog" data-ast="s:Backlog"><rect x="28" y="42" width="450" height="102" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="253" y="65" text-anchor="middle">Backlog</text></g><g class="cluster" data-id="Ready" data-ast="s:Ready"><rect x="28" y="194" width="450" height="102" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="253" y="217" text-anchor="middle">Ready (WIP 3)</text></g><g class="cluster" data-id="Progress" data-ast="s:Progress"><rect x="28" y="440" width="450" height="102" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="253" y="463" text-anchor="middle">In Progress (WIP 2)</text></g><g class="cluster" data-id="Review" data-ast="s:Review"><rect x="143" y="592" width="220" height="120" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="253" y="615" text-anchor="middle">In Review (WIP 2)</text></g><g class="cluster" data-id="Done" data-ast="s:Done"><rect x="143" y="762" width="220" height="120" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="253" y="785" text-anchor="middle">Done</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Backlog_Ready_0" data-ast="e:Backlog&gt;Ready"><path d="M253,144L253,187" fill="none"/><path class="marker" d="M253,194L249,186L257,186Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Ready_Progress_0" data-ast="e:Ready&gt;Progress"><path d="M253,296L253,433" fill="none"/><path class="marker" d="M253,440L249,432L257,432Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Progress_Review_0" data-ast="e:Progress&gt;Review"><path d="M253,542L253,585" fill="none"/><path class="marker" d="M253,592L249,584L257,584Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Review_Done_0" data-ast="e:Review&gt;Done"><path d="M253,712L253,755" fill="none"/><path class="marker" d="M253,762L249,754L257,754Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="B1" data-ast="n:B1" transform="translate(138,100)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">OAuth SSO</text></g><g class="node default" data-id="B2" data-ast="n:B2" transform="translate(368,100)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">CSV Export</text></g><g class="node default" data-id="R1" data-ast="n:R1" transform="translate(138,252)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Rate Limiter</text></g><g class="node default" data-id="R2" data-ast="n:R2" transform="translate(368,252)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Dark Mode Fix</text></g><g class="node default" data-id="P1" data-ast="n:P1" transform="translate(138,498)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Cmd+K Search</text></g><g class="node default" data-id="P2" data-ast="n:P2" transform="translate(368,498)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">API Pagination</text></g><g class="node default" data-id="V1" data-ast="n:V1" transform="translate(253,659)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Webhook</tspan><tspan x="0" y="15">Retries</tspan></text></g><g class="node default" data-id="D1" data-ast="n:D1" transform="translate(253,829)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Static SVG</tspan><tspan x="0" y="15">Cache</tspan></text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-label="Kanban Board &amp; WIP Limits">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#78716c"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+  </style>
+  <rect width="760" height="460" rx="10" fill="#ffffff"/>
+  
+      <text x="24" y="34" font-size="15" font-weight="700" fill="#141413">Kanban Flow · Explicit WIP Caps</text>
+      <rect x="20" y="58" width="136" height="378" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.3"/>
+                <text x="32" y="82" font-size="12" font-weight="700" fill="#141413">Backlog</text>
+                
+                <line x1="30" y1="94" x2="146" y2="94" stroke="#d6d3d1" stroke-width="1"/>
+                <g>
+    <rect x="30" y="108" width="116" height="58" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+    <text x="88" y="141.5" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">OAuth SSO</text>
+  </g><g>
+    <rect x="30" y="182" width="116" height="58" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+    <text x="88" y="215.5" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">CSV Export</text>
+  </g><g>
+    <rect x="30" y="256" width="116" height="58" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+    <text x="88" y="289.5" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Audit Logs</text>
+  </g><rect x="166" y="58" width="136" height="378" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.3"/>
+                <text x="178" y="82" font-size="12" font-weight="700" fill="#141413">Ready</text>
+                <text x="290" y="82" text-anchor="end" font-size="10.5" class="mono" font-weight="600" fill="#1d4ed8">WIP 3</text>
+                <line x1="176" y1="94" x2="292" y2="94" stroke="#d6d3d1" stroke-width="1"/>
+                <g>
+    <rect x="176" y="108" width="116" height="58" rx="8" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1.5"/>
+    <text x="234" y="141.5" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Rate Limiter</text>
+  </g><g>
+    <rect x="176" y="182" width="116" height="58" rx="8" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1.5"/>
+    <text x="234" y="215.5" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Dark Mode Fix</text>
+  </g><rect x="312" y="58" width="136" height="378" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.3"/>
+                <text x="324" y="82" font-size="12" font-weight="700" fill="#141413">In Progress</text>
+                <text x="436" y="82" text-anchor="end" font-size="10.5" class="mono" font-weight="600" fill="#1d4ed8">WIP 2</text>
+                <line x1="322" y1="94" x2="438" y2="94" stroke="#d6d3d1" stroke-width="1"/>
+                <g>
+    <rect x="322" y="108" width="116" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="380" y="141.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">Cmd+K Search</text>
+  </g><g>
+    <rect x="322" y="182" width="116" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="380" y="215.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">API Pagination</text>
+  </g><rect x="458" y="58" width="136" height="378" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.3"/>
+                <text x="470" y="82" font-size="12" font-weight="700" fill="#141413">In Review</text>
+                <text x="582" y="82" text-anchor="end" font-size="10.5" class="mono" font-weight="600" fill="#b45309">WIP 2</text>
+                <line x1="468" y1="94" x2="584" y2="94" stroke="#d6d3d1" stroke-width="1"/>
+                <g>
+    <rect x="468" y="108" width="116" height="58" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="526" y="141.5" text-anchor="middle" font-size="13" font-weight="600" fill="#b45309">Webhook Retries</text>
+  </g><rect x="604" y="58" width="136" height="378" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.3"/>
+                <text x="616" y="82" font-size="12" font-weight="700" fill="#141413">Done</text>
+                <text x="728" y="82" text-anchor="end" font-size="10.5" class="mono" font-weight="600" fill="#047857">✓</text>
+                <line x1="614" y1="94" x2="730" y2="94" stroke="#d6d3d1" stroke-width="1"/>
+                <g>
+    <rect x="614" y="108" width="116" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="672" y="141.5" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">Static SVGs</text>
+  </g><g>
+    <rect x="614" y="182" width="116" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="672" y="215.5" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">CI Deploy</text>
+  </g>
+    
+</svg>

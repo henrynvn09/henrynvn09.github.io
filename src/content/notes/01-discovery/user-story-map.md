@@ -10,8 +10,8 @@ tools: [FigJam, Miro, Linear]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/user-story-map-light.svg" alt="User Story Map diagram" width="926" height="1078" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/user-story-map-dark.svg" alt="User Story Map diagram" width="926" height="1078" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/user-story-map-light.svg" alt="User Story Map diagram" width="760" height="460" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/user-story-map-dark.svg" alt="User Story Map diagram" width="760" height="460" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this when scoping an MVP so you ship a thin, working vertical slice end to end instead of over-building one layer.

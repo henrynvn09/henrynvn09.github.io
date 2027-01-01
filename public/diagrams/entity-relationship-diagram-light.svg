@@ -1,1 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="mmd-1-6" class="mermaid mermaid-er erDiagram" viewBox="0 0 701 956" width="701" role="img" aria-roledescription="er" data-mermaid-version="13.0.0" style="--_mb:var(--mermaid-mainBkg,#ffffff);--_nb:var(--mermaid-nodeBorder,#d6d3d1);--_sw:var(--mermaid-strokeWidth,1px);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.194558)*1e9,1) 0 0 / 1) srgb calc(1 + -0.921569*r) calc(1 + -0.921569*r) calc(1 + -0.92549*r)));--_ro:var(--mermaid-rowOdd,hsl(from var(--_mb) h s clamp(0, l + 75, 100) / alpha));--_re:var(--mermaid-rowEven,hsl(from var(--_mb) h s clamp(0, l + 5, 100) / alpha));--_l:var(--mermaid-lineColor,#78716c);--_emf:var(--mermaid-erMarkerFill,#ffffff);--_eel:var(--mermaid-erEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,#ffffff);--_eec:var(--mermaid-erEdgeLabelColor,color(from color(from var(--_eel) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.206322)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.078431*g) calc(1 + -1*r + 0.078431*g) calc(1 + -1*r + 0.07451*g)));--_ff:var(--mermaid-fontFamily,Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);--_fs:var(--mermaid-fontSize,16px)" font-family="var(--_ff)" font-size="var(--_fs)" xmlns:xlink="http://www.w3.org/1999/xlink" height="956"><g class="edgePaths" fill="none"><g class="edge relationshipLine edge-thickness-normal edge-pattern-solid" data-id="id_USER_WORKSPACE_MEMBER_0" data-ast="e:USER&gt;WORKSPACE_MEMBER"><path d="M110.37,270L110.37,453" stroke="var(--_l)" stroke-width="var(--_sw)"/><g class="marker onlyOne"><path d="M119.37,279L101.37,279M119.37,285L101.37,285" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)"/></g><g class="marker zeroOrMore"><path d="M101.37,453Q101.37,444 110.37,435M119.37,453Q119.37,444 110.37,435" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)"/><circle cx="110.37" cy="423" r="6" fill="var(--_emf)" stroke="var(--_l)" stroke-width="var(--_sw)"/></g></g><g class="edge relationshipLine edge-thickness-normal edge-pattern-solid" data-id="id_WORKSPACE_WORKSPACE_MEMBER_1" data-ast="e:WORKSPACE&gt;WORKSPACE_MEMBER"><path d="M481.05,270L481.05,353Q481.05,358 476.05,358L179.73,358Q174.73,358 174.73,363L174.73,453" stroke="var(--_l)" stroke-width="var(--_sw)"/><g class="marker onlyOne"><path d="M490.05,279L472.05,279M490.05,285L472.05,285" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)"/></g><g class="marker zeroOrMore"><path d="M165.73,453Q165.73,444 174.73,435M183.73,453Q183.73,444 174.73,435" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)"/><circle cx="174.73" cy="423" r="6" fill="var(--_emf)" stroke="var(--_l)" stroke-width="var(--_sw)"/></g></g><g class="edge relationshipLine edge-thickness-normal edge-pattern-solid" data-id="id_WORKSPACE_PROJECT_2" data-ast="e:WORKSPACE&gt;PROJECT"><path d="M550.64,270L550.64,378" stroke="var(--_l)" stroke-width="var(--_sw)"/><g class="marker onlyOne"><path d="M559.64,279L541.64,279M559.64,285L541.64,285" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)"/></g><g class="marker zeroOrMore"><path d="M541.64,378Q541.64,369 550.64,360M559.64,378Q559.64,369 550.64,360" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)"/><circle cx="550.64" cy="348" r="6" fill="var(--_emf)" stroke="var(--_l)" stroke-width="var(--_sw)"/></g></g><g class="edge relationshipLine edge-thickness-normal edge-pattern-solid" data-id="id_PROJECT_ISSUE_3" data-ast="e:PROJECT&gt;ISSUE"><path d="M550.64,578L550.64,686" stroke="var(--_l)" stroke-width="var(--_sw)"/><g class="marker onlyOne"><path d="M559.64,587L541.64,587M559.64,593L541.64,593" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)"/></g><g class="marker zeroOrMore"><path d="M541.64,686Q541.64,677 550.64,668M559.64,686Q559.64,677 550.64,668" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)"/><circle cx="550.64" cy="656" r="6" fill="var(--_emf)" stroke="var(--_l)" stroke-width="var(--_sw)"/></g></g><g class="edge relationshipLine edge-thickness-normal edge-pattern-solid" data-id="id_USER_ISSUE_4" data-ast="e:USER&gt;ISSUE"><path d="M309.79,270L309.79,661Q309.79,666 314.79,666L369.84,666Q374.84,666 374.84,671L374.84,686" stroke="var(--_l)" stroke-width="var(--_sw)"/><g class="marker onlyOne"><path d="M318.79,279L300.79,279M318.79,285L300.79,285" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)"/></g><g class="marker zeroOrMore"><path d="M365.84,686Q365.84,677 374.84,668M383.84,686Q383.84,677 374.84,668" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)"/><circle cx="374.84" cy="656" r="6" fill="var(--_emf)" stroke="var(--_l)" stroke-width="var(--_sw)"/></g></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="id_USER_WORKSPACE_MEMBER_0"><rect x="61.23" y="310" width="98.27" height="28" rx="6" fill="var(--_eel)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_eec)" x="110.37" y="330" text-anchor="middle">belongs_to</text></g><g class="edgeLabel" data-id="id_WORKSPACE_WORKSPACE_MEMBER_1"><rect x="459.6" y="310" width="42.89" height="28" rx="6" fill="var(--_eel)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_eec)" x="481.05" y="330" text-anchor="middle">has</text></g><g class="edgeLabel" data-id="id_WORKSPACE_PROJECT_2"><rect x="522.49" y="310" width="56.3" height="28" rx="6" fill="var(--_eel)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_eec)" x="550.64" y="330" text-anchor="middle">owns</text></g><g class="edgeLabel" data-id="id_PROJECT_ISSUE_3"><rect x="510.51" y="618" width="80.26" height="28" rx="6" fill="var(--_eel)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_eec)" x="550.64" y="638" text-anchor="middle">contains</text></g><g class="edgeLabel" data-id="id_USER_ISSUE_4"><rect x="256.73" y="464" width="106.11" height="28" rx="6" fill="var(--_eel)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_eec)" x="309.79" y="484" text-anchor="middle">assigned_to</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="USER" data-ast="n:USER" transform="translate(210.08,145)"><rect class="outer-path" x="-135.37" y="-125" width="270.75" height="250" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><g class="row-rect-odd" data-id="id" data-ast="a:USER.id"><rect x="-135.37" y="-75" width="270.75" height="50" fill="var(--_ro)" stroke="none"/><text class="attribute-type" x="-104.08" y="-44" text-anchor="middle">uuid</text><text class="attribute-name" x="-4.53" y="-44" text-anchor="middle">id</text><text class="attribute-keys" x="108.2" y="-44" text-anchor="middle">PK</text></g><g class="row-rect-even" data-id="email" data-ast="a:USER.email"><rect x="-135.37" y="-25" width="270.75" height="50" fill="var(--_re)" stroke="none"/><text class="attribute-type" x="-98.87" y="6" text-anchor="middle">string</text><text class="attribute-name" x="8.67" y="6" text-anchor="middle">email</text><text class="attribute-keys" x="109.05" y="6" text-anchor="middle">UK</text></g><g class="row-rect-odd" data-id="name" data-ast="a:USER.name"><rect x="-135.37" y="25" width="270.75" height="50" fill="var(--_ro)" stroke="none"/><text class="attribute-type" x="-98.87" y="56" text-anchor="middle">string</text><text class="attribute-name" x="9.52" y="56" text-anchor="middle">name</text></g><g class="row-rect-even" data-id="created_at" data-ast="a:USER.created_at"><rect x="-135.37" y="75" width="270.75" height="50" fill="var(--_re)" stroke="none"/><text class="attribute-type" x="-80.87" y="106" text-anchor="middle">timestamp</text><text class="attribute-name" x="28.18" y="106" text-anchor="middle">created_at</text></g><path class="divider" d="M-135.37,-125L135.38,-125L135.38,125L-135.37,125ZM-135.37,-75L135.38,-75M-135.37,-25L135.38,-25M-135.37,25L135.38,25M-135.37,75L135.38,75M-26.37,-75L-26.37,125M82.72,-75L82.72,125" fill="none" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text class="name" x="0" y="-94" text-anchor="middle">USER</text></g><g class="node default" data-id="WORKSPACE_MEMBER" data-ast="n:WORKSPACE_MEMBER" transform="translate(123.37,478)"><rect class="outer-path" x="-103.37" y="-25" width="206.73" height="50" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text class="name" x="0" y="6" text-anchor="middle">WORKSPACE_MEMBER</text></g><g class="node default" data-id="WORKSPACE" data-ast="n:WORKSPACE" transform="translate(515.84,170)"><rect class="outer-path" x="-93.88" y="-100" width="187.77" height="200" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><g class="row-rect-odd" data-id="id" data-ast="a:WORKSPACE.id"><rect x="-93.88" y="-50" width="187.77" height="50" fill="var(--_ro)" stroke="none"/><text class="attribute-type" x="-62.59" y="-19" text-anchor="middle">uuid</text><text class="attribute-name" x="0.95" y="-19" text-anchor="middle">id</text><text class="attribute-keys" x="66.71" y="-19" text-anchor="middle">PK</text></g><g class="row-rect-even" data-id="slug" data-ast="a:WORKSPACE.slug"><rect x="-93.88" y="0" width="187.77" height="50" fill="var(--_re)" stroke="none"/><text class="attribute-type" x="-57.38" y="31" text-anchor="middle">string</text><text class="attribute-name" x="9.91" y="31" text-anchor="middle">slug</text><text class="attribute-keys" x="67.55" y="31" text-anchor="middle">UK</text></g><g class="row-rect-odd" data-id="plan" data-ast="a:WORKSPACE.plan"><rect x="-93.88" y="50" width="187.77" height="50" fill="var(--_ro)" stroke="none"/><text class="attribute-type" x="-57.38" y="81" text-anchor="middle">string</text><text class="attribute-name" x="10.17" y="81" text-anchor="middle">plan</text></g><path class="divider" d="M-93.88,-100L93.88,-100L93.88,100L-93.88,100ZM-93.88,-50L93.88,-50M-93.88,0L93.88,0M-93.88,50L93.88,50M-20.88,-50L-20.88,100M41.23,-50L41.23,100" fill="none" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text class="name" x="0" y="-69" text-anchor="middle">WORKSPACE</text></g><g class="node default" data-id="PROJECT" data-ast="n:PROJECT" transform="translate(550.64,478)"><rect class="outer-path" x="-129.39" y="-100" width="258.78" height="200" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><g class="row-rect-odd" data-id="id" data-ast="a:PROJECT.id"><rect x="-129.39" y="-50" width="258.78" height="50" fill="var(--_ro)" stroke="none"/><text class="attribute-type" x="-98.09" y="-19" text-anchor="middle">uuid</text><text class="attribute-name" x="-34.55" y="-19" text-anchor="middle">id</text><text class="attribute-keys" x="103.91" y="-19" text-anchor="middle">PK</text></g><g class="row-rect-even" data-id="workspace_id" data-ast="a:PROJECT.workspace_id"><rect x="-129.39" y="0" width="258.78" height="50" fill="var(--_re)" stroke="none"/><text class="attribute-type" x="-98.09" y="31" text-anchor="middle">uuid</text><text class="attribute-name" x="11.02" y="31" text-anchor="middle">workspace_id</text><text class="attribute-keys" x="103.52" y="31" text-anchor="middle">FK</text></g><g class="row-rect-odd" data-id="key" data-ast="a:PROJECT.key"><rect x="-129.39" y="50" width="258.78" height="50" fill="var(--_ro)" stroke="none"/><text class="attribute-type" x="-92.89" y="81" text-anchor="middle">string</text><text class="attribute-name" x="-28.18" y="81" text-anchor="middle">key</text></g><path class="divider" d="M-129.39,-100L129.39,-100L129.39,100L-129.39,100ZM-129.39,-50L129.39,-50M-129.39,0L129.39,0M-129.39,50L129.39,50M-56.39,-50L-56.39,100M78.42,-50L78.42,100" fill="none" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text class="name" x="0" y="-69" text-anchor="middle">PROJECT</text></g><g class="node default" data-id="ISSUE" data-ast="n:ISSUE" transform="translate(444.42,811)"><rect class="outer-path" x="-121.57" y="-125" width="243.15" height="250" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><g class="row-rect-odd" data-id="id" data-ast="a:ISSUE.id"><rect x="-121.57" y="-75" width="243.15" height="50" fill="var(--_ro)" stroke="none"/><text class="attribute-type" x="-90.28" y="-44" text-anchor="middle">uuid</text><text class="attribute-name" x="-26.74" y="-44" text-anchor="middle">id</text><text class="attribute-keys" x="96.09" y="-44" text-anchor="middle">PK</text></g><g class="row-rect-even" data-id="project_id" data-ast="a:ISSUE.project_id"><rect x="-121.57" y="-25" width="243.15" height="50" fill="var(--_re)" stroke="none"/><text class="attribute-type" x="-90.28" y="6" text-anchor="middle">uuid</text><text class="attribute-name" x="3.54" y="6" text-anchor="middle">project_id</text><text class="attribute-keys" x="95.7" y="6" text-anchor="middle">FK</text></g><g class="row-rect-odd" data-id="assignee_id" data-ast="a:ISSUE.assignee_id"><rect x="-121.57" y="25" width="243.15" height="50" fill="var(--_ro)" stroke="none"/><text class="attribute-type" x="-90.28" y="56" text-anchor="middle">uuid</text><text class="attribute-name" x="11.02" y="56" text-anchor="middle">assignee_id</text><text class="attribute-keys" x="95.7" y="56" text-anchor="middle">FK</text></g><g class="row-rect-even" data-id="status" data-ast="a:ISSUE.status"><rect x="-121.57" y="75" width="243.15" height="50" fill="var(--_re)" stroke="none"/><text class="attribute-type" x="-85.07" y="106" text-anchor="middle">string</text><text class="attribute-name" x="-10.63" y="106" text-anchor="middle">status</text></g><path class="divider" d="M-121.57,-125L121.57,-125L121.57,125L-121.57,125ZM-121.57,-75L121.57,-75M-121.57,-25L121.57,-25M-121.57,25L121.57,25M-121.57,75L121.57,75M-48.57,-75L-48.57,125M70.61,-75L70.61,125" fill="none" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text class="name" x="0" y="-94" text-anchor="middle">ISSUE</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-label="Entity-Relationship Diagram (ERD)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#78716c"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+  </style>
+  <rect width="760" height="460" rx="10" fill="#ffffff"/>
+  
+      <text x="24" y="34" font-size="15" font-weight="700" fill="#141413">Entity-Relationship Diagram · Multi-Tenant Schema</text>
+      <g>
+        <rect x="28" y="60" width="200" height="130" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+        <rect x="28" y="60" width="200" height="30" rx="8" fill="#eff6ff"/>
+        <line x1="28" y1="90" x2="228" y2="90" stroke="#2563eb" stroke-width="1.2"/>
+        <text x="40" y="80" font-size="12.5" font-weight="700" fill="#1d4ed8">USER</text>
+        
+          <text x="40" y="110" font-size="11.5" class="mono" fill="#141413">id</text>
+          <text x="218" y="110" text-anchor="end" font-size="10.5" class="mono" fill="#1d4ed8">PK</text>
+        
+          <text x="40" y="134" font-size="11.5" class="mono" fill="#141413">email</text>
+          <text x="218" y="134" text-anchor="end" font-size="10.5" class="mono" fill="#78716c">UK</text>
+        
+          <text x="40" y="158" font-size="11.5" class="mono" fill="#141413">name</text>
+          <text x="218" y="158" text-anchor="end" font-size="10.5" class="mono" fill="#78716c">text</text>
+        
+          <text x="40" y="182" font-size="11.5" class="mono" fill="#141413">created_at</text>
+          <text x="218" y="182" text-anchor="end" font-size="10.5" class="mono" fill="#78716c">ts</text>
+        
+      </g>
+      <g>
+        <rect x="280" y="60" width="200" height="106" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+        <rect x="280" y="60" width="200" height="30" rx="8" fill="#eff6ff"/>
+        <line x1="280" y1="90" x2="480" y2="90" stroke="#2563eb" stroke-width="1.2"/>
+        <text x="292" y="80" font-size="12.5" font-weight="700" fill="#1d4ed8">WORKSPACE</text>
+        
+          <text x="292" y="110" font-size="11.5" class="mono" fill="#141413">id</text>
+          <text x="470" y="110" text-anchor="end" font-size="10.5" class="mono" fill="#1d4ed8">PK</text>
+        
+          <text x="292" y="134" font-size="11.5" class="mono" fill="#141413">slug</text>
+          <text x="470" y="134" text-anchor="end" font-size="10.5" class="mono" fill="#78716c">UK</text>
+        
+          <text x="292" y="158" font-size="11.5" class="mono" fill="#141413">plan</text>
+          <text x="470" y="158" text-anchor="end" font-size="10.5" class="mono" fill="#78716c">text</text>
+        
+      </g>
+      <g>
+        <rect x="532" y="60" width="200" height="106" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+        <rect x="532" y="60" width="200" height="30" rx="8" fill="#eff6ff"/>
+        <line x1="532" y1="90" x2="732" y2="90" stroke="#2563eb" stroke-width="1.2"/>
+        <text x="544" y="80" font-size="12.5" font-weight="700" fill="#1d4ed8">PROJECT</text>
+        
+          <text x="544" y="110" font-size="11.5" class="mono" fill="#141413">id</text>
+          <text x="722" y="110" text-anchor="end" font-size="10.5" class="mono" fill="#1d4ed8">PK</text>
+        
+          <text x="544" y="134" font-size="11.5" class="mono" fill="#141413">workspace_id</text>
+          <text x="722" y="134" text-anchor="end" font-size="10.5" class="mono" fill="#b45309">FK</text>
+        
+          <text x="544" y="158" font-size="11.5" class="mono" fill="#141413">key</text>
+          <text x="722" y="158" text-anchor="end" font-size="10.5" class="mono" fill="#78716c">text</text>
+        
+      </g>
+      <g>
+        <rect x="150" y="265" width="220" height="106" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+        <rect x="150" y="265" width="220" height="30" rx="8" fill="#eff6ff"/>
+        <line x1="150" y1="295" x2="370" y2="295" stroke="#2563eb" stroke-width="1.2"/>
+        <text x="162" y="285" font-size="12.5" font-weight="700" fill="#1d4ed8">WORKSPACE_MEMBER</text>
+        
+          <text x="162" y="315" font-size="11.5" class="mono" fill="#141413">workspace_id</text>
+          <text x="360" y="315" text-anchor="end" font-size="10.5" class="mono" fill="#b45309">FK</text>
+        
+          <text x="162" y="339" font-size="11.5" class="mono" fill="#141413">user_id</text>
+          <text x="360" y="339" text-anchor="end" font-size="10.5" class="mono" fill="#b45309">FK</text>
+        
+          <text x="162" y="363" font-size="11.5" class="mono" fill="#141413">role</text>
+          <text x="360" y="363" text-anchor="end" font-size="10.5" class="mono" fill="#78716c">text</text>
+        
+      </g>
+      <g>
+        <rect x="440" y="265" width="240" height="130" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+        <rect x="440" y="265" width="240" height="30" rx="8" fill="#eff6ff"/>
+        <line x1="440" y1="295" x2="680" y2="295" stroke="#2563eb" stroke-width="1.2"/>
+        <text x="452" y="285" font-size="12.5" font-weight="700" fill="#1d4ed8">ISSUE</text>
+        
+          <text x="452" y="315" font-size="11.5" class="mono" fill="#141413">id</text>
+          <text x="670" y="315" text-anchor="end" font-size="10.5" class="mono" fill="#1d4ed8">PK</text>
+        
+          <text x="452" y="339" font-size="11.5" class="mono" fill="#141413">project_id</text>
+          <text x="670" y="339" text-anchor="end" font-size="10.5" class="mono" fill="#b45309">FK</text>
+        
+          <text x="452" y="363" font-size="11.5" class="mono" fill="#141413">assignee_id</text>
+          <text x="670" y="363" text-anchor="end" font-size="10.5" class="mono" fill="#b45309">FK</text>
+        
+          <text x="452" y="387" font-size="11.5" class="mono" fill="#141413">status</text>
+          <text x="670" y="387" text-anchor="end" font-size="10.5" class="mono" fill="#78716c">text</text>
+        
+      </g>
+      <g>
+    <path d="M128,192 L210,263" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="147.5" y="211.5" width="43" height="15" rx="3" fill="#ffffff"/>
+               <text x="169" y="222.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">1 : N</text>
+  </g>
+      <g>
+    <path d="M360,168 L300,263" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="308.5" y="199.5" width="43" height="15" rx="3" fill="#ffffff"/>
+               <text x="330" y="210.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">1 : N</text>
+  </g>
+      <g>
+    <path d="M480,112 L530,112" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="483.5" y="96" width="43" height="15" rx="3" fill="#ffffff"/>
+               <text x="505" y="107" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">1 : N</text>
+  </g>
+      <g>
+    <path d="M632,168 L590,263" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="589.5" y="199.5" width="43" height="15" rx="3" fill="#ffffff"/>
+               <text x="611" y="210.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">1 : N</text>
+  </g>
+      <g>
+    <path d="M228,148 L438,330" fill="none" stroke="#78716c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <rect x="290.8" y="226" width="102.39999999999999" height="15" rx="3" fill="#ffffff"/>
+               <text x="342" y="237" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">assigned (1:N)</text>
+  </g>
+    
+</svg>

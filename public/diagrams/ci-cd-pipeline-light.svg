@@ -1,1 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="rebal-light-3" class="mermaid mermaid-flowchart" viewBox="0 0 466 899" width="466" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="--_ff:var(--mermaid-fontFamily,Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,#ffffff);--_nb:var(--mermaid-nodeBorder,#d6d3d1);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.194558)*1e9,1) 0 0 / 1) srgb calc(1 + -0.921569*r) calc(1 + -0.921569*r) calc(1 + -0.92549*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#78716c);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,#fafaf9);--_cs:var(--mermaid-clusterBorder,#e7e5e4);--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,#141413);--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,#ffffff);--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.206322)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.078431*g) calc(1 + -1*r + 0.078431*g) calc(1 + -1*r + 0.07451*g)))" font-family="var(--_ff)" font-size="var(--_fs)" xmlns:xlink="http://www.w3.org/1999/xlink" height="899"><g class="clusters"><g class="cluster" data-id="CI" data-ast="s:CI"><rect x="8" y="8" width="450" height="318" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="233" y="31" text-anchor="middle">1. Continuous Integration</text></g><g class="cluster" data-id="CD" data-ast="s:CD"><rect x="8" y="376" width="450" height="514.5" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="135.37" y="399" text-anchor="middle">2. Continuous Delivery</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Push_Lint_0" data-ast="e:Push&gt;Lint"><path d="M233,90L233,133" fill="none"/><path class="marker" d="M233,140L229,132L237,132Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Lint_Unit_0" data-ast="e:Lint&gt;Unit"><path d="M225,188L225,208A5,5 0 0,1 220,213L123,213A5,5 0 0,0 118,218L118,231" fill="none"/><path class="marker" d="M118,238L114,230L122,230Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Lint_Build_0" data-ast="e:Lint&gt;Build"><path d="M241,188L241,208A5,5 0 0,0 246,213L343,213A5,5 0 0,1 348,218L348,231" fill="none"/><path class="marker" d="M348,238L344,230L352,230Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_E2E_Gate_0" data-ast="e:E2E&gt;Gate"><path d="M233,478L233,521" fill="none"/><path class="marker" d="M233,528L229,520L237,520Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Gate_Prod_0" data-ast="e:Gate&gt;Prod"><path d="M217.2,698.2L217.2,727A5,5 0 0,1 212.2,732L123,732A5,5 0 0,0 118,737L118,797.5" fill="none"/><path class="marker" d="M118,804.5L114,796.5L122,796.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Gate_Rollback_0" data-ast="e:Gate&gt;Rollback"><path d="M248.8,698.2L248.8,727A5,5 0 0,0 253.8,732L343,732A5,5 0 0,1 348,737L348,797.5" fill="none"/><path class="marker" d="M348,804.5L344,796.5L352,796.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Unit_E2E_0" data-ast="e:Unit&gt;E2E"><path d="M118,286L118,346A5,5 0 0,0 123,351L218,351A5,5 0 0,1 223,356L223,423" fill="none"/><path class="marker" d="M223,430L219,422L227,422Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Build_E2E_0" data-ast="e:Build&gt;E2E"><path d="M348,286L348,346A5,5 0 0,1 343,351L248,351A5,5 0 0,0 243,356L243,423" fill="none"/><path class="marker" d="M243,430L239,422L247,422Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_Gate_Prod_0"><rect x="92.99" y="750" width="50.02" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="118" y="769" text-anchor="middle">Pass</text></g><g class="edgeLabel" data-id="L_Gate_Rollback_0"><rect x="327.91" y="750" width="40.19" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="348" y="769" text-anchor="middle">Fail</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="Push" data-ast="n:Push" transform="translate(233,66)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Git Push / PR</text></g><g class="node default" data-id="Lint" data-ast="n:Lint" transform="translate(233,164)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Lint &amp; Types</text></g><g class="node default" data-id="Unit" data-ast="n:Unit" transform="translate(118,262)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Unit Tests</text></g><g class="node default" data-id="Build" data-ast="n:Build" transform="translate(348,262)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Build Artifact</text></g><g class="node default" data-id="E2E" data-ast="n:E2E" transform="translate(233,454)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Staging E2E</text></g><g class="node default" data-id="Gate" data-ast="n:Gate" transform="translate(233,621)"><polygon points="0,-93 93,0 0,93 -93,0" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Canary 5%</tspan><tspan x="0" y="15">Errors &lt; 0.1%?</tspan></text></g><g class="node default" data-id="Prod" data-ast="n:Prod" transform="translate(118,837.5)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Promote 100%</tspan><tspan x="0" y="15">Prod</tspan></text></g><g class="node default" data-id="Rollback" data-ast="n:Rollback" transform="translate(348,828.5)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Auto-Rollback</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-label="CI/CD Release Pipeline">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#78716c"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+  </style>
+  <rect width="760" height="460" rx="10" fill="#ffffff"/>
+  
+    <text x="24" y="34" font-size="15" font-weight="700" fill="#141413">CI / CD Pipeline · Automated Quality &amp; Canary Gates</text>
+    <g>
+    <rect x="24" y="58" width="712" height="168" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.4" />
+    <text x="36" y="78" font-size="11.5" font-weight="600" fill="#57534e" letter-spacing="0.03em">1. CONTINUOUS INTEGRATION (PR CHECKS · &lt; 4 MIN)</text>
+  </g>
+    <g>
+    <rect x="48" y="116" width="132" height="64" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+    <text x="114" y="143" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Git Push</text>
+         <text x="114" y="161" text-anchor="middle" font-size="11" fill="#57534e">PR Opened</text>
+  </g>
+    <g>
+    <rect x="218" y="116" width="146" height="64" rx="8" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1.5"/>
+    <text x="291" y="143" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Lint &amp; Types</text>
+         <text x="291" y="161" text-anchor="middle" font-size="11" fill="#57534e">Static checks</text>
+  </g>
+    <g>
+    <rect x="406" y="92" width="146" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="479" y="111" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">Unit Tests</text>
+         <text x="479" y="129" text-anchor="middle" font-size="11" fill="#57534e">Parallel</text>
+  </g>
+    <g>
+    <rect x="406" y="154" width="146" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="479" y="173" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">Build Artifact</text>
+         <text x="479" y="191" text-anchor="middle" font-size="11" fill="#57534e">Docker / Static</text>
+  </g>
+    <g>
+    <rect x="592" y="116" width="124" height="64" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="654" y="143" text-anchor="middle" font-size="13" font-weight="600" fill="#6d28d9">Staging E2E</text>
+         <text x="654" y="161" text-anchor="middle" font-size="11" fill="#57534e">Playwright</text>
+  </g>
+    <g>
+    <path d="M180,148 L216,148" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M364,136 L404,116" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M364,160 L404,178" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M552,116 L590,138" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M552,178 L590,158" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+
+    <g>
+    <rect x="24" y="254" width="712" height="182" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.4" />
+    <text x="36" y="274" font-size="11.5" font-weight="600" fill="#57534e" letter-spacing="0.03em">2. CONTINUOUS DELIVERY (PROGRESSIVE ROLLOUT)</text>
+  </g>
+    <g>
+    <rect x="54" y="314" width="160" height="66" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="134" y="342" text-anchor="middle" font-size="13" font-weight="600" fill="#b45309">Deploy Canary</text>
+         <text x="134" y="360" text-anchor="middle" font-size="11" fill="#57534e">5% live traffic</text>
+  </g>
+    <g>
+    <polygon points="356,301 442,347 356,393 270,347" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="356" y="351.5" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">Errors &lt; 0.1%?</text>
+  </g>
+    <g>
+    <rect x="520" y="286" width="192" height="54" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="616" y="308" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">Promote 100% Prod</text>
+         <text x="616" y="326" text-anchor="middle" font-size="11" fill="#57534e">Release healthy</text>
+  </g>
+    <g>
+    <rect x="520" y="362" width="192" height="54" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="616" y="384" text-anchor="middle" font-size="13" font-weight="600" fill="#b91c1c">Auto-Rollback</text>
+         <text x="616" y="402" text-anchor="middle" font-size="11" fill="#57534e">Restore previous tag</text>
+  </g>
+    <g>
+    <path d="M654,180 L654,238 L134,238 L134,312" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="346.1" y="232" width="95.8" height="15" rx="3" fill="#ffffff"/>
+               <text x="394" y="243" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Merge to main</text>
+  </g>
+    <g>
+    <path d="M214,347 L268,347" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M442,336 L518,314" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="461.8" y="309" width="36.4" height="15" rx="3" fill="#ffffff"/>
+               <text x="480" y="320" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Pass</text>
+  </g>
+    <g>
+    <path d="M442,358 L518,388" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="461.8" y="357" width="36.4" height="15" rx="3" fill="#ffffff"/>
+               <text x="480" y="368" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">Fail</text>
+  </g>
+  
+</svg>

@@ -1,1 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="rebal-dark-2" class="mermaid mermaid-flowchart" viewBox="0 0 641 990" width="641" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="--_ff:var(--mermaid-fontFamily,Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,#18181b);--_nb:var(--mermaid-nodeBorder,#3f3f46);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.173259)*1e9,1) 0 0 / 1) srgb calc(0.92549 + -0.854902*r) calc(0.92549 + -0.854902*r) calc(0.921569 + -0.843137*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#71717a);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,#141417);--_cs:var(--mermaid-clusterBorder,#2e2e34);--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,#ececeb);--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,#121214);--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.147382)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) 0 / 1) srgb calc(0.92549 + 0.07451*r + -1*g) calc(0.92549 + 0.07451*r + -1*g) calc(0.921569 + 0.078431*r + -1*g)))" font-family="var(--_ff)" font-size="var(--_fs)" xmlns:xlink="http://www.w3.org/1999/xlink" height="990"><g class="clusters"><g class="cluster" data-id="Ext" data-ast="s:Ext"><rect x="182.22" y="8" width="450" height="122" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="407.22" y="31" text-anchor="middle">External Entities</text></g><g class="cluster" data-id="Procs" data-ast="s:Procs"><rect x="155.73" y="238" width="295.32" height="482.92" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="303.39" y="261" text-anchor="middle">Processes</text></g><g class="cluster" data-id="Stores" data-ast="s:Stores"><rect x="8" y="845.92" width="545" height="135.93" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="224.06" y="868.92" text-anchor="middle">Data Stores</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_P1_P2_0" data-ast="e:P1&gt;P2"><path d="M238.74,395.75L238.74,416.83A5,5 0 0,0 243.74,421.83L299.01,421.83A5,5 0 0,1 304.01,426.83L304.01,439.83" fill="none"/><path class="marker" d="M304.01,446.83L300.01,438.83L308.01,438.83Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_P2_P3_0" data-ast="e:P2&gt;P3"><path d="M320.01,536.51L320.01,559.37A5,5 0 0,0 325.01,564.37L370.94,564.37A5,5 0 0,1 375.94,569.37L375.94,583.33" fill="none"/><path class="marker" d="M375.94,590.33L371.94,582.33L379.94,582.33Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Student_P1_0" data-ast="e:Student&gt;P1"><path d="M296.22,90L296.22,143A5,5 0 0,0 301.22,148L363.08,148A5,5 0 0,1 368.08,153L368.08,205A5,5 0 0,1 363.08,210L233.14,210A5,5 0 0,0 228.14,215L228.14,285" fill="none"/><path class="marker" d="M228.14,292L224.14,284L232.14,284Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D1_P1_0" data-ast="e:D1&gt;P1"><path d="M95.5,899.92L95.5,750.92A5,5 0 0,1 100.5,745.92L197.74,745.92A5,5 0 0,0 202.74,740.92L202.74,423.83A2,2 0 0,1 204.74,421.83A2,2 0 0,0 206.74,419.83L206.74,399.26" fill="none"/><path class="marker" d="M206.74,392.26L210.74,400.26L202.74,400.26Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D2_P1_0" data-ast="e:D2&gt;P1"><path d="M272.5,899.99L272.5,832.92A5,5 0 0,0 267.5,827.92L227.74,827.92A5,5 0 0,1 222.74,822.92L222.74,403.55" fill="none"/><path class="marker" d="M222.74,396.55L226.74,404.55L218.74,404.55Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_P2_D3_0" data-ast="e:P2&gt;D3"><path d="M304.01,539.37L304.01,750.92A5,5 0 0,0 309.01,755.92L426.12,755.92A5,5 0 0,1 431.12,760.92L431.12,822.92A5,5 0 0,0 436.12,827.92L457.46,827.92A5,5 0 0,1 462.46,832.92L462.46,892.93" fill="none"/><path class="marker" d="M462.46,899.93L458.46,891.93L466.46,891.93Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_P2_D2_0" data-ast="e:P2&gt;D2"><path d="M288.01,536.51L288.01,559.37A5,5 0 0,1 283.01,564.37L268.37,564.37A5,5 0 0,0 263.37,569.37L263.37,760.92A5,5 0 0,0 268.37,765.92L300.65,765.92A5,5 0 0,1 305.65,770.92L305.65,822.92A5,5 0 0,1 300.65,827.92L293.5,827.92A5,5 0 0,0 288.5,832.92L288.5,892.99" fill="none"/><path class="marker" d="M288.5,899.99L284.5,891.99L292.5,891.99Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_D3_P3_0" data-ast="e:D3&gt;P3"><path d="M478.46,900.1L478.46,832.92A5,5 0 0,1 483.46,827.92L504.8,827.92A5,5 0 0,0 509.8,822.92L509.8,750.92A5,5 0 0,0 504.8,745.92L390.28,745.92A5,5 0 0,1 385.28,740.92L385.28,687.92" fill="none"/><path class="marker" d="M385.28,680.92L389.28,688.92L381.28,688.92Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_P3_Student_0" data-ast="e:P3&gt;Student"><path d="M391.94,589.86L391.94,567.7A3.33,3.33 0 0,0 388.61,564.37A3.33,3.33 0 0,1 385.28,561.04L385.28,225A5,5 0 0,0 380.28,220L250.34,220A5,5 0 0,1 245.34,215L245.34,153A5,5 0 0,1 250.34,148L275.22,148A5,5 0 0,0 280.22,143L280.22,97" fill="none"/><path class="marker" d="M280.22,90L284.22,98L276.22,98Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_P3_Registrar_0" data-ast="e:P3&gt;Registrar"><path d="M407.94,595.38L407.94,215A5,5 0 0,1 412.94,210L517.22,210A5,5 0 0,0 522.22,205L522.22,97" fill="none"/><path class="marker" d="M522.22,90L526.22,98L518.22,98Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_Student_P1_0"><rect x="302.32" y="166" width="131.52" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="368.08" y="185" text-anchor="middle">Course Request</text></g><g class="edgeLabel" data-id="L_D1_P1_0"><rect x="59.45" y="783.92" width="72.1" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="95.5" y="802.92" text-anchor="middle">Prereqs</text></g><g class="edgeLabel" data-id="L_D2_P1_0"><rect x="194.42" y="783.92" width="56.63" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="222.74" y="802.92" text-anchor="middle">Seats</text></g><g class="edgeLabel" data-id="L_P2_D3_0"><rect x="403.96" y="783.92" width="54.34" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="431.12" y="802.92" text-anchor="middle">Write</text></g><g class="edgeLabel" data-id="L_P2_D2_0"><rect x="271.06" y="783.92" width="69.18" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="305.65" y="802.92" text-anchor="middle">Update</text></g><g class="edgeLabel" data-id="L_D3_P3_0"><rect x="478.29" y="783.92" width="63.02" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="509.8" y="802.92" text-anchor="middle">Roster</text></g><g class="edgeLabel" data-id="L_P3_Student_0"><rect x="208.35" y="166" width="73.97" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="245.34" y="185" text-anchor="middle">Confirm</text></g><g class="edgeLabel" data-id="L_P3_Registrar_0"><rect x="479.5" y="166" width="85.45" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="522.22" y="185" text-anchor="middle">Class List</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="Student" data-ast="n:Student" transform="translate(292.22,66)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Student</text></g><g class="node default" data-id="Registrar" data-ast="n:Registrar" transform="translate(522.22,66)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Registrar</text></g><g class="node default" data-id="P1" data-ast="n:P1" transform="translate(228.14,344.42)"><circle r="52.42" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">1.0 Validate</tspan><tspan x="0" y="15">Eligibility</tspan></text></g><g class="node default" data-id="P2" data-ast="n:P2" transform="translate(304.01,493.1)"><circle r="46.27" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">2.0 Enroll</tspan><tspan x="0" y="15">in Course</tspan></text></g><g class="node default" data-id="P3" data-ast="n:P3" transform="translate(385.28,635.14)"><circle r="45.77" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">3.0 Build</tspan><tspan x="0" y="15">Schedule</tspan></text></g><g class="node default" data-id="D1" data-ast="n:D1" transform="translate(95.5,930.88)"><path d="M-67.5,-21.32A67.5,9.64 0 0,1 67.5,-21.32L67.5,21.32A67.5,9.64 0 0,1 -67.5,21.32Z" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><path d="M-67.5,-21.32A67.5,9.64 0 0,0 67.5,-21.32" stroke="var(--_nb)" stroke-width="var(--_sw)" fill="none"/><text x="0" y="10.82" text-anchor="middle">D1 · Students</text></g><g class="node default" data-id="D2" data-ast="n:D2" transform="translate(280.5,930.88)"><path d="M-67.5,-21.32A67.5,9.64 0 0,1 67.5,-21.32L67.5,21.32A67.5,9.64 0 0,1 -67.5,21.32Z" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><path d="M-67.5,-21.32A67.5,9.64 0 0,0 67.5,-21.32" stroke="var(--_nb)" stroke-width="var(--_sw)" fill="none"/><text x="0" y="10.82" text-anchor="middle">D2 · Courses</text></g><g class="node default" data-id="D3" data-ast="n:D3" transform="translate(465.5,930.88)"><path d="M-67.5,-21.32A67.5,9.64 0 0,1 67.5,-21.32L67.5,21.32A67.5,9.64 0 0,1 -67.5,21.32Z" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><path d="M-67.5,-21.32A67.5,9.64 0 0,0 67.5,-21.32" stroke="var(--_nb)" stroke-width="var(--_sw)" fill="none"/><text x="0" y="10.82" text-anchor="middle">D3 · Enrollments</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-label="Data Flow Diagram (DFD)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#71717a"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+  </style>
+  <rect width="760" height="460" rx="10" fill="#121214"/>
+  
+    <text x="24" y="34" font-size="15" font-weight="700" fill="#ececeb">Data Flow Diagram · Course Registration (Level 1)</text>
+    <g>
+    <rect x="24" y="92" width="132" height="62" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="90" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#93c5fd">Student</text>
+         <text x="90" y="136" text-anchor="middle" font-size="11" fill="#a1a1aa">External Entity</text>
+  </g>
+    <g>
+    <rect x="24" y="306" width="132" height="62" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="90" y="332" text-anchor="middle" font-size="13" font-weight="600" fill="#c4b5fd">Registrar</text>
+         <text x="90" y="350" text-anchor="middle" font-size="11" fill="#a1a1aa">External Entity</text>
+  </g>
+    <circle cx="290" cy="123" r="46" fill="#18181b" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="290" y="114" text-anchor="middle" font-size="11" class="mono" fill="#93c5fd">1.0</text>
+    <text x="290" y="131" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ececeb">Validate</text>
+    <circle cx="480" cy="123" r="46" fill="#18181b" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="480" y="114" text-anchor="middle" font-size="11" class="mono" fill="#93c5fd">2.0</text>
+    <text x="480" y="131" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ececeb">Enroll</text>
+    <circle cx="385" cy="337" r="46" fill="#18181b" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="385" y="328" text-anchor="middle" font-size="11" class="mono" fill="#93c5fd">3.0</text>
+    <text x="385" y="345" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ececeb">Schedule</text>
+    <g>
+    <path d="M594,82 v48 a72,10 0 0,0 144,0 v-48 z" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <ellipse cx="666" cy="82" rx="72" ry="10" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <text x="666" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ececeb">D1 · Students</text>
+    <text x="666" y="122" text-anchor="middle" font-size="10.5" fill="#a1a1aa">Prereqs</text>
+  </g>
+    <g>
+    <path d="M594,202 v48 a72,10 0 0,0 144,0 v-48 z" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <ellipse cx="666" cy="202" rx="72" ry="10" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <text x="666" y="226" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ececeb">D2 · Courses</text>
+    <text x="666" y="242" text-anchor="middle" font-size="10.5" fill="#a1a1aa">Seat capacity</text>
+  </g>
+    <g>
+    <path d="M594,322 v48 a72,10 0 0,0 144,0 v-48 z" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <ellipse cx="666" cy="322" rx="72" ry="10" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <text x="666" y="346" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ececeb">D3 · Enrollments</text>
+    <text x="666" y="362" text-anchor="middle" font-size="10.5" fill="#a1a1aa">Active rosters</text>
+  </g>
+    <g>
+    <path d="M156,123 L242,123" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="170.9" y="107" width="56.199999999999996" height="15" rx="3" fill="#121214"/>
+               <text x="199" y="118" text-anchor="middle" font-size="10.5" font-weight="500" fill="#a1a1aa">Request</text>
+  </g>
+    <g>
+    <path d="M336,123 L432,123" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="352.6" y="107" width="62.8" height="15" rx="3" fill="#121214"/>
+               <text x="384" y="118" text-anchor="middle" font-size="10.5" font-weight="500" fill="#a1a1aa">Approved</text>
+  </g>
+    <g>
+    <path d="M594,96 Q465,45 334,96" fill="none" stroke="#71717a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <rect x="436.9" y="52" width="56.199999999999996" height="15" rx="3" fill="#121214"/>
+               <text x="465" y="63" text-anchor="middle" font-size="10.5" font-weight="500" fill="#a1a1aa">Prereqs</text>
+  </g>
+    <g>
+    <path d="M522,142 L592,212" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="519" y="161" width="76" height="15" rx="3" fill="#121214"/>
+               <text x="557" y="172" text-anchor="middle" font-size="10.5" font-weight="500" fill="#a1a1aa">Decr seats</text>
+  </g>
+    <g>
+    <path d="M505,164 L620,310" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="510" y="248" width="76" height="15" rx="3" fill="#121214"/>
+               <text x="548" y="259" text-anchor="middle" font-size="10.5" font-weight="500" fill="#a1a1aa">Write seat</text>
+  </g>
+    <g>
+    <path d="M594,344 L433,344" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="488.7" y="328" width="49.599999999999994" height="15" rx="3" fill="#121214"/>
+               <text x="513.5" y="339" text-anchor="middle" font-size="10.5" font-weight="500" fill="#a1a1aa">Roster</text>
+  </g>
+    <g>
+    <path d="M339,337 L158,337" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="203.9" y="321" width="89.19999999999999" height="15" rx="3" fill="#121214"/>
+               <text x="248.5" y="332" text-anchor="middle" font-size="10.5" font-weight="500" fill="#a1a1aa">Class Roster</text>
+  </g>
+    <g>
+    <path d="M355,300 L122,156" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="177.4" y="234" width="89.19999999999999" height="15" rx="3" fill="#121214"/>
+               <text x="222" y="245" text-anchor="middle" font-size="10.5" font-weight="500" fill="#a1a1aa">Confirmation</text>
+  </g>
+  
+</svg>

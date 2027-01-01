@@ -10,8 +10,8 @@ tools: [GitHub Actions, Buildkite, ArgoCD]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/ci-cd-pipeline-light.svg" alt="CI/CD Release Pipeline diagram" width="466" height="899" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/ci-cd-pipeline-dark.svg" alt="CI/CD Release Pipeline diagram" width="466" height="899" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/ci-cd-pipeline-light.svg" alt="CI/CD Release Pipeline diagram" width="760" height="460" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/ci-cd-pipeline-dark.svg" alt="CI/CD Release Pipeline diagram" width="760" height="460" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this to map automated lint, test, staging, canary rollout, and rollback gates from Git push to production.

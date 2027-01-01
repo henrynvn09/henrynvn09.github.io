@@ -1,1 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="svg-light-1" class="mermaid mermaid-flowchart" viewBox="0 0 969 390" width="969" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="--_ff:var(--mermaid-fontFamily,Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,#ffffff);--_nb:var(--mermaid-nodeBorder,#d6d3d1);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.194558)*1e9,1) 0 0 / 1) srgb calc(1 + -0.921569*r) calc(1 + -0.921569*r) calc(1 + -0.92549*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#78716c);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,#fafaf9);--_cs:var(--mermaid-clusterBorder,#e7e5e4);--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,#141413);--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,#ffffff);--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.206322)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.078431*g) calc(1 + -1*r + 0.078431*g) calc(1 + -1*r + 0.07451*g)))" font-family="var(--_ff)" font-size="var(--_fs)" xmlns:xlink="http://www.w3.org/1999/xlink" height="390"><g class="clusters"><g class="cluster" data-id="System" data-ast="s:System"><rect x="201.25" y="8" width="559.22" height="373.15" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="480.86" y="31" text-anchor="middle">E-Commerce Platform Boundary</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Customer_UC1_0" data-ast="e:Customer&gt;UC1"><path d="M147.95,149.6L171.25,149.6A5,5 0 0,0 176.25,144.6L176.25,72.5A5,5 0 0,1 181.25,67.5L241.25,67.5" fill="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Customer_UC2_0" data-ast="e:Customer&gt;UC2"><path d="M151.25,159.5L244.56,159.5" fill="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Customer_UC4_0" data-ast="e:Customer&gt;UC4"><path d="M147.95,169.4L171.25,169.4A5,5 0 0,1 176.25,174.4L176.25,247A5,5 0 0,0 181.25,252L547.59,252A5,5 0 0,1 552.59,257L552.59,270.45A5,5 0 0,0 557.59,275.45L575.69,275.45" fill="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Admin_UC4_0" data-ast="e:Admin&gt;UC4"><path d="M149.18,309.7L171.25,309.7A5,5 0 0,0 176.25,304.7L176.25,295.75A5,5 0 0,1 181.25,290.75L570.59,290.75" fill="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Admin_UC5_0" data-ast="e:Admin&gt;UC5"><path d="M149.18,325.7L171.25,325.7A5,5 0 0,1 176.25,330.7L176.25,339.65A5,5 0 0,0 181.25,344.65L244.56,344.65" fill="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-dotted" data-id="L_UC2_UC3_0" data-ast="e:UC2&gt;UC3"><path d="M385.74,167.5L404.13,167.5A5,5 0 0,1 409.13,172.5L409.13,184.75A5,5 0 0,0 414.13,189.75L563.59,189.75" stroke-dasharray="2" stroke-linecap="butt" fill="none"/><path class="marker" d="M570.59,189.75L562.59,193.75L562.59,185.75Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-dotted" data-id="L_UC5_UC4_0" data-ast="e:UC5&gt;UC4"><path d="M384.51,334.75L547.59,334.75A5,5 0 0,0 552.59,329.75L552.59,311.05A5,5 0 0,1 557.59,306.05L568.69,306.05" stroke-dasharray="2" stroke-linecap="butt" fill="none"/><path class="marker" d="M575.69,306.05L567.69,310.05L567.69,302.05Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_UC2_Gateway_0" data-ast="e:UC2&gt;Gateway"><path d="M385.74,151.5L404.13,151.5A5,5 0 0,0 409.13,146.5L409.13,134.25A5,5 0 0,1 414.13,129.25L780.47,129.25A5,5 0 0,1 785.47,134.25L785.47,231.25A5,5 0 0,0 790.47,236.25L811.76,236.25" fill="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_UC5_Gateway_0" data-ast="e:UC5&gt;Gateway"><path d="M386.64,350.75L404.88,350.75A4.25,4.25 0 0,1 409.13,355A4.25,4.25 0 0,0 413.38,359.25L780.47,359.25A5,5 0 0,0 785.47,354.25L785.47,257.25A5,5 0 0,1 790.47,252.25L811.76,252.25" fill="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_UC2_UC3_0"><rect x="427.13" y="176.75" width="107.47" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="480.86" y="195.75" text-anchor="middle">&lt;&lt;include&gt;&gt;</text></g><g class="edgeLabel" data-id="L_UC5_UC4_0"><rect x="428.66" y="321.75" width="104.41" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="480.86" y="340.75" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="Customer" data-ast="n:Customer" transform="translate(79.63,159.5)"><rect x="-71.62" y="-16.5" width="143.25" height="33" rx="16.5" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Customer</text></g><g class="node default" data-id="Admin" data-ast="n:Admin" transform="translate(79.63,317.7)"><rect x="-71.62" y="-16.5" width="143.25" height="33" rx="16.5" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Support Admin</text></g><g class="node default" data-id="Gateway" data-ast="n:Gateway" transform="translate(885.41,244.25)"><rect x="-74.94" y="-25.5" width="149.88" height="51" rx="25.5" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Payment</tspan><tspan x="0" y="15">Gateway</tspan></text></g><g class="node default" data-id="UC1" data-ast="n:UC1" transform="translate(316.19,67.5)"><rect x="-74.94" y="-25.5" width="149.88" height="51" rx="25.5" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Browse &amp;</tspan><tspan x="0" y="15">Search Catalog</tspan></text></g><g class="node default" data-id="UC2" data-ast="n:UC2" transform="translate(316.19,159.5)"><rect x="-71.62" y="-16.5" width="143.25" height="33" rx="16.5" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Checkout &amp; Pay</text></g><g class="node default" data-id="UC3" data-ast="n:UC3" transform="translate(645.53,189.75)"><rect x="-74.94" y="-25.5" width="149.88" height="51" rx="25.5" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Authenticate</tspan><tspan x="0" y="15">User</tspan></text></g><g class="node default" data-id="UC4" data-ast="n:UC4" transform="translate(645.53,290.75)"><rect x="-74.94" y="-25.5" width="149.88" height="51" rx="25.5" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Track Order</tspan><tspan x="0" y="15">Status</tspan></text></g><g class="node default" data-id="UC5" data-ast="n:UC5" transform="translate(316.19,344.65)"><rect x="-71.62" y="-16.5" width="143.25" height="33" rx="16.5" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Issue Refund</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-label="UML Use Case Diagram">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#78716c"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+  </style>
+  <rect width="760" height="460" rx="10" fill="#ffffff"/>
+  
+    <text x="24" y="34" font-size="15" font-weight="700" fill="#141413">E-Commerce Platform · Use Cases</text>
+    <g>
+    <rect x="195" y="52" width="370" height="382" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.4" />
+    <text x="207" y="72" font-size="11.5" font-weight="600" fill="#57534e" letter-spacing="0.03em">SYSTEM BOUNDARY</text>
+  </g>
+    <g>
+    <rect x="24" y="140" width="126" height="56" rx="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="87" y="163" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">Customer</text>
+         <text x="87" y="181" text-anchor="middle" font-size="11" fill="#57534e">Primary Actor</text>
+  </g>
+    <g>
+    <rect x="24" y="290" width="126" height="56" rx="28" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="87" y="313" text-anchor="middle" font-size="13" font-weight="600" fill="#6d28d9">Support Admin</text>
+         <text x="87" y="331" text-anchor="middle" font-size="11" fill="#57534e">Internal Actor</text>
+  </g>
+    <g>
+    <rect x="610" y="215" width="126" height="56" rx="28" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="673" y="238" text-anchor="middle" font-size="13" font-weight="600" fill="#b45309">Payment API</text>
+         <text x="673" y="256" text-anchor="middle" font-size="11" fill="#57534e">External System</text>
+  </g>
+    <g>
+    <rect x="245" y="92" width="270" height="48" rx="24" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+    <text x="380" y="120.5" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Browse &amp; Search Catalog</text>
+  </g>
+    <g>
+    <rect x="245" y="166" width="270" height="48" rx="24" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="380" y="194.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">Checkout &amp; Pay</text>
+  </g>
+    <g>
+    <rect x="245" y="240" width="270" height="48" rx="24" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1.5"/>
+    <text x="380" y="268.5" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Authenticate User</text>
+  </g>
+    <g>
+    <rect x="245" y="314" width="270" height="48" rx="24" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+    <text x="380" y="342.5" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Track Order Status</text>
+  </g>
+    <g>
+    <rect x="245" y="378" width="270" height="44" rx="22" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+    <text x="380" y="404.5" text-anchor="middle" font-size="13" font-weight="600" fill="#141413">Issue Refund</text>
+  </g>
+    <g>
+    <path d="M150,156 L243,116" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M150,170 L243,190" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M150,184 L243,330" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M150,318 L243,338" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M150,332 L243,398" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M380,214 L380,238" fill="none" stroke="#78716c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <rect x="395.3" y="220" width="69.4" height="15" rx="3" fill="#ffffff"/>
+               <text x="430" y="231" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">«include»</text>
+  </g>
+    <g>
+    <path d="M380,378 L380,364" fill="none" stroke="#78716c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <rect x="398.6" y="362" width="62.8" height="15" rx="3" fill="#ffffff"/>
+               <text x="430" y="373" text-anchor="middle" font-size="10.5" font-weight="500" fill="#57534e">«extend»</text>
+  </g>
+    <g>
+    <path d="M515,190 L608,235" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M515,396 L608,255" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+  
+</svg>

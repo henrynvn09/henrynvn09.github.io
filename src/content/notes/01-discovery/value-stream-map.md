@@ -10,8 +10,8 @@ tools: [Miro, Lucidchart, Linear Insights]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/value-stream-map-light.svg" alt="Value Stream Map diagram" width="254" height="1008" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/value-stream-map-dark.svg" alt="Value Stream Map diagram" width="254" height="1008" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/value-stream-map-light.svg" alt="Value Stream Map diagram" width="760" height="460" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/value-stream-map-dark.svg" alt="Value Stream Map diagram" width="760" height="460" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this when shipping feels slow to expose where work sits idle (PR reviews, QA queues, approvals) versus active engineering time.

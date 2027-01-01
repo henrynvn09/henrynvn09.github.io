@@ -10,8 +10,8 @@ tools: [Mermaid, dbt, Airflow, Dagster]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/data-pipeline-dag-light.svg" alt="Data Pipeline & DAG diagram" width="466" height="903" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/data-pipeline-dag-dark.svg" alt="Data Pipeline & DAG diagram" width="466" height="903" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/data-pipeline-dag-light.svg" alt="Data Pipeline & DAG diagram" width="760" height="460" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/data-pipeline-dag-dark.svg" alt="Data Pipeline & DAG diagram" width="760" height="460" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this for ETL, streaming, or multi-stage async jobs to trace data lineage and see what breaks downstream when a stage fails.

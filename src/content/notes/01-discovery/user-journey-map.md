@@ -10,8 +10,8 @@ tools: [Mermaid, FigJam, Miro]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/user-journey-map-light.svg" alt="User Journey Map diagram" width="1438" height="476" fetchpriority="high" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/user-journey-map-dark.svg" alt="User Journey Map diagram" width="1438" height="476" fetchpriority="high" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/user-journey-map-light.svg" alt="User Journey Map diagram" width="760" height="460" fetchpriority="high" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/user-journey-map-dark.svg" alt="User Journey Map diagram" width="760" height="460" fetchpriority="high" decoding="async" />
 </figure>
 
 **When to use:** Use this before building a user-facing flow to see where latency, auth friction, or edge cases break the end-to-end experience.

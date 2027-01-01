@@ -1,1 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="rebal-light-9" class="mermaid mermaid-flowchart" viewBox="0 0 1346 317" width="1346" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="--_ff:var(--mermaid-fontFamily,Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,#ffffff);--_nb:var(--mermaid-nodeBorder,#d6d3d1);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.194558)*1e9,1) 0 0 / 1) srgb calc(1 + -0.921569*r) calc(1 + -0.921569*r) calc(1 + -0.92549*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#78716c);--_ah:var(--mermaid-arrowheadColor,var(--_l))" font-family="var(--_ff)" font-size="var(--_fs)" xmlns:xlink="http://www.w3.org/1999/xlink" height="317"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Root_O1_0" data-ast="e:Root&gt;O1"><path d="M657,77L657,97A5,5 0 0,1 652,102L218,102A5,5 0 0,0 213,107L213,120" fill="none"/><path class="marker" d="M213,127L209,119L217,119Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Root_O2_0" data-ast="e:Root&gt;O2"><path d="M673,77L673,120" fill="none"/><path class="marker" d="M673,127L669,119L677,119Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Root_O3_0" data-ast="e:Root&gt;O3"><path d="M689,77L689,97A5,5 0 0,0 694,102L1128,102A5,5 0 0,1 1133,107L1133,120" fill="none"/><path class="marker" d="M1133,127L1129,119L1137,119Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_O1_S1_0" data-ast="e:O1&gt;S1"><path d="M175,193L175,213A5,5 0 0,1 170,218L103,218A5,5 0 0,0 98,223L98,236" fill="none"/><path class="marker" d="M98,243L94,235L102,235Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_O1_S2_0" data-ast="e:O1&gt;S2"><path d="M251,193L251,213A5,5 0 0,0 256,218L323,218A5,5 0 0,1 328,223L328,236" fill="none"/><path class="marker" d="M328,243L324,235L332,235Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_O2_S3_0" data-ast="e:O2&gt;S3"><path d="M635,193L635,213A5,5 0 0,1 630,218L563,218A5,5 0 0,0 558,223L558,236" fill="none"/><path class="marker" d="M558,243L554,235L562,235Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_O2_S4_0" data-ast="e:O2&gt;S4"><path d="M711,193L711,213A5,5 0 0,0 716,218L783,218A5,5 0 0,1 788,223L788,236" fill="none"/><path class="marker" d="M788,243L784,235L792,235Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_O3_S5_0" data-ast="e:O3&gt;S5"><path d="M1095,193L1095,213A5,5 0 0,1 1090,218L1023,218A5,5 0 0,0 1018,223L1018,236" fill="none"/><path class="marker" d="M1018,243L1014,235L1022,235Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_O3_S6_0" data-ast="e:O3&gt;S6"><path d="M1171,193L1171,213A5,5 0 0,0 1176,218L1243,218A5,5 0 0,1 1248,223L1248,236" fill="none"/><path class="marker" d="M1248,243L1244,235L1252,235Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="Root" data-ast="n:Root" transform="translate(673,42.5)"><rect x="-80.52" y="-34.5" width="161.05" height="69" rx="34.5" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-12">Outcome:</tspan><tspan x="0" y="6">Increase Weekly</tspan><tspan x="0" y="24">Active Users</tspan></text></g><g class="node default" data-id="O1" data-ast="n:O1" transform="translate(213,160)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Slow First-Time</tspan><tspan x="0" y="15">Setup</tspan></text></g><g class="node default" data-id="O2" data-ast="n:O2" transform="translate(673,160)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Low Return</tspan><tspan x="0" y="15">Visits</tspan></text></g><g class="node default" data-id="O3" data-ast="n:O3" transform="translate(1133,160)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Hard to Share</tspan><tspan x="0" y="15">Work</tspan></text></g><g class="node default" data-id="S1" data-ast="n:S1" transform="translate(98,276)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Auto-detect</tspan><tspan x="0" y="15">framework</tspan></text></g><g class="node default" data-id="S2" data-ast="n:S2" transform="translate(328,276)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Starter</tspan><tspan x="0" y="15">templates</tspan></text></g><g class="node default" data-id="S3" data-ast="n:S3" transform="translate(558,267)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Weekly digest</text></g><g class="node default" data-id="S4" data-ast="n:S4" transform="translate(788,267)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Saved filters</text></g><g class="node default" data-id="S5" data-ast="n:S5" transform="translate(1018,267)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Public read links</text></g><g class="node default" data-id="S6" data-ast="n:S6" transform="translate(1248,267)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Embed cards</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-label="Mindmap &amp; Opportunity Solution Tree">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#78716c"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+  </style>
+  <rect width="760" height="460" rx="10" fill="#ffffff"/>
+  
+    <text x="24" y="34" font-size="15" font-weight="700" fill="#141413">Opportunity Solution Tree</text>
+    <g>
+    <rect x="24" y="192" width="168" height="76" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="108" y="225" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">Increase Weekly</text>
+         <text x="108" y="243" text-anchor="middle" font-size="11" fill="#57534e">Active Users (WAU)</text>
+  </g>
+    <g>
+    <path d="M192,215 L250,108" fill="none" stroke="#2563eb" stroke-width="1.6"  marker-end="url(#arr-accent)"/>
+    
+  </g>
+    <g>
+    <path d="M192,230 L250,230" fill="none" stroke="#2563eb" stroke-width="1.6"  marker-end="url(#arr-accent)"/>
+    
+  </g>
+    <g>
+    <path d="M192,245 L250,352" fill="none" stroke="#2563eb" stroke-width="1.6"  marker-end="url(#arr-accent)"/>
+    
+  </g>
+    <g>
+    <rect x="254" y="74" width="196" height="66" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="352" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="#b45309">Slow First Setup</text>
+         <text x="352" y="120" text-anchor="middle" font-size="11" fill="#57534e">Drop-off in first 5 min</text>
+  </g>
+    <g>
+    <rect x="254" y="197" width="196" height="66" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="352" y="225" text-anchor="middle" font-size="13" font-weight="600" fill="#b45309">Low Return Visits</text>
+         <text x="352" y="243" text-anchor="middle" font-size="11" fill="#57534e">Users forget to come back</text>
+  </g>
+    <g>
+    <rect x="254" y="320" width="196" height="66" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="352" y="348" text-anchor="middle" font-size="13" font-weight="600" fill="#b45309">Hard to Share Work</text>
+         <text x="352" y="366" text-anchor="middle" font-size="11" fill="#57534e">No read-only view</text>
+  </g>
+    <g>
+    <path d="M450,95 L514,78" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g> <g>
+    <path d="M450,120 L514,138" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M450,218 L514,202" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g> <g>
+    <path d="M450,242 L514,260" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M450,340 L514,324" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g> <g>
+    <path d="M450,365 L514,384" fill="none" stroke="#78716c" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <rect x="518" y="54" width="218" height="46" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="627" y="81.5" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">Auto-detect framework</text>
+  </g>
+    <g>
+    <rect x="518" y="114" width="218" height="46" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="627" y="141.5" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">One-click starter template</text>
+  </g>
+    <g>
+    <rect x="518" y="178" width="218" height="46" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="627" y="205.5" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">Weekly activity digest</text>
+  </g>
+    <g>
+    <rect x="518" y="236" width="218" height="46" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="627" y="263.5" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">Saved filter presets</text>
+  </g>
+    <g>
+    <rect x="518" y="300" width="218" height="46" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="627" y="327.5" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">Public read-only links</text>
+  </g>
+    <g>
+    <rect x="518" y="360" width="218" height="46" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="627" y="387.5" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">Embeddable preview cards</text>
+  </g>
+  
+</svg>

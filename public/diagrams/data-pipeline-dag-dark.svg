@@ -1,1 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="rebal-dark-6" class="mermaid mermaid-flowchart" viewBox="0 0 466 903" width="466" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="--_ff:var(--mermaid-fontFamily,Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,#18181b);--_nb:var(--mermaid-nodeBorder,#3f3f46);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.173259)*1e9,1) 0 0 / 1) srgb calc(0.92549 + -0.854902*r) calc(0.92549 + -0.854902*r) calc(0.921569 + -0.843137*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#71717a);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,#141417);--_cs:var(--mermaid-clusterBorder,#2e2e34);--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,#ececeb)" font-family="var(--_ff)" font-size="var(--_fs)" xmlns:xlink="http://www.w3.org/1999/xlink" height="903"><g class="clusters"><g class="cluster" data-id="Ingest" data-ast="s:Ingest"><rect x="8" y="8" width="405" height="241" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="210.5" y="31" text-anchor="middle">Ingestion</text></g><g class="cluster" data-id="Process" data-ast="s:Process"><rect x="30.5" y="299" width="405" height="289.93" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="293.79" y="322" text-anchor="middle">Transform &amp; Store</text></g><g class="cluster" data-id="Serve" data-ast="s:Serve"><rect x="8" y="638.93" width="450" height="256" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="233" y="661.93" text-anchor="middle">Downstream</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_App_Kafka_0" data-ast="e:App&gt;Kafka"><path d="M118,108L118,128A5,5 0 0,0 123,133L208.75,133A5,5 0 0,1 213.75,138L213.75,151" fill="none"/><path class="marker" d="M213.75,158L209.75,150L217.75,150Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_DB_Kafka_0" data-ast="e:DB&gt;Kafka"><path d="M325.5,108L325.5,128A5,5 0 0,1 320.5,133L234.75,133A5,5 0 0,0 229.75,138L229.75,151" fill="none"/><path class="marker" d="M229.75,158L225.75,150L233.75,150Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Clean_Lake_0" data-ast="e:Clean&gt;Lake"><path d="M213.75,419L213.75,439A5,5 0 0,1 208.75,444L123,444A5,5 0 0,0 118,449L118,462" fill="none"/><path class="marker" d="M118,469L114,461L122,461Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Clean_Realtime_0" data-ast="e:Clean&gt;Realtime"><path d="M229.75,419L229.75,439A5,5 0 0,0 234.75,444L320.5,444A5,5 0 0,1 325.5,449L325.5,468.96" fill="none"/><path class="marker" d="M325.5,475.96L321.5,467.96L329.5,467.96Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_DBT_BI_0" data-ast="e:DBT&gt;BI"><path d="M118,758.93L118,801.93" fill="none"/><path class="marker" d="M118,808.93L114,800.93L122,800.93Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Kafka_Clean_0" data-ast="e:Kafka&gt;Clean"><path d="M221.75,209L221.75,346" fill="none"/><path class="marker" d="M221.75,353L217.75,345L225.75,345Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Lake_DBT_0" data-ast="e:Lake&gt;DBT"><path d="M118,548.93L118,685.93" fill="none"/><path class="marker" d="M118,692.93L114,684.93L122,684.93Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Realtime_Alerts_0" data-ast="e:Realtime&gt;Alerts"><path d="M325.5,541.96L325.5,608.93A5,5 0 0,0 330.5,613.93L343,613.93A5,5 0 0,1 348,618.93L348,694.93" fill="none"/><path class="marker" d="M348,701.93L344,693.93L352,693.93Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="App" data-ast="n:App" transform="translate(118,75)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">App Events</tspan><tspan x="0" y="15">(SDK)</tspan></text></g><g class="node default" data-id="DB" data-ast="n:DB" transform="translate(325.5,77.04)"><path d="M-67.5,-21.32A67.5,9.64 0 0,1 67.5,-21.32L67.5,21.32A67.5,9.64 0 0,1 -67.5,21.32Z" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><path d="M-67.5,-21.32A67.5,9.64 0 0,0 67.5,-21.32" stroke="var(--_nb)" stroke-width="var(--_sw)" fill="none"/><text x="0" y="10.82" text-anchor="middle">Postgres CDC</text></g><g class="node default" data-id="Kafka" data-ast="n:Kafka" transform="translate(221.75,183.5)"><rect x="-75.5" y="-25.5" width="151" height="51" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><path d="M-67.5,-25.5L-67.5,25.5M67.5,-25.5L67.5,25.5" stroke="var(--_nb)" stroke-width="var(--_sw)" fill="none"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Kafka:</tspan><tspan x="0" y="15">raw_events</tspan></text></g><g class="node default" data-id="Clean" data-ast="n:Clean" transform="translate(221.75,386)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Stream</tspan><tspan x="0" y="15">Normalizer</tspan></text></g><g class="node default" data-id="Lake" data-ast="n:Lake" transform="translate(118,508.96)"><path d="M-67.5,-30.32A67.5,9.64 0 0,1 67.5,-30.32L67.5,30.32A67.5,9.64 0 0,1 -67.5,30.32Z" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><path d="M-67.5,-30.32A67.5,9.64 0 0,0 67.5,-30.32" stroke="var(--_nb)" stroke-width="var(--_sw)" fill="none"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="1.82">Raw Lake</tspan><tspan x="0" y="19.82">(Parquet/S3)</tspan></text></g><g class="node default" data-id="Realtime" data-ast="n:Realtime" transform="translate(325.5,508.96)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Metrics</tspan><tspan x="0" y="15">Aggregator</tspan></text></g><g class="node default" data-id="DBT" data-ast="n:DBT" transform="translate(118,725.93)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Nightly dbt</tspan><tspan x="0" y="15">Models</tspan></text></g><g class="node default" data-id="BI" data-ast="n:BI" transform="translate(118,841.93)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Product</tspan><tspan x="0" y="15">Dashboards</tspan></text></g><g class="node default" data-id="Alerts" data-ast="n:Alerts" transform="translate(348,725.93)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Anomaly Alerts</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-label="Data Pipeline DAG">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#71717a"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+  </style>
+  <rect width="760" height="460" rx="10" fill="#121214"/>
+  
+    <text x="24" y="34" font-size="15" font-weight="700" fill="#ececeb">Streaming &amp; Batch Data Pipeline (DAG)</text>
+    <g>
+    <rect x="26" y="98" width="152" height="62" rx="8" fill="#121214" stroke="#52525b" stroke-width="1.5"/>
+    <text x="102" y="124" text-anchor="middle" font-size="13" font-weight="600" fill="#ececeb">App Events</text>
+         <text x="102" y="142" text-anchor="middle" font-size="11" fill="#a1a1aa">SDK / API</text>
+  </g>
+    <g>
+    <path d="M26,278 v54 a76,10 0 0,0 152,0 v-54 z" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <ellipse cx="102" cy="278" rx="76" ry="10" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <text x="102" y="305" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ececeb">Postgres CDC</text>
+    <text x="102" y="321" text-anchor="middle" font-size="10.5" fill="#a1a1aa">Change Stream</text>
+  </g>
+    <g>
+    <rect x="224" y="184" width="144" height="68" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="296" y="213" text-anchor="middle" font-size="13" font-weight="600" fill="#fcd34d">Kafka Topic</text>
+         <text x="296" y="231" text-anchor="middle" font-size="11" fill="#a1a1aa">raw_events</text>
+  </g>
+    <g>
+    <rect x="410" y="184" width="148" height="68" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="484" y="213" text-anchor="middle" font-size="13" font-weight="600" fill="#93c5fd">Normalizer</text>
+         <text x="484" y="231" text-anchor="middle" font-size="11" fill="#a1a1aa">Dedup + Schema</text>
+  </g>
+    <g>
+    <path d="M600,84 v50 a68,10 0 0,0 136,0 v-50 z" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <ellipse cx="668" cy="84" rx="68" ry="10" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <text x="668" y="109" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ececeb">Data Lake</text>
+    <text x="668" y="125" text-anchor="middle" font-size="10.5" fill="#a1a1aa">Parquet / S3</text>
+  </g>
+    <g>
+    <rect x="600" y="190" width="136" height="58" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="668" y="214" text-anchor="middle" font-size="13" font-weight="600" fill="#c4b5fd">Nightly dbt</text>
+         <text x="668" y="232" text-anchor="middle" font-size="11" fill="#a1a1aa">Warehouse</text>
+  </g>
+    <g>
+    <rect x="600" y="296" width="136" height="56" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+    <text x="668" y="319" text-anchor="middle" font-size="13" font-weight="600" fill="#6ee7b7">BI Dashboards</text>
+         <text x="668" y="337" text-anchor="middle" font-size="11" fill="#a1a1aa">Analytics</text>
+  </g>
+    <g>
+    <rect x="410" y="344" width="148" height="56" rx="8" fill="#450a0a" stroke="#f87171" stroke-width="1.5"/>
+    <text x="484" y="367" text-anchor="middle" font-size="13" font-weight="600" fill="#fca5a5">Realtime Alerts</text>
+         <text x="484" y="385" text-anchor="middle" font-size="11" fill="#a1a1aa">Anomaly Engine</text>
+  </g>
+    <g>
+    <path d="M178,129 L222,206" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M178,305 L222,232" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M368,218 L408,218" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M558,200 L598,118" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M668,144 L668,188" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M668,248 L668,294" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M484,252 L484,342" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    <rect x="455.9" y="281" width="56.199999999999996" height="15" rx="3" fill="#121214"/>
+               <text x="484" y="292" text-anchor="middle" font-size="10.5" font-weight="500" fill="#a1a1aa">Metrics</text>
+  </g>
+  
+</svg>

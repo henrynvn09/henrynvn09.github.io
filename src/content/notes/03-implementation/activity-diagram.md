@@ -10,8 +10,8 @@ tools: [PlantUML, Visual Paradigm, Lucidchart]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/activity-diagram-light.svg" alt="UML Activity Diagram" width="656" height="966" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/activity-diagram-dark.svg" alt="UML Activity Diagram" width="656" height="966" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/activity-diagram-light.svg" alt="UML Activity Diagram" width="760" height="460" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/activity-diagram-dark.svg" alt="UML Activity Diagram" width="760" height="460" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this when implementing concurrent fan-out/fan-in logic (parallel API calls or durable workflows) that must synchronize before proceeding.

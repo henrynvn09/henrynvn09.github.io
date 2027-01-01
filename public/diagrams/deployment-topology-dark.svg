@@ -1,1 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="rebal-dark-13" class="mermaid mermaid-flowchart" viewBox="0 0 1472 316" width="1472" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="--_ff:var(--mermaid-fontFamily,Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,#18181b);--_nb:var(--mermaid-nodeBorder,#3f3f46);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.173259)*1e9,1) 0 0 / 1) srgb calc(0.92549 + -0.854902*r) calc(0.92549 + -0.854902*r) calc(0.921569 + -0.843137*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#71717a);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,#141417);--_cs:var(--mermaid-clusterBorder,#2e2e34);--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,#ececeb);--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,#121214);--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.147382)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) 0 / 1) srgb calc(0.92549 + 0.07451*r + -1*g) calc(0.92549 + 0.07451*r + -1*g) calc(0.921569 + 0.078431*r + -1*g)))" font-family="var(--_ff)" font-size="var(--_fs)" xmlns:xlink="http://www.w3.org/1999/xlink" height="316"><g class="clusters"><g class="cluster" data-id="VPC" data-ast="s:VPC"><rect x="661.25" y="8" width="802.55" height="299.86" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="1062.53" y="31" text-anchor="middle">Private VPC (us-west-2)</text></g><g class="cluster" data-id="Compute" data-ast="s:Compute"><rect x="701.25" y="60.45" width="260" height="200" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="831.25" y="83.45" text-anchor="middle">Auto-Scaling Compute</text></g><g class="cluster" data-id="Data" data-ast="s:Data"><rect x="1014.25" y="42" width="429.55" height="245.86" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="1229.03" y="65" text-anchor="middle">Private Data Subnet</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Users_CDN_0" data-ast="e:Users&gt;CDN"><path d="M151.25,167.45L194.25,167.45" fill="none"/><path class="marker" d="M201.25,167.45L193.25,171.45L193.25,163.45Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_CDN_LB_0" data-ast="e:CDN&gt;LB"><path d="M381.25,167.45L424.25,167.45" fill="none"/><path class="marker" d="M431.25,167.45L423.25,171.45L423.25,163.45Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_LB_Pod1_0" data-ast="e:LB&gt;Pod1"><path d="M611.25,159.45L631.25,159.45A5,5 0 0,0 636.25,154.45L636.25,123.45A5,5 0 0,1 641.25,118.45L734.25,118.45" fill="none"/><path class="marker" d="M741.25,118.45L733.25,122.45L733.25,114.45Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_LB_Pod2_0" data-ast="e:LB&gt;Pod2"><path d="M611.25,175.45L631.25,175.45A5,5 0 0,1 636.25,180.45L636.25,211.45A5,5 0 0,0 641.25,216.45L734.25,216.45" fill="none"/><path class="marker" d="M741.25,216.45L733.25,220.45L733.25,212.45Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Pod1_Cache_0" data-ast="e:Pod1&gt;Cache"><path d="M921.25,106.45L974.25,106.45A5,5 0 0,0 979.25,101.45L979.25,99A5,5 0 0,1 984.25,94L1047.25,94" fill="none"/><path class="marker" d="M1054.25,94L1046.25,98L1046.25,90Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Pod1_Primary_0" data-ast="e:Pod1&gt;Primary"><path d="M921.25,122.45L984.25,122.45A5,5 0 0,1 989.25,127.45L989.25,219.89A5,5 0 0,0 994.25,224.89L1047.25,224.89" fill="none"/><path class="marker" d="M1054.25,224.89L1046.25,228.89L1046.25,220.89Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Pod2_Cache_0" data-ast="e:Pod2&gt;Cache"><path d="M921.25,212.45L974.25,212.45A5,5 0 0,0 979.25,207.45L979.25,115A5,5 0 0,1 984.25,110L1047.25,110" fill="none"/><path class="marker" d="M1054.25,110L1046.25,114L1046.25,106Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Pod2_Primary_0" data-ast="e:Pod2&gt;Primary"><path d="M921.25,228.45L974.25,228.45A5,5 0 0,1 979.25,233.45L979.25,235.89A5,5 0 0,0 984.25,240.89L1047.25,240.89" fill="none"/><path class="marker" d="M1054.25,240.89L1046.25,244.89L1046.25,236.89Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-thick edge-pattern-solid" data-id="L_Primary_Replica_0" data-ast="e:Primary&gt;Replica"><path d="M1189.25,227.89L1281.8,227.89" stroke-width="3.5" fill="none"/><path class="marker" d="M1288.8,227.89L1280.8,231.89L1280.8,223.89Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_Primary_Replica_0"><rect x="1210.75" y="214.89" width="49.55" height="26" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="1235.53" y="233.89" text-anchor="middle">WAL</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="Users" data-ast="n:Users" transform="translate(79.63,167.45)"><rect x="-71.62" y="-16.5" width="143.25" height="33" rx="16.5" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Users</text></g><g class="node default" data-id="CDN" data-ast="n:CDN" transform="translate(291.25,167.45)"><rect x="-90" y="-33" width="180" height="66" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Edge CDN +</tspan><tspan x="0" y="15">WAF</tspan></text></g><g class="node default" data-id="LB" data-ast="n:LB" transform="translate(521.25,167.45)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">Load Balancer</text></g><g class="node default" data-id="Pod1" data-ast="n:Pod1" transform="translate(831.25,118.45)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">API Instance A</text></g><g class="node default" data-id="Pod2" data-ast="n:Pod2" transform="translate(831.25,216.45)"><rect x="-90" y="-24" width="180" height="48" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="6" text-anchor="middle">API Instance B</text></g><g class="node default" data-id="Cache" data-ast="n:Cache" transform="translate(1121.75,106.96)"><path d="M-67.5,-21.32A67.5,9.64 0 0,1 67.5,-21.32L67.5,21.32A67.5,9.64 0 0,1 -67.5,21.32Z" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><path d="M-67.5,-21.32A67.5,9.64 0 0,0 67.5,-21.32" stroke="var(--_nb)" stroke-width="var(--_sw)" fill="none"/><text x="0" y="10.82" text-anchor="middle">Redis</text></g><g class="node default" data-id="Primary" data-ast="n:Primary" transform="translate(1121.75,227.89)"><path d="M-67.5,-30.32A67.5,9.64 0 0,1 67.5,-30.32L67.5,30.32A67.5,9.64 0 0,1 -67.5,30.32Z" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><path d="M-67.5,-30.32A67.5,9.64 0 0,0 67.5,-30.32" stroke="var(--_nb)" stroke-width="var(--_sw)" fill="none"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="1.82">Postgres</tspan><tspan x="0" y="19.82">Primary</tspan></text></g><g class="node default" data-id="Replica" data-ast="n:Replica" transform="translate(1356.3,227.89)"><path d="M-67.5,-21.32A67.5,9.64 0 0,1 67.5,-21.32L67.5,21.32A67.5,9.64 0 0,1 -67.5,21.32Z" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><path d="M-67.5,-21.32A67.5,9.64 0 0,0 67.5,-21.32" stroke="var(--_nb)" stroke-width="var(--_sw)" fill="none"/><text x="0" y="10.82" text-anchor="middle">Read Replica</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-label="Deployment &amp; Infrastructure Topology">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#71717a"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+  </style>
+  <rect width="760" height="460" rx="10" fill="#121214"/>
+  
+    <text x="24" y="34" font-size="15" font-weight="700" fill="#ececeb">Production Cloud Topology · Private VPC &amp; Failover</text>
+    <g>
+    <rect x="24" y="198" width="114" height="64" rx="24" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="81" y="225" text-anchor="middle" font-size="13" font-weight="600" fill="#93c5fd">Users</text>
+         <text x="81" y="243" text-anchor="middle" font-size="11" fill="#a1a1aa">Global</text>
+  </g>
+    <g>
+    <rect x="166" y="198" width="118" height="64" rx="8" fill="#1f1f24" stroke="#3f3f46" stroke-width="1.5"/>
+    <text x="225" y="225" text-anchor="middle" font-size="13" font-weight="600" fill="#ececeb">Edge CDN</text>
+         <text x="225" y="243" text-anchor="middle" font-size="11" fill="#a1a1aa">WAF + TLS</text>
+  </g>
+    <g>
+    <path d="M138,230 L164,230" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <rect x="314" y="52" width="422" height="382" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1.4" />
+    <text x="326" y="72" font-size="11.5" font-weight="600" fill="#a1a1aa" letter-spacing="0.03em">PRIVATE VPC · US-WEST-2</text>
+  </g>
+    <g>
+    <rect x="336" y="198" width="106" height="64" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="389" y="225" text-anchor="middle" font-size="13" font-weight="600" fill="#fcd34d">ALB</text>
+         <text x="389" y="243" text-anchor="middle" font-size="11" fill="#a1a1aa">Load Balancer</text>
+  </g>
+    <g>
+    <path d="M284,230 L334,230" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <rect x="466" y="86" width="250" height="136" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="478" y="106" font-size="11.5" font-weight="600" fill="#a1a1aa" letter-spacing="0.03em">AUTO-SCALING COMPUTE</text>
+  </g>
+    <g>
+    <rect x="484" y="124" width="100" height="76" rx="8" fill="#121214" stroke="#52525b" stroke-width="1.5"/>
+    <text x="534" y="157" text-anchor="middle" font-size="13" font-weight="600" fill="#ececeb">API Pod A</text>
+         <text x="534" y="175" text-anchor="middle" font-size="11" fill="#a1a1aa">AZ-1</text>
+  </g>
+    <g>
+    <rect x="600" y="124" width="100" height="76" rx="8" fill="#121214" stroke="#52525b" stroke-width="1.5"/>
+    <text x="650" y="157" text-anchor="middle" font-size="13" font-weight="600" fill="#ececeb">API Pod B</text>
+         <text x="650" y="175" text-anchor="middle" font-size="11" fill="#a1a1aa">AZ-2</text>
+  </g>
+    <g>
+    <rect x="466" y="248" width="250" height="166" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="478" y="268" font-size="11.5" font-weight="600" fill="#a1a1aa" letter-spacing="0.03em">PRIVATE DATA SUBNET</text>
+  </g>
+    <g>
+    <path d="M480,294 v46 a36,10 0 0,0 72,0 v-46 z" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <ellipse cx="516" cy="294" rx="36" ry="10" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <text x="516" y="323" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ececeb">Redis</text>
+    
+  </g>
+    <g>
+    <path d="M562,294 v46 a36,10 0 0,0 72,0 v-46 z" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+    <ellipse cx="598" cy="294" rx="36" ry="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="598" y="317" text-anchor="middle" font-size="12.5" font-weight="600" fill="#93c5fd">Primary</text>
+    <text x="598" y="333" text-anchor="middle" font-size="10.5" fill="#a1a1aa">PG</text>
+  </g>
+    <g>
+    <path d="M642,294 v46 a34,10 0 0,0 68,0 v-46 z" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <ellipse cx="676" cy="294" rx="34" ry="10" fill="#1f1f24" stroke="#52525b" stroke-width="1.5"/>
+    <text x="676" y="317" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ececeb">Replica</text>
+    <text x="676" y="333" text-anchor="middle" font-size="10.5" fill="#a1a1aa">RO</text>
+  </g>
+    <text x="634" y="388" text-anchor="middle" font-size="10.5" class="mono" fill="#a1a1aa">WAL Replication →</text>
+    <g>
+    <path d="M442,212 L482,166" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M442,226 L598,174" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M534,200 L516,282" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+    <g>
+    <path d="M634,200 L598,282" fill="none" stroke="#71717a" stroke-width="1.6"  marker-end="url(#arr)"/>
+    
+  </g>
+  
+</svg>

@@ -10,8 +10,8 @@ tools: [Mermaid, Structurizr, Excalidraw]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/c4-architecture-light.svg" alt="C4 Architecture Diagram diagram" width="618" height="857" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/c4-architecture-dark.svg" alt="C4 Architecture Diagram diagram" width="618" height="857" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/c4-architecture-light.svg" alt="C4 Architecture Diagram diagram" width="760" height="460" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/c4-architecture-dark.svg" alt="C4 Architecture Diagram diagram" width="760" height="460" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this in design docs and onboarding to show every app, API, queue, database, and third-party service in one frame.

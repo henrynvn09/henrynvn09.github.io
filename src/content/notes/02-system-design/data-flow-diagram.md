@@ -10,8 +10,8 @@ tools: [Visual Paradigm, Lucidchart, Excalidraw]
 ---
 
 <figure class="diagram-figure">
-  <img class="diagram-img diagram-img-light" src="/diagrams/data-flow-diagram-light.svg" alt="Data Flow Diagram (DFD)" width="641" height="990" loading="lazy" decoding="async" />
-  <img class="diagram-img diagram-img-dark" src="/diagrams/data-flow-diagram-dark.svg" alt="Data Flow Diagram (DFD)" width="641" height="990" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-light" src="/diagrams/data-flow-diagram-light.svg" alt="Data Flow Diagram (DFD)" width="760" height="460" loading="lazy" decoding="async" />
+  <img class="diagram-img diagram-img-dark" src="/diagrams/data-flow-diagram-dark.svg" alt="Data Flow Diagram (DFD)" width="760" height="460" loading="lazy" decoding="async" />
 </figure>
 
 **When to use:** Use this during architecture or security/STRIDE reviews to trace where user data and PII enter, transform, and get stored.
