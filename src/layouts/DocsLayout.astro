@@ -1,0 +1,211 @@
+---
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import { getNotesGroupedByPhase, getNoteUrl, type NoteEntry } from '../lib/notes';
+import { PHASE_MAP } from '../lib/phases';
+
+interface Props {
+  note: NoteEntry;
+  headings: MarkdownHeading[];
+  prevNote?: NoteEntry | null;
+  nextNote?: NoteEntry | null;
+}
+
+const { note, headings, prevNote, nextNote } = Astro.props;
+const phaseGroups = await getNotesGroupedByPhase();
+const currentPhase = PHASE_MAP[note.data.phase];
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+<BaseLayout title={note.data.title} description={note.data.description} wide>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-6">
+    <!-- Mobile SDLC Navigation Disclosure -->
+    <div class="border-b border-[var(--border)] py-3 lg:hidden">
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-[var(--ink)]">
+          <span class="flex items-center gap-2">
+            <span class="font-mono text-xs text-[var(--ink-muted)]">{currentPhase.step}</span>
+            <span>{currentPhase.label} · {note.data.title}</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-[var(--ink-muted)] transition-transform group-open:rotate-180" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </summary>
+        <nav aria-label="Knowledge Notes Navigation" class="mt-3 space-y-4 pb-2">
+          {phaseGroups.map(({ phase, notes }) => (
+            <div>
+              <div class="mb-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                <span class="font-mono">{phase.step}</span>
+                <span>{phase.label}</span>
+              </div>
+              <ul class="space-y-0.5 border-l border-[var(--border)] pl-3">
+                {notes.map((item) => {
+                  const active = item.id === note.id;
+                  return (
+                    <li>
+                      <a
+                        href={getNoteUrl(item)}
+                        class:list={[
+                          'block rounded-md px-2 py-1 text-sm transition-colors',
+                          active
+                            ? 'bg-[var(--bg-subtle)] font-medium text-[var(--ink)]'
+                            : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]',
+                        ]}
+                      >
+                        {item.data.title}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </details>
+    </div>
+
+    <div class="grid grid-cols-1 gap-10 py-8 lg:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)_210px]">
+      <!-- Left Sticky Sidebar -->
+      <aside class="hidden lg:block">
+        <nav
+          aria-label="Knowledge Notes Navigation"
+          class="thin-scroll sticky top-20 max-h-[calc(100dvh-6rem)] space-y-6 overflow-y-auto pr-3 pb-8"
+        >
+          <a
+            href="/notes"
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+          >
+            <span>←</span>
+            <span>All SDLC Diagrams</span>
+          </a>
+
+          {phaseGroups.map(({ phase, notes }) => (
+            <div>
+              <div class="mb-2 flex items-center gap-2 px-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                <span class="font-mono text-[10px]">{phase.step}</span>
+                <span>{phase.label}</span>
+              </div>
+              <ul class="space-y-0.5">
+                {notes.map((item) => {
+                  const active = item.id === note.id;
+                  return (
+                    <li>
+                      <a
+                        href={getNoteUrl(item)}
+                        aria-current={active ? 'page' : undefined}
+                        class:list={[
+                          'flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors',
+                          active
+                            ? 'bg-[var(--bg-subtle)] font-medium text-[var(--ink)]'
+                            : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]/70 hover:text-[var(--ink)]',
+                        ]}
+                      >
+                        <span class="truncate">{item.data.title}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </aside>
+
+      <!-- Main Article Content -->
+      <main class="min-w-0 max-w-[760px]">
+        <div class="mb-7 border-b border-[var(--border)] pb-6">
+          <div class="mb-3 flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
+            <a href="/notes" class="hover:text-[var(--ink)]">Notes</a>
+            <span>/</span>
+            <span class="font-mono">{currentPhase.step}</span>
+            <span>{currentPhase.label}</span>
+          </div>
+
+          <h1 class="text-2xl font-semibold tracking-[-0.03em] text-[var(--ink)] sm:text-3xl">
+            {note.data.title}
+          </h1>
+
+          <p class="mt-2.5 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+            {note.data.description}
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            {note.data.roles.map((role) => (
+              <span class:list={['role-pill', role === 'SWE' ? 'role-pill-swe' : 'role-pill-pm']}>
+                {role}
+              </span>
+            ))}
+            {note.data.tools.map((tool) => (
+              <span class="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+                {tool}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <article class="prose-editorial">
+          <slot />
+        </article>
+
+        <!-- Prev / Next Navigation -->
+        {(prevNote || nextNote) && (
+          <nav aria-label="Pagination" class="mt-12 grid grid-cols-1 gap-3 border-t border-[var(--border)] pt-6 sm:grid-cols-2">
+            {prevNote ? (
+              <a
+                href={getNoteUrl(prevNote)}
+                class="group rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/50"
+              >
+                <div class="text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--ink-muted)]">
+                  ← Previous
+                </div>
+                <div class="mt-1 text-sm font-medium text-[var(--ink)] group-hover:text-[var(--accent)]">
+                  {prevNote.data.title}
+                </div>
+              </a>
+            ) : (
+              <div />
+            )}
+            {nextNote && (
+              <a
+                href={getNoteUrl(nextNote)}
+                class="group rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-4 text-right transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/50"
+              >
+                <div class="text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--ink-muted)]">
+                  Next →
+                </div>
+                <div class="mt-1 text-sm font-medium text-[var(--ink)] group-hover:text-[var(--accent)]">
+                  {nextNote.data.title}
+                </div>
+              </a>
+            )}
+          </nav>
+        )}
+      </main>
+
+      <!-- Right Sticky Table of Contents -->
+      <aside class="hidden xl:block">
+        {tocHeadings.length > 0 && (
+          <div class="sticky top-20">
+            <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+              On this page
+            </p>
+            <ul class="space-y-1.5 border-l border-[var(--border)] pl-3 text-xs">
+              {tocHeadings.map((heading) => (
+                <li class:list={[heading.depth === 3 && 'pl-2.5']}>
+                  <a
+                    href={`#${heading.slug}`}
+                    class="block leading-snug text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+
+  <script src="../scripts/mermaid-client.ts"></script>
+</BaseLayout>

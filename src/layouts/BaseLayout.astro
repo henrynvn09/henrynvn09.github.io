@@ -1,0 +1,142 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import SearchModal from '../components/SearchModal.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  wide?: boolean;
+}
+
+const {
+  title,
+  description = 'Personal engineering knowledge notes, SWE & PM diagram cheat-sheets, and GitHub projects by Henry Nguyen.',
+  wide = false,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
+const isNotes = pathname.startsWith('/notes');
+const isProjects = pathname.startsWith('/projects');
+const fullTitle = title === 'Henry Nguyen' ? title : `${title} — Henry Nguyen`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch (e) {}
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
+      <div class:list={['mx-auto flex h-14 items-center justify-between gap-4 px-5 sm:px-6', wide ? 'max-w-[1360px]' : 'max-w-[960px]']}>
+        <div class="flex items-center gap-6">
+          <a href="/" class="flex items-center gap-2.5 text-sm font-semibold tracking-[-0.02em] text-[var(--ink)]">
+            <span class="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--ink)] font-mono text-[11px] font-semibold text-[var(--bg)]">
+              H
+            </span>
+            <span>Henry Nguyen</span>
+          </a>
+
+          <nav aria-label="Primary" class="flex items-center gap-1">
+            <a
+              href="/"
+              class:list={[
+                'rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors',
+                isHome
+                  ? 'bg-[var(--bg-subtle)] text-[var(--ink)]'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]',
+              ]}
+            >
+              Home
+            </a>
+            <a
+              href="/notes"
+              class:list={[
+                'rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors',
+                isNotes
+                  ? 'bg-[var(--bg-subtle)] text-[var(--ink)]'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]',
+              ]}
+            >
+              Notes
+            </a>
+            <a
+              href="/projects"
+              class:list={[
+                'rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors',
+                isProjects
+                  ? 'bg-[var(--bg-subtle)] text-[var(--ink)]'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]',
+              ]}
+            >
+              Projects
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-open-search
+            class="inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)] cursor-pointer"
+            aria-label="Open search"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span class="hidden sm:inline">Search</span>
+            <kbd class="rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-1 py-0.5 font-mono text-[10px] leading-none text-[var(--ink-muted)]">
+              ⌘K
+            </kbd>
+          </button>
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1">
+      <slot />
+    </div>
+
+    <footer class="mt-20 border-t border-[var(--border)]">
+      <div class:list={['mx-auto flex flex-col items-start justify-between gap-3 px-5 py-7 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-6', wide ? 'max-w-[1360px]' : 'max-w-[960px]']}>
+        <p>© {new Date().getFullYear()} Henry Nguyen · Personal knowledge base & portfolio</p>
+        <div class="flex items-center gap-4">
+          <a href="/notes" class="transition-colors hover:text-[var(--ink)]">Diagram Notes</a>
+          <a href="/projects" class="transition-colors hover:text-[var(--ink)]">Projects</a>
+          <a
+            href="https://github.com/henrynvn09"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors hover:text-[var(--ink)]"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <SearchModal />
+  </body>
+</html>

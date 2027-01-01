@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects, getGitHubProfile } from '../../lib/github';
+
+const [projects, profile] = await Promise.all([getProjects(), getGitHubProfile()]);
+
+const featured = projects.filter((p) => p.featured);
+const archivedCount = projects.filter((p) => p.archived).length;
+const languages = Array.from(
+  new Set(projects.map((p) => p.language).filter((lang): lang is string => Boolean(lang)))
+).sort();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Open-source tools, systems projects, and utilities by Henry Nguyen synced from GitHub."
+>
+  <main class="mx-auto max-w-[960px] px-5 pt-12 pb-6 sm:px-6 sm:pt-16">
+    <div class="border-b border-[var(--border)] pb-8">
+      <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+        GitHub · @{profile.login}
+      </p>
+      <div class="mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div>
+          <h1 class="text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
+            Projects
+          </h1>
+          <p class="mt-2 max-w-[620px] text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+            Automatically pulled from GitHub at build time and enhanced with local Markdown notes for featured projects.
+          </p>
+        </div>
+        <a
+          href={profile.html_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--bg-subtle)]"
+        >
+          <span>View GitHub Profile ↗</span>
+        </a>
+      </div>
+    </div>
+
+    {featured.length > 0 && (
+      <section class="mt-10">
+        <div class="mb-4 flex items-baseline justify-between">
+          <h2 class="text-sm font-semibold uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+            Featured
+          </h2>
+          <span class="font-mono text-xs text-[var(--ink-muted)]">{featured.length} highlighted</span>
+        </div>
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          {featured.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="mt-14 border-t border-[var(--border)] pt-10">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]">
+            All Repositories
+          </h2>
+          <p id="repo-visible-count" class="mt-0.5 text-xs text-[var(--ink-muted)]">
+            Showing {projects.length - archivedCount} active repositories
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input
+            id="project-filter-input"
+            type="search"
+            placeholder="Filter projects…"
+            aria-label="Filter projects"
+            class="h-8 w-48 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+          />
+          {archivedCount > 0 && (
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-secondary)] select-none">
+              <input id="show-archived-toggle" type="checkbox" class="accent-[var(--accent)]" />
+              <span>Archived ({archivedCount})</span>
+            </label>
+          )}
+        </div>
+      </div>
+
+      <!-- Language Pills -->
+      <div class="mt-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by programming language">
+        <button
+          type="button"
+          data-lang-filter="all"
+          aria-pressed="true"
+          class="lang-filter-btn rounded-lg border border-[var(--border-strong)] bg-[var(--ink)] px-2.5 py-1 text-xs font-medium text-[var(--bg)] transition-colors cursor-pointer"
+        >
+          All
+        </button>
+        {languages.map((lang) => (
+          <button
+            type="button"
+            data-lang-filter={lang}
+            aria-pressed="false"
+            class="lang-filter-btn rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            {lang}
+          </button>
+        ))}
+      </div>
+
+      <div id="all-projects-grid" class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        {projects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+
+      <p id="projects-empty" hidden class="mt-8 rounded-xl border border-dashed border-[var(--border)] py-10 text-center text-sm text-[var(--ink-muted)]">
+        No repositories match the current filter.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const grid = document.getElementById('all-projects-grid');
+    const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('[data-project-card]')) : [];
+    const langBtns = document.querySelectorAll<HTMLButtonElement>('[data-lang-filter]');
+    const searchInput = document.getElementById('project-filter-input') as HTMLInputElement | null;
+    const archivedToggle = document.getElementById('show-archived-toggle') as HTMLInputElement | null;
+    const countLabel = document.getElementById('repo-visible-count');
+    const emptyMsg = document.getElementById('projects-empty');
+
+    let activeLang = 'all';
+
+    function updateProjects() {
+      const q = (searchInput?.value ?? '').trim().toLowerCase();
+      const showArchived = Boolean(archivedToggle?.checked);
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const isArchived = card.dataset.archived === 'true';
+        const lang = card.dataset.language ?? 'Other';
+        const text = card.dataset.searchText ?? '';
+
+        const matchArchived = showArchived || !isArchived;
+        const matchLang = activeLang === 'all' || lang === activeLang;
+        const matchQuery = !q || text.includes(q);
+
+        const show = matchArchived && matchLang && matchQuery;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `Showing ${visible} repositor${visible === 1 ? 'y' : 'ies'}`;
+      }
+      if (emptyMsg) {
+        emptyMsg.hidden = visible > 0;
+      }
+    }
+
+    langBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLang = btn.dataset.langFilter ?? 'all';
+        langBtns.forEach((b) => {
+          const active = b.dataset.langFilter === activeLang;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-[var(--ink)]', active);
+          b.classList.toggle('text-[var(--bg)]', active);
+          b.classList.toggle('border-[var(--border-strong)]', active);
+          b.classList.toggle('bg-[var(--bg-surface)]', !active);
+          b.classList.toggle('text-[var(--ink-secondary)]', !active);
+          b.classList.toggle('border-[var(--border)]', !active);
+        });
+        updateProjects();
+      });
+    });
+
+    searchInput?.addEventListener('input', updateProjects);
+    archivedToggle?.addEventListener('change', updateProjects);
+    updateProjects();
+  </script>
+</BaseLayout>

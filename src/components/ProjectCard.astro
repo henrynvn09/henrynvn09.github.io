@@ -1,0 +1,111 @@
+---
+import { LANGUAGE_COLORS, formatRelativeDate, type ProjectItem } from '../lib/github';
+
+interface Props {
+  project: ProjectItem;
+  compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+const langColor = project.language ? LANGUAGE_COLORS[project.language] ?? '#71717a' : null;
+const updated = formatRelativeDate(project.pushedAt);
+---
+
+<article
+  data-project-card
+  data-language={project.language ?? 'Other'}
+  data-archived={project.archived ? 'true' : 'false'}
+  data-search-text={`${project.title} ${project.repo} ${project.description} ${project.language ?? ''} ${project.tags.join(' ')}`.toLowerCase()}
+  class="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-strong)]"
+>
+  <div>
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <a
+          href={project.writeupUrl ?? project.githubUrl}
+          target={project.writeupUrl ? undefined : '_blank'}
+          rel={project.writeupUrl ? undefined : 'noopener noreferrer'}
+          class="inline-flex items-center gap-1.5 text-[15px] font-semibold tracking-[-0.015em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]"
+        >
+          <span class="truncate">{project.title}</span>
+          {!project.writeupUrl && (
+            <span class="text-xs text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5">↗</span>
+          )}
+        </a>
+        {project.title !== project.repo && (
+          <div class="mt-0.5 font-mono text-[11px] text-[var(--ink-muted)]">{project.repo}</div>
+        )}
+      </div>
+
+      <div class="flex shrink-0 items-center gap-1.5">
+        {project.featured && (
+          <span class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent)]">
+            Featured
+          </span>
+        )}
+        {project.archived && (
+          <span class="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
+            Archived
+          </span>
+        )}
+      </div>
+    </div>
+
+    <p class:list={['mt-2 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]', compact ? 'line-clamp-2' : 'line-clamp-3']}>
+      {project.description}
+    </p>
+
+    {!compact && project.tags.length > 0 && (
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        {project.tags.slice(0, 5).map((tag) => (
+          <span class="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--ink-muted)]">
+    <div class="flex items-center gap-3">
+      {project.language && (
+        <span class="inline-flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full" style={`background-color: ${langColor}`} aria-hidden="true"></span>
+          <span>{project.language}</span>
+        </span>
+      )}
+      {project.stars > 0 && (
+        <span class="inline-flex items-center gap-1 font-mono text-[11px]" title={`${project.stars} stars`}>
+          ★ {project.stars}
+        </span>
+      )}
+      {updated && <span class="font-mono text-[11px]">{updated}</span>}
+    </div>
+
+    <div class="flex items-center gap-3 font-medium">
+      {project.writeupUrl && (
+        <a href={project.writeupUrl} class="text-[var(--accent)] hover:underline">
+          Notes →
+        </a>
+      )}
+      {project.demoUrl && (
+        <a
+          href={project.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
+        >
+          Live ↗
+        </a>
+      )}
+      <a
+        href={project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+</article>

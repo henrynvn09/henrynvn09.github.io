@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNotesGroupedByPhase, getNoteUrl } from '../../lib/notes';
+
+const phaseGroups = await getNotesGroupedByPhase();
+const totalNotes = phaseGroups.reduce((acc, g) => acc + g.notes.length, 0);
+---
+
+<BaseLayout
+  title="Diagram Notes"
+  description="Concise SWE & PM diagram cheat-sheets organized across the five phases of the software development lifecycle."
+>
+  <main class="mx-auto max-w-[960px] px-5 pt-12 pb-6 sm:px-6 sm:pt-16">
+    <div class="border-b border-[var(--border)] pb-8">
+      <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+        Knowledge Base · {totalNotes} Cheat-Sheets
+      </p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
+        SWE & PM Diagrams by SDLC Phase
+      </h1>
+      <p class="mt-2.5 max-w-[650px] text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+        Pick the right visual artifact for each stage of shipping software. Every page includes a live theme-aware Mermaid example, copyable source, and concise use cases.
+      </p>
+
+      <!-- Filter Bar + Quick Phase Jump -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter diagrams by role">
+          <button
+            type="button"
+            data-role-filter="all"
+            aria-pressed="true"
+            class="role-filter-btn rounded-lg border border-[var(--border-strong)] bg-[var(--ink)] px-3 py-1.5 text-xs font-medium text-[var(--bg)] transition-colors cursor-pointer"
+          >
+            All ({totalNotes})
+          </button>
+          <button
+            type="button"
+            data-role-filter="SWE"
+            aria-pressed="false"
+            class="role-filter-btn rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            SWE
+          </button>
+          <button
+            type="button"
+            data-role-filter="PM"
+            aria-pressed="false"
+            class="role-filter-btn rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            PM
+          </button>
+          <button
+            type="button"
+            data-role-filter="both"
+            aria-pressed="false"
+            class="role-filter-btn rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            Shared (SWE + PM)
+          </button>
+        </div>
+
+        <nav aria-label="Jump to SDLC phase" class="hidden items-center gap-3 text-xs text-[var(--ink-muted)] md:flex">
+          {phaseGroups.map(({ phase }) => (
+            <a href={`#${phase.id}`} class="transition-colors hover:text-[var(--ink)]">
+              <span class="font-mono">{phase.step}</span> {phase.shortLabel}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+
+    <!-- SDLC Phase Sections -->
+    <div class="mt-10 space-y-12">
+      {phaseGroups.map(({ phase, notes }) => (
+        <section id={phase.id} data-phase-section class="scroll-mt-20">
+          <div class="mb-4 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-mono text-xs font-medium text-[var(--ink-muted)]">{phase.step}</span>
+              <h2 class="text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                {phase.label}
+              </h2>
+            </div>
+            <p class="text-xs text-[var(--ink-muted)]">{phase.summary}</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {notes.map((note) => {
+              const rolesCsv = note.data.roles.join(',');
+              const isBoth = note.data.roles.includes('SWE') && note.data.roles.includes('PM');
+              return (
+                <a
+                  href={getNoteUrl(note)}
+                  data-note-card
+                  data-roles={rolesCsv}
+                  data-both={isBoth ? 'true' : 'false'}
+                  class="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/40"
+                >
+                  <div>
+                    <div class="flex items-start justify-between gap-3">
+                      <h3 class="text-[15px] font-semibold tracking-[-0.015em] text-[var(--ink)] group-hover:text-[var(--accent)]">
+                        {note.data.title}
+                      </h3>
+                      <div class="flex shrink-0 items-center gap-1">
+                        {note.data.roles.map((role) => (
+                          <span class:list={['role-pill', role === 'SWE' ? 'role-pill-swe' : 'role-pill-pm']}>
+                            {role}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <p class="mt-2 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+                      {note.data.description}
+                    </p>
+                  </div>
+
+                  <div class="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-[11px] text-[var(--ink-muted)]">
+                    <span class="truncate font-mono">{note.data.tools.join(' · ')}</span>
+                    <span class="shrink-0 font-medium text-[var(--ink-secondary)] group-hover:text-[var(--accent)]">
+                      Open →
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-role-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-note-card]');
+    const sections = document.querySelectorAll<HTMLElement>('[data-phase-section]');
+
+    function applyFilter(filter: string) {
+      buttons.forEach((btn) => {
+        const active = btn.dataset.roleFilter === filter;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-[var(--ink)]', active);
+        btn.classList.toggle('text-[var(--bg)]', active);
+        btn.classList.toggle('border-[var(--border-strong)]', active);
+        btn.classList.toggle('bg-[var(--bg-surface)]', !active);
+        btn.classList.toggle('text-[var(--ink-secondary)]', !active);
+        btn.classList.toggle('border-[var(--border)]', !active);
+      });
+
+      cards.forEach((card) => {
+        const roles = (card.dataset.roles ?? '').split(',');
+        const isBoth = card.dataset.both === 'true';
+        let visible = true;
+        if (filter === 'SWE') visible = roles.includes('SWE');
+        else if (filter === 'PM') visible = roles.includes('PM');
+        else if (filter === 'both') visible = isBoth;
+        card.hidden = !visible;
+      });
+
+      sections.forEach((section) => {
+        const visibleCount = section.querySelectorAll('[data-note-card]:not([hidden])').length;
+        section.hidden = visibleCount === 0;
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.roleFilter ?? 'all');
+      });
+    });
+  </script>
+</BaseLayout>

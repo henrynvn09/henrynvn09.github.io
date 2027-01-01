@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getGitHubProfile, getProjects } from '../lib/github';
+import { getNotesGroupedByPhase, getNoteUrl } from '../lib/notes';
+
+const [profile, projects, phaseGroups] = await Promise.all([
+  getGitHubProfile(),
+  getProjects(),
+  getNotesGroupedByPhase(),
+]);
+
+const totalNotes = phaseGroups.reduce((acc, g) => acc + g.notes.length, 0);
+const featuredProjects = projects.filter((p) => p.featured).slice(0, 4);
+const activeProjectCount = projects.filter((p) => !p.archived).length;
+---
+
+<BaseLayout title="Henry Nguyen" description="Personal engineering knowledge notes, SWE & PM diagram cheat-sheets, and GitHub projects by Henry Nguyen.">
+  <main class="mx-auto max-w-[960px] px-5 pt-14 pb-6 sm:px-6 sm:pt-20">
+    <!-- Hero / Editorial Intro -->
+    <section class="max-w-[680px]">
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1 text-xs text-[var(--ink-secondary)]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+        <span>Personal Knowledge Base & Projects</span>
+      </div>
+
+      <h1 class="text-3xl font-semibold tracking-[-0.035em] text-[var(--ink)] sm:text-[2.5rem] sm:leading-[1.14]">
+        {profile.name}
+      </h1>
+
+      <p class="mt-4 text-[16px] leading-[1.68] text-[var(--ink-secondary)]">
+        Software engineer ({profile.bio}{profile.location ? ` · ${profile.location}` : ''}). This is my public notebook — concise visual cheat-sheets for software engineering & product management diagrams, alongside the open-source tools and experiments I build on GitHub.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-2.5">
+        <a
+          href="/notes"
+          class="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--ink)] px-4 text-[13px] font-medium text-[var(--bg)] transition-opacity hover:opacity-90"
+        >
+          <span>Browse Diagram Notes</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/projects"
+          class="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-[13px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--bg-subtle)]"
+        >
+          <span>Explore Projects ({activeProjectCount})</span>
+        </a>
+        <a
+          href={profile.html_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]"
+        >
+          <span>GitHub ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 1: Knowledge Notes by SDLC Phase -->
+    <section class="mt-16 border-t border-[var(--border)] pt-12">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+            01 · Knowledge Notes
+          </p>
+          <h2 class="mt-1 text-xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
+            SWE & PM Diagrams by SDLC Phase
+          </h2>
+          <p class="mt-1 text-sm text-[var(--ink-secondary)]">
+            {totalNotes} scannable cheat-sheets with live Mermaid examples and practical use cases.
+          </p>
+        </div>
+        <a
+          href="/notes"
+          class="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
+        >
+          <span>Open full index</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {phaseGroups.map(({ phase, notes }) => {
+          const firstNote = notes[0];
+          return (
+            <a
+              href={firstNote ? getNoteUrl(firstNote) : '/notes'}
+              class="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/40"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-medium text-[var(--ink-muted)]">
+                    {phase.step}
+                  </span>
+                  <span class="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+                    {notes.length} diagrams
+                  </span>
+                </div>
+                <h3 class="mt-2.5 text-[15px] font-semibold tracking-[-0.015em] text-[var(--ink)] group-hover:text-[var(--accent)]">
+                  {phase.label}
+                </h3>
+                <p class="mt-1.5 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                  {phase.summary}
+                </p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3">
+                {notes.map((n) => (
+                  <span class="truncate text-[11.5px] text-[var(--ink-muted)]">
+                    {n.data.diagramType}
+                  </span>
+                )).reduce((prev, curr, idx) => (
+                  idx === 0 ? [curr] : [...prev, <span class="text-[var(--border-strong)]">·</span>, curr]
+                ), [] as any[])}
+              </div>
+            </a>
+          );
+        })}
+
+        <button
+          type="button"
+          data-open-search
+          class="group flex flex-col justify-between rounded-xl border border-dashed border-[var(--border-strong)] bg-transparent p-5 text-left transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-subtle)]/40 cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[var(--ink-muted)]">⌘K</span>
+              <span class="text-xs text-[var(--ink-muted)] group-hover:text-[var(--accent)]">Quick jump →</span>
+            </div>
+            <h3 class="mt-2.5 text-[15px] font-semibold tracking-[-0.015em] text-[var(--ink)]">
+              Instant Search
+            </h3>
+            <p class="mt-1.5 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+              Find any diagram type, SDLC phase, role tag, or GitHub repository in milliseconds.
+            </p>
+          </div>
+          <div class="mt-4 border-t border-[var(--border)] pt-3 font-mono text-[11px] text-[var(--ink-muted)]">
+            Press ⌘K or Ctrl+K anywhere
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 2: Featured GitHub Projects -->
+    <section class="mt-16 border-t border-[var(--border)] pt-12">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+            02 · GitHub Projects
+          </p>
+          <h2 class="mt-1 text-xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
+            Featured Builds
+          </h2>
+          <p class="mt-1 text-sm text-[var(--ink-secondary)]">
+            Synced automatically from GitHub with curated highlights and architecture notes.
+          </p>
+        </div>
+        <a
+          href="/projects"
+          class="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
+        >
+          <span>View all {projects.length} repos</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        {featuredProjects.map((project) => (
+          <ProjectCard project={project} compact />
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

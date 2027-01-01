@@ -1,0 +1,75 @@
+---
+---
+
+<button
+  type="button"
+  id="theme-toggle"
+  class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)] cursor-pointer"
+  title="Toggle color theme"
+>
+  <span class="theme-icon-dark items-center justify-center">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </svg>
+    <span class="sr-only">Switch to dark theme</span>
+  </span>
+  <span class="theme-icon-light items-center justify-center">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+    </svg>
+    <span class="sr-only">Switch to light theme</span>
+  </span>
+</button>
+
+<script>
+  const STORAGE_KEY = 'color-scheme';
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const toggleBtn = document.getElementById('theme-toggle');
+
+  function getSystemScheme(): 'light' | 'dark' {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function getStoredScheme(): 'light' | 'dark' | null {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyScheme(stored: 'light' | 'dark' | null) {
+    if (meta) {
+      meta.content = stored ?? 'light dark';
+    }
+    window.dispatchEvent(new CustomEvent('theme-change'));
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const system = getSystemScheme();
+    const currentRendered = getStoredScheme() ?? system;
+    const target: 'light' | 'dark' = currentRendered === 'dark' ? 'light' : 'dark';
+
+    let nextStored: 'light' | 'dark' | null = target === system ? null : target;
+    try {
+      if (nextStored === null) {
+        localStorage.removeItem(STORAGE_KEY);
+      } else {
+        localStorage.setItem(STORAGE_KEY, nextStored);
+      }
+    } catch {
+      // Storage blocked; still apply for the current session
+      nextStored = target;
+    }
+
+    applyScheme(nextStored);
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key !== STORAGE_KEY) return;
+    const next = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
+    applyScheme(next);
+  });
+</script>

@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    --bg: light-dark(#fcfcfc, #0b0b0c);
+    --bg-surface: light-dark(#ffffff, #121214);
+    --bg-subtle: light-dark(#f4f4f2, #18181b);
+    --bg-hover: light-dark(#eeeeec, #202024);
+
+    --ink: light-dark(#141413, #ececeb);
+    --ink-secondary: light-dark(#4a4a46, #a3a3a8);
+    --ink-muted: light-dark(#767670, #76767d);
+
+    --border: light-dark(rgba(20, 20, 19, 0.08), rgba(255, 255, 255, 0.08));
+    --border-strong: light-dark(rgba(20, 20, 19, 0.16), rgba(255, 255, 255, 0.16));
+
+    --accent: light-dark(#2563eb, #60a5fa);
+    --accent-soft: light-dark(rgba(37, 99, 235, 0.09), rgba(96, 165, 250, 0.13));
+
+    --swe-fg: light-dark(#1d4ed8, #93c5fd);
+    --swe-bg: light-dark(rgba(37, 99, 235, 0.08), rgba(96, 165, 250, 0.12));
+
+    --pm-fg: light-dark(#9a3412, #fdba74);
+    --pm-bg: light-dark(rgba(194, 65, 12, 0.08), rgba(251, 146, 60, 0.12));
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --shadow-sm: light-dark(0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.35));
+    --shadow-lg: light-dark(
+      0 20px 50px -12px rgba(0, 0, 0, 0.14),
+      0 20px 50px -12px rgba(0, 0, 0, 0.65)
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Theme toggle icon visibility without relying on JS classes */
+.theme-icon-light {
+  display: none;
+}
+.theme-icon-dark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark {
+  display: none;
+}
+
+/* Shiki dual-theme support via color-scheme */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .astro-code,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .astro-code,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Editorial prose styling for Markdown notes and project write-ups */
+.prose-editorial {
+  color: var(--ink-secondary);
+  font-size: 0.965rem;
+  line-height: 1.72;
+}
+
+.prose-editorial > * + * {
+  margin-top: 1.15rem;
+}
+
+.prose-editorial h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  scroll-margin-top: 5.5rem;
+}
+
+.prose-editorial h3 {
+  margin-top: 1.65rem;
+  margin-bottom: 0.45rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  scroll-margin-top: 5.5rem;
+}
+
+.prose-editorial p {
+  margin: 0;
+}
+
+.prose-editorial strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose-editorial ul,
+.prose-editorial ol {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+}
+
+.prose-editorial ul {
+  list-style-type: disc;
+}
+
+.prose-editorial ol {
+  list-style-type: decimal;
+}
+
+.prose-editorial li {
+  margin: 0.42rem 0;
+  padding-left: 0.2rem;
+}
+
+.prose-editorial li::marker {
+  color: var(--ink-muted);
+}
+
+.prose-editorial a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+}
+
+.prose-editorial a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.prose-editorial code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.14rem 0.38rem;
+  border-radius: 5px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.prose-editorial pre.astro-code {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.prose-editorial blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink-secondary);
+}
+
+.prose-editorial table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 1.4rem 0;
+}
+
+.prose-editorial th,
+.prose-editorial td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose-editorial th {
+  font-weight: 600;
+  color: var(--ink);
+  background-color: var(--bg-subtle);
+}
+
+/* Interactive Mermaid Diagram Card */
+.diagram-card {
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.diagram-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+}
+
+.diagram-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.diagram-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.diagram-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.22rem 0.58rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.diagram-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.diagram-btn[aria-expanded="true"] {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+.diagram-stage {
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+  min-height: 140px;
+}
+
+.diagram-stage svg {
+  max-width: 100%;
+  height: auto !important;
+  font-family: var(--font-sans) !important;
+}
+
+.diagram-loading {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.diagram-error {
+  font-size: 0.82rem;
+  color: light-dark(#b91c1c, #fca5a5);
+  font-family: var(--font-mono);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background-color: light-dark(rgba(220, 38, 38, 0.08), rgba(248, 113, 113, 0.12));
+}
+
+.diagram-source {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.diagram-source code {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+}
+
+/* Search Dialog (Cmd+K) */
+dialog.search-dialog {
+  width: min(580px, calc(100vw - 2rem));
+  max-height: min(74vh, 540px);
+  margin: min(14vh, 110px) auto auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background-color: var(--bg-surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+dialog.search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.search-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* Utility badges */
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+}
+
+.role-pill-swe {
+  color: var(--swe-fg);
+  background-color: var(--swe-bg);
+}
+
+.role-pill-pm {
+  color: var(--pm-fg);
+  background-color: var(--pm-bg);
+}
+
+/* Custom subtle scrollbars */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}

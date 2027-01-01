@@ -1,0 +1,143 @@
+{
+  "profile": {
+    "login": "henrynvn09",
+    "name": "Henry Nguyen",
+    "bio": "UCLA'25",
+    "avatar_url": "https://avatars.githubusercontent.com/u/43089637?v=4",
+    "html_url": "https://github.com/henrynvn09",
+    "location": "Los Angeles",
+    "public_repos": 44
+  },
+  "repos": [
+    {
+      "archived": false,
+      "description": "Lightweight media stream API + MagicMirror + Raspberry Pi 3B digital frame that stream video/photo",
+      "fork": false,
+      "forks_count": 0,
+      "homepage": "https://henrynvn09.github.io/self-host-digital-photo-frame/",
+      "html_url": "https://github.com/henrynvn09/self-host-digital-photo-frame",
+      "language": "Go",
+      "name": "self-host-digital-photo-frame",
+      "pushed_at": "2026-12-30T15:38:02Z",
+      "stargazers_count": 0,
+      "topics": []
+    },
+    {
+      "archived": false,
+      "description": "Raycast Display Placer fork with per-display brightness save & restore via BetterDisplay",
+      "fork": false,
+      "forks_count": 0,
+      "homepage": null,
+      "html_url": "https://github.com/henrynvn09/displayplacer-raycast",
+      "language": "TypeScript",
+      "name": "displayplacer-raycast",
+      "pushed_at": "2026-12-30T05:04:45Z",
+      "stargazers_count": 0,
+      "topics": []
+    },
+    {
+      "archived": false,
+      "description": "RetroMusicPlayer fork redesigned around folder-imported albums with ordered multi-index tracks, named repeatable track groups (0–99×), bi-directional <album-name>.txt folder manifest sync, fixed 4-tab curated library (Albums, Artists, Songs, Settings)",
+      "fork": true,
+      "forks_count": 0,
+      "homepage": "https://retromusic.app",
+      "html_url": "https://github.com/henrynvn09/RetroMusicPlayer",
+      "language": "Kotlin",
+      "name": "RetroMusicPlayer",
+      "pushed_at": "2026-12-01T20:02:34Z",
+      "stargazers_count": 1,
+      "topics": []
+    },
+    {
+      "archived": false,
+      "description": "Open source Dropover alternative",
+      "fork": false,
+      "forks_count": 0,
+      "homepage": "",
+      "html_url": "https://github.com/henrynvn09/DragShelf",
+      "language": "Swift",
+      "name": "DragShelf",
+      "pushed_at": "2026-09-11T00:53:36Z",
+      "stargazers_count": 0,
+      "topics": []
+    },
+    {
+      "archived": false,
+      "description": "smart note-generation platform utilizing voice recording, transcript, google search",
+      "fork": false,
+      "forks_count": 0,
+      "homepage": "",
+      "html_url": "https://github.com/henrynvn09/NoteLab",
+      "language": "TypeScript",
+      "name": "NoteLab",
+      "pushed_at": "2025-04-29T04:36:27Z",
+      "stargazers_count": 1,
+      "topics": ["angular", "fastapi", "llm"]
+    },
+    {
+      "archived": false,
+      "description": null,
+      "fork": false,
+      "forks_count": 0,
+      "homepage": null,
+      "html_url": "https://github.com/henrynvn09/SpinBite",
+      "language": "Dart",
+      "name": "SpinBite",
+      "pushed_at": "2026-10-23T01:55:20Z",
+      "stargazers_count": 0,
+      "topics": []
+    },
+    {
+      "archived": false,
+      "description": "Yet Another dotfiles but for MacOS",
+      "fork": false,
+      "forks_count": 0,
+      "homepage": "",
+      "html_url": "https://github.com/henrynvn09/dotfiles-macOS",
+      "language": "CSS",
+      "name": "dotfiles-macOS",
+      "pushed_at": "2025-11-15T21:01:02Z",
+      "stargazers_count": 0,
+      "topics": []
+    },
+    {
+      "archived": false,
+      "description": null,
+      "fork": false,
+      "forks_count": 0,
+      "homepage": null,
+      "html_url": "https://github.com/henrynvn09/Parallel-Computing-CPU-GPU",
+      "language": "C++",
+      "name": "Parallel-Computing-CPU-GPU",
+      "pushed_at": "2025-09-19T04:58:58Z",
+      "stargazers_count": 0,
+      "topics": []
+    },
+    {
+      "archived": false,
+      "description": null,
+      "fork": false,
+      "forks_count": 0,
+      "homepage": null,
+      "html_url": "https://github.com/henrynvn09/implement-network-layers",
+      "language": "C",
+      "name": "implement-network-layers",
+      "pushed_at": "2024-11-19T20:40:07Z",
+      "stargazers_count": 0,
+      "topics": []
+    },
+    {
+      "archived": true,
+      "description": "Brewin Interpreter Project: An interpreter that parses and executes Brewin programs using an Abstract Syntax Tree (AST) to handle control structures, expressions, and variable scoping, with error handling and lexical scoping rules. Project CS131 - programming languages",
+      "fork": false,
+      "forks_count": 0,
+      "homepage": "",
+      "html_url": "https://github.com/henrynvn09/dynamic-typed-language-interpreter",
+      "language": "Python",
+      "name": "dynamic-typed-language-interpreter",
+      "pushed_at": "2024-12-20T18:20:54Z",
+      "stargazers_count": 0,
+      "topics": []
+    }
+  ]
+}
