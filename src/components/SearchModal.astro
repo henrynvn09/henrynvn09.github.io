@@ -49,7 +49,7 @@
 
 <script>
   interface SearchItem {
-    type: 'note' | 'project';
+    type: 'note' | 'arch' | 'project';
     title: string;
     subtitle: string;
     description: string;
@@ -102,8 +102,10 @@
       .map((item, idx) => {
         const badge =
           item.type === 'note'
-            ? `<span class="shrink-0 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent)]">NOTE</span>`
-            : `<span class="shrink-0 rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--ink-secondary)]">REPO</span>`;
+            ? `<span class="shrink-0 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent)]">DIAGRAM</span>`
+            : item.type === 'arch'
+              ? `<span class="shrink-0 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent)]">ARCH</span>`
+              : `<span class="shrink-0 rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--ink-secondary)]">REPO</span>`;
         const targetAttr = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
         return `
           <a

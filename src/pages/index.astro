@@ -1,14 +1,18 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getGitHubProfile, getProjects } from '../lib/github';
 import { getNotesGroupedByPhase } from '../lib/notes';
 
-const [profile, projects, phaseGroups] = await Promise.all([
+const [profile, projects, phaseGroups, archEntries] = await Promise.all([
   getGitHubProfile(),
   getProjects(),
   getNotesGroupedByPhase(),
+  getCollection('architecture'),
 ]);
+
+const sortedArch = archEntries.sort((a, b) => a.data.order - b.data.order);
 
 const totalNotes = phaseGroups.reduce((acc, g) => acc + g.notes.length, 0);
 const featuredProjects = projects.filter((p) => p.featured).slice(0, 4);
@@ -37,14 +41,20 @@ const activeProjectCount = projects.filter((p) => !p.archived).length;
           href="/notes"
           class="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--ink)] px-4 text-[13px] font-medium text-[var(--bg)] transition-opacity hover:opacity-90"
         >
-          <span>Browse Diagram Notes</span>
+          <span>SDLC Diagrams</span>
           <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/notes/architecture"
+          class="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-[13px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--bg-subtle)]"
+        >
+          <span>Architecture Decisions</span>
         </a>
         <a
           href="/projects"
           class="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-[13px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--bg-subtle)]"
         >
-          <span>Explore Projects ({activeProjectCount})</span>
+          <span>Projects ({activeProjectCount})</span>
         </a>
         <a
           href={profile.html_url}
@@ -138,12 +148,55 @@ const activeProjectCount = projects.filter((p) => !p.archived).length;
       </div>
     </section>
 
-    <!-- Section 2: Featured GitHub Projects -->
+    <!-- Section 2: Architecture Decision Handbook -->
     <section class="mt-16 border-t border-[var(--border)] pt-12">
       <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-            02 · GitHub Projects
+            02 · Architecture Decisions
+          </p>
+          <h2 class="mt-1 text-xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
+            Core System Design References
+          </h2>
+          <p class="mt-1 text-sm text-[var(--ink-secondary)]">
+            Capacity math, storage selection, communication patterns, reliability primitives, and an ADR template.
+          </p>
+        </div>
+        <a
+          href="/notes/architecture"
+          class="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
+        >
+          <span>Open handbook</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {sortedArch.map((item) => (
+          <a
+            href={`/notes/architecture#${item.id}`}
+            class="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/40"
+          >
+            <div>
+              <span class="font-mono text-xs font-medium text-[var(--accent)]">{item.data.step}</span>
+              <h3 class="mt-2 text-[15px] font-semibold tracking-[-0.015em] text-[var(--ink)] group-hover:text-[var(--accent)]">
+                {item.data.title}
+              </h3>
+              <p class="mt-1.5 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                {item.data.decisionUnlocked}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 3: Featured GitHub Projects -->
+    <section class="mt-16 border-t border-[var(--border)] pt-12">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+            03 · GitHub Projects
           </p>
           <h2 class="mt-1 text-xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
             Featured Builds

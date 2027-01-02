@@ -1,9 +1,13 @@
 ---
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getNotesGroupedByPhase, getNoteAnchor } from '../../lib/notes';
 
-const phaseGroups = await getNotesGroupedByPhase();
+const [phaseGroups, archEntries] = await Promise.all([
+  getNotesGroupedByPhase(),
+  getCollection('architecture'),
+]);
+const archCount = archEntries.length;
 
 const renderedGroups = await Promise.all(
   phaseGroups.map(async ({ phase, notes }) => ({
@@ -131,6 +135,25 @@ const totalNotes = renderedGroups.reduce((acc, g) => acc + g.notes.length, 0);
 
       <!-- Single-Page All SDLC Diagrams Content -->
       <main class="notes-main min-w-0 max-w-[820px]">
+        <!-- Topic Switcher Tabs -->
+        <div class="mb-6 flex flex-wrap items-center gap-2">
+          <a
+            href="/notes"
+            aria-current="page"
+            class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--ink)] px-3 py-1.5 text-xs font-medium text-[var(--bg)]"
+          >
+            <span>SDLC Diagrams</span>
+            <span class="font-mono text-[11px] opacity-75">{totalNotes}</span>
+          </a>
+          <a
+            href="/notes/architecture"
+            class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+          >
+            <span>Architecture Decisions</span>
+            <span class="font-mono text-[11px] text-[var(--ink-muted)]">{archCount}</span>
+          </a>
+        </div>
+
         <header class="border-b border-[var(--border)] pb-8">
           <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
             Knowledge Base · {totalNotes} Diagrams · Single-Page Reference

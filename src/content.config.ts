@@ -38,4 +38,17 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { notes, projects };
+const architecture = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/architecture' }),
+  schema: z.object({
+    title: z.string(),
+    shortTitle: z.string(),
+    step: z.string(),
+    description: z.string(),
+    decisionUnlocked: z.string(),
+    order: z.number(),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { notes, projects, architecture };
